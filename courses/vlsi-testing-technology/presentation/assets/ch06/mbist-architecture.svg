@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">MBIST 数据通路</title>
+  <desc id="desc">控制器解释测试模式，序列器产生地址命令，测试图形生成器产生数据和时序，比较器检查存储器输出并将失败信息交给诊断模块。</desc>
+  <rect width="1160" height="520" fill="#ffffff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">MBIST 是把算法变成片内时序的控制与数据通路</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="40" y="145" width="170" height="100" rx="10" fill="#084e4a"/>
+    <text x="125" y="184" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Controller</text>
+    <text x="125" y="213" text-anchor="middle" fill="#a7e3db">模式与启动</text>
+
+    <rect x="265" y="145" width="170" height="100" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <text x="350" y="184" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">Sequencer</text>
+    <text x="350" y="213" text-anchor="middle" fill="#62757c">地址与操作顺序</text>
+
+    <rect x="490" y="130" width="220" height="130" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="3"/>
+    <text x="600" y="168" text-anchor="middle" font-size="21" font-weight="700" fill="#8b6a1d">TPG / Timing</text>
+    <text x="600" y="199" text-anchor="middle" fill="#5b5138">数据背景、读写命令</text>
+    <text x="600" y="226" text-anchor="middle" fill="#5b5138">地址方向与等待</text>
+
+    <rect x="765" y="130" width="180" height="130" rx="10" fill="#12323a"/>
+    <text x="855" y="169" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">RAM under test</text>
+    <text x="855" y="201" text-anchor="middle" fill="#a7e3db">同步访问约束</text>
+    <text x="855" y="229" text-anchor="middle" fill="#a7e3db">read / write</text>
+
+    <rect x="985" y="145" width="135" height="100" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <text x="1052" y="182" text-anchor="middle" font-size="19" font-weight="700" fill="#084e4a">Compare</text>
+    <text x="1052" y="210" text-anchor="middle" fill="#62757c">pass / fail</text>
+
+    <path d="M210 195 H255" stroke="#0d766e" stroke-width="4" marker-end="url(#mb)"/>
+    <path d="M435 195 H480" stroke="#0d766e" stroke-width="4" marker-end="url(#mb)"/>
+    <path d="M710 195 H755" stroke="#0d766e" stroke-width="4" marker-end="url(#mb)"/>
+    <path d="M945 195 H975" stroke="#0d766e" stroke-width="4" marker-end="url(#mb)"/>
+
+    <rect x="285" y="335" width="590" height="90" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/>
+    <text x="580" y="368" text-anchor="middle" font-size="20" font-weight="700" fill="#a53b35">诊断与修复旁路</text>
+    <text x="580" y="397" text-anchor="middle" fill="#5d3734">失败地址 / session / syndrome → BIRA RA → CNT 恢复 / 屏蔽</text>
+    <path d="M1052 245 V380 H885" stroke="#a53b35" stroke-width="4" fill="none" marker-end="url(#mr)"/>
+  </g>
+  <defs>
+    <marker id="mb" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d766e"/></marker>
+    <marker id="mr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a53b35"/></marker>
+  </defs>
+</svg>

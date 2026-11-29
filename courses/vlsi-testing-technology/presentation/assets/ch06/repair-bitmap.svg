@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">存储器冗余修复位图</title>
+  <desc id="desc">故障位图包含共享行、共享列和正交故障，备用行和备用列必须覆盖全部故障，修复方案取决于资源数量和故障空间关系。</desc>
+  <rect width="1160" height="520" fill="#ffffff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">修复不是“有坏点就换一行”</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <text x="105" y="92" font-weight="700" fill="#084e4a">主阵列故障位图</text>
+    <g transform="translate(80 115)">
+      <g stroke="#cfdcd7" fill="#f7faf9">
+        <rect x="0" y="0" width="60" height="50"/><rect x="60" y="0" width="60" height="50"/><rect x="120" y="0" width="60" height="50"/><rect x="180" y="0" width="60" height="50"/><rect x="240" y="0" width="60" height="50"/><rect x="300" y="0" width="60" height="50"/><rect x="360" y="0" width="60" height="50"/><rect x="420" y="0" width="60" height="50"/>
+        <rect x="0" y="50" width="60" height="50"/><rect x="60" y="50" width="60" height="50"/><rect x="120" y="50" width="60" height="50"/><rect x="180" y="50" width="60" height="50"/><rect x="240" y="50" width="60" height="50"/><rect x="300" y="50" width="60" height="50"/><rect x="360" y="50" width="60" height="50"/><rect x="420" y="50" width="60" height="50"/>
+        <rect x="0" y="100" width="60" height="50"/><rect x="60" y="100" width="60" height="50"/><rect x="120" y="100" width="60" height="50"/><rect x="180" y="100" width="60" height="50"/><rect x="240" y="100" width="60" height="50"/><rect x="300" y="100" width="60" height="50"/><rect x="360" y="100" width="60" height="50"/><rect x="420" y="100" width="60" height="50"/>
+        <rect x="0" y="150" width="60" height="50"/><rect x="60" y="150" width="60" height="50"/><rect x="120" y="150" width="60" height="50"/><rect x="180" y="150" width="60" height="50"/><rect x="240" y="150" width="60" height="50"/><rect x="300" y="150" width="60" height="50"/><rect x="360" y="150" width="60" height="50"/><rect x="420" y="150" width="60" height="50"/>
+        <rect x="0" y="200" width="60" height="50"/><rect x="60" y="200" width="60" height="50"/><rect x="120" y="200" width="60" height="50"/><rect x="180" y="200" width="60" height="50"/><rect x="240" y="200" width="60" height="50"/><rect x="300" y="200" width="60" height="50"/><rect x="360" y="200" width="60" height="50"/><rect x="420" y="200" width="60" height="50"/>
+      </g>
+      <g fill="#a53b35">
+        <circle cx="90" cy="25" r="10"/><circle cx="90" cy="75" r="10"/><circle cx="90" cy="125" r="10"/>
+        <circle cx="210" cy="175" r="10"/><circle cx="270" cy="175" r="10"/><circle cx="390" cy="225" r="10"/><circle cx="270" cy="25" r="10"/>
+      </g>
+      <rect x="60" y="-8" width="60" height="266" fill="none" stroke="#0d766e" stroke-width="4"/>
+      <rect x="180" y="142" width="120" height="66" fill="none" stroke="#b58a24" stroke-width="4"/>
+    </g>
+
+    <rect x="610" y="115" width="480" height="130" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+    <text x="850" y="150" text-anchor="middle" font-size="20" font-weight="700" fill="#084e4a">共享行故障</text>
+    <text x="850" y="181" text-anchor="middle" fill="#344a50">同一行有多个故障 → 行修复可能成为 essential</text>
+    <text x="850" y="212" text-anchor="middle" fill="#62757c">列故障同理；资源有限时不能各修各的</text>
+
+    <rect x="610" y="270" width="480" height="130" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+    <text x="850" y="305" text-anchor="middle" font-size="20" font-weight="700" fill="#8b6a1d">正交故障</text>
+    <text x="850" y="336" text-anchor="middle" fill="#5b5138">行和列都不与其他故障共享</text>
+    <text x="850" y="367" text-anchor="middle" fill="#5b5138">可灵活使用行或列备用资源</text>
+
+    <rect x="610" y="430" width="480" height="50" rx="8" fill="#12323a"/>
+    <text x="850" y="463" text-anchor="middle" font-size="18" fill="#ffffff">最终目标：用 r 个备用行、c 个备用列覆盖全部故障</text>
+  </g>
+</svg>

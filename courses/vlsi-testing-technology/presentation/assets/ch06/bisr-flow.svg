@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">BISR 流程</title>
+  <desc id="desc">BISR 包含 BIST 与 BIRA。BIST 测试备用资源和主阵列，发现故障后暂停并交给 BIRA 分配，BIRA 用 CNT 恢复测试，并在正常模式下比较地址、完成重映射，最后再验证。</desc>
+  <rect width="1160" height="520" fill="#ffffff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">BISR = BIST + BIRA：测试、分配、重映射、再验证</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="40" y="130" width="150" height="100" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+    <text x="115" y="168" text-anchor="middle" font-weight="700" fill="#084e4a">测试备用资源</text>
+    <text x="115" y="198" text-anchor="middle" fill="#62757c">spare rows / cols</text>
+
+    <rect x="235" y="130" width="150" height="100" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+    <text x="310" y="168" text-anchor="middle" font-weight="700" fill="#084e4a">测试主阵列</text>
+    <text x="310" y="198" text-anchor="middle" fill="#62757c">发现故障即暂停</text>
+
+    <rect x="430" y="130" width="150" height="100" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+    <text x="505" y="168" text-anchor="middle" font-weight="700" fill="#8b6a1d">BIRA 分配</text>
+    <text x="505" y="198" text-anchor="middle" fill="#5b5138">读取故障 syndrome</text>
+
+    <rect x="625" y="130" width="150" height="100" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+    <text x="700" y="168" text-anchor="middle" font-weight="700" fill="#8b6a1d">保存映射 + CNT</text>
+    <text x="700" y="198" text-anchor="middle" fill="#5b5138">恢复 March 测试</text>
+
+    <rect x="820" y="130" width="150" height="100" rx="10" fill="#12323a"/>
+    <text x="895" y="168" text-anchor="middle" font-weight="700" fill="#ffffff">BIRA 正常模式</text>
+    <text x="895" y="198" text-anchor="middle" fill="#a7e3db">地址比较 / 重映射</text>
+
+    <rect x="1015" y="130" width="105" height="100" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/>
+    <text x="1067" y="168" text-anchor="middle" font-weight="700" fill="#a53b35">再验证</text>
+    <text x="1067" y="198" text-anchor="middle" fill="#7c4c48">剩余错误</text>
+
+    <g stroke="#0d766e" stroke-width="4" fill="none">
+      <path d="M190 180 H225" marker-end="url(#bf)"/><path d="M385 180 H420" marker-end="url(#bf)"/><path d="M580 180 H615" marker-end="url(#bf)"/><path d="M775 180 H810" marker-end="url(#bf)"/><path d="M970 180 H1005" marker-end="url(#bf)"/>
+    </g>
+
+    <rect x="155" y="320" width="850" height="88" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/>
+    <text x="580" y="353" text-anchor="middle" font-size="20" font-weight="700" fill="#a53b35">失败路径</text>
+    <text x="580" y="384" text-anchor="middle" fill="#5d3734">无可用备用资源 → 屏蔽地址并降级容量 / 报废，不能宣称普通 PASS</text>
+
+    <path d="M505 230 V310" stroke="#a53b35" stroke-width="4" fill="none" marker-end="url(#br)"/>
+  </g>
+  <defs>
+    <marker id="bf" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d766e"/></marker>
+    <marker id="br" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a53b35"/></marker>
+  </defs>
+</svg>

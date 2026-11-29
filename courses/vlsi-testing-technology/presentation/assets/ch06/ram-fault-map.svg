@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">RAM 故障模型地图</title>
+  <desc id="desc">存储器故障按地址译码、单元内容、跳变、保持、读干扰、耦合和动态访问条件分类，访问顺序会改变故障是否被激活。</desc>
+  <rect width="1160" height="520" fill="#ffffff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">RAM 测试必须把故障条件变成地址、数据与时间</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="70" y="90" width="220" height="110" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/>
+    <text x="180" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#a53b35">地址译码</text>
+    <text x="180" y="153" text-anchor="middle" fill="#5d3734">不可访问 / 多访问</text>
+    <text x="180" y="180" text-anchor="middle" fill="#5d3734">地址别名</text>
+
+    <rect x="360" y="90" width="220" height="110" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+    <text x="470" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#084e4a">单元内容</text>
+    <text x="470" y="153" text-anchor="middle" fill="#344a50">SAF / SOF</text>
+    <text x="470" y="180" text-anchor="middle" fill="#344a50">SAF 与历史无关；SOF 不可访问</text>
+
+    <rect x="650" y="90" width="220" height="110" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+    <text x="760" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#8b6a1d">跳变</text>
+    <text x="760" y="153" text-anchor="middle" fill="#5b5138">0→1 / 1→0</text>
+    <text x="760" y="180" text-anchor="middle" fill="#5b5138">TF</text>
+
+    <rect x="940" y="90" width="160" height="110" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+    <text x="1020" y="124" text-anchor="middle" font-size="20" font-weight="700" fill="#084e4a">保持</text>
+    <text x="1020" y="153" text-anchor="middle" fill="#344a50">DRF</text>
+    <text x="1020" y="180" text-anchor="middle" fill="#344a50">需要等待时间</text>
+
+    <rect x="145" y="255" width="250" height="125" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+    <text x="270" y="289" text-anchor="middle" font-size="20" font-weight="700" fill="#084e4a">耦合故障</text>
+    <text x="270" y="320" text-anchor="middle" fill="#344a50">攻击者状态 / 跳变</text>
+    <text x="270" y="347" text-anchor="middle" fill="#344a50">影响受害者</text>
+    <text x="270" y="373" text-anchor="middle" fill="#62757c">CFin / CFid / CFst</text>
+
+    <rect x="455" y="255" width="250" height="125" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+    <text x="580" y="289" text-anchor="middle" font-size="20" font-weight="700" fill="#8b6a1d">动态访问</text>
+    <text x="580" y="320" text-anchor="middle" fill="#5b5138">read disturb</text>
+    <text x="580" y="347" text-anchor="middle" fill="#5b5138">恢复时间与刷新</text>
+    <text x="580" y="373" text-anchor="middle" fill="#756749">RDF / recovery</text>
+
+    <rect x="765" y="255" width="250" height="125" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/>
+    <text x="890" y="289" text-anchor="middle" font-size="20" font-weight="700" fill="#a53b35">端口与版图</text>
+    <text x="890" y="320" text-anchor="middle" fill="#5d3734">字线 / 位线短路</text>
+    <text x="890" y="347" text-anchor="middle" fill="#5d3734">物理邻接与多端口</text>
+    <text x="890" y="373" text-anchor="middle" fill="#7c4c48">WSF / BSF</text>
+
+    <rect x="155" y="430" width="850" height="52" rx="8" fill="#12323a"/>
+    <text x="580" y="464" text-anchor="middle" font-size="19" fill="#ffffff">同一 March 测试不能因为“名字经典”就自动覆盖所有类别</text>
+  </g>
+</svg>

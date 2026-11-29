@@ -862,6 +862,20 @@ section.dense td {
   line-height: 1.5;
 }
 
+.figure-explainer.compact {
+  height: 340px;
+}
+
+.figure-explainer.compact img {
+  max-height: 306px;
+}
+
+.figure-explainer.compact .readout p,
+.figure-explainer.compact .readout li {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
 .worked-box {
   display: grid;
   grid-template-columns: 0.4fr 1fr;

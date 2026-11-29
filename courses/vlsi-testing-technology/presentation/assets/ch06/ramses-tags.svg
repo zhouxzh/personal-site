@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">RAMSES 与 TAGS 的分工</title>
+  <desc id="desc">RAMSES 使用故障描述符和状态标志快速评价已有测试，TAGS 扩展 March 模板并通过仿真筛选生成算法。</desc>
+  <rect width="1160" height="520" fill="#ffffff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">一个负责评价，一个负责生成</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="60" y="90" width="470" height="360" rx="12" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <text x="295" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#084e4a">RAMSES</text>
+    <rect x="95" y="160" width="400" height="55" rx="7" fill="#ffffff" stroke="#cfdcd7"/>
+    <text x="295" y="194" text-anchor="middle" fill="#16262c">输入：RAM 规格 + 算法 + 故障描述符</text>
+    <path d="M295 215 V245" stroke="#0d766e" stroke-width="4" marker-end="url(#ra)"/>
+    <rect x="95" y="248" width="400" height="74" rx="7" fill="#ffffff" stroke="#cfdcd7"/>
+    <text x="295" y="278" text-anchor="middle" fill="#16262c" font-weight="700">状态标志与描述符匹配</text>
+    <text x="295" y="304" text-anchor="middle" fill="#62757c">W0/W1 · UTR/DTR · LRV/LWV</text>
+    <path d="M295 322 V352" stroke="#0d766e" stroke-width="4" marker-end="url(#ra)"/>
+    <rect x="95" y="355" width="400" height="55" rx="7" fill="#ffffff" stroke="#cfdcd7"/>
+    <text x="295" y="389" text-anchor="middle" fill="#16262c">输出：各故障模型的覆盖率</text>
+
+    <rect x="625" y="90" width="470" height="360" rx="12" fill="#f7f4e9" stroke="#b58a24" stroke-width="3"/>
+    <text x="860" y="128" text-anchor="middle" font-size="24" font-weight="700" fill="#8b6a1d">TAGS</text>
+    <rect x="660" y="160" width="400" height="55" rx="7" fill="#ffffff" stroke="#cfdcd7"/>
+    <text x="860" y="194" text-anchor="middle" fill="#16262c">从短模板开始，每次增加 1N</text>
+    <path d="M860 215 V245" stroke="#b58a24" stroke-width="4" marker-end="url(#ta)"/>
+    <rect x="660" y="248" width="400" height="74" rx="7" fill="#ffffff" stroke="#cfdcd7"/>
+    <text x="860" y="278" text-anchor="middle" fill="#16262c" font-weight="700">赋地址顺序与数据背景</text>
+    <text x="860" y="304" text-anchor="middle" fill="#62757c">RAMSES 评价覆盖率与冗余</text>
+    <path d="M860 322 V352" stroke="#b58a24" stroke-width="4" marker-end="url(#ta)"/>
+    <rect x="660" y="355" width="400" height="55" rx="7" fill="#ffffff" stroke="#cfdcd7"/>
+    <text x="860" y="389" text-anchor="middle" fill="#16262c">过滤弱候选，迭代直到目标满足</text>
+
+    <path d="M530 270 H615" stroke="#d5632e" stroke-width="5" fill="none" marker-end="url(#ta)"/>
+    <text x="572" y="255" text-anchor="middle" font-size="14" fill="#d5632e">评价器</text>
+  </g>
+  <defs>
+    <marker id="ra" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d766e"/></marker>
+    <marker id="ta" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b58a24"/></marker>
+  </defs>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">March C- 的六段操作</title>
+  <desc id="desc">March C- 包含背景写零、升序和降序读写以及最终读零，每单元共十次操作。</desc>
+  <rect width="1160" height="520" fill="#ffffff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">March 元素：地址方向 + 连续读写</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <g transform="translate(50 80)">
+      <rect width="160" height="74" rx="8" fill="#12323a"/>
+      <text x="80" y="31" text-anchor="middle" fill="#ffffff" font-weight="700">1 · w0</text>
+      <text x="80" y="56" text-anchor="middle" fill="#a7e3db">全阵列初始化</text>
+      <path d="M160 37 H200" stroke="#d5632e" stroke-width="4" marker-end="url(#ma)"/>
+
+      <rect x="200" width="160" height="74" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+      <text x="280" y="31" text-anchor="middle" fill="#084e4a" font-weight="700">2 · ⇑ r0w1</text>
+      <text x="280" y="56" text-anchor="middle" fill="#62757c">升序：读 0，写 1</text>
+      <path d="M360 37 H400" stroke="#d5632e" stroke-width="4" marker-end="url(#ma)"/>
+
+      <rect x="400" width="160" height="74" rx="8" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+      <text x="480" y="31" text-anchor="middle" fill="#8b6a1d" font-weight="700">3 · ⇑ r1w0</text>
+      <text x="480" y="56" text-anchor="middle" fill="#5b5138">升序：读 1，写 0</text>
+      <path d="M560 37 H600" stroke="#d5632e" stroke-width="4" marker-end="url(#ma)"/>
+
+      <rect x="600" width="160" height="74" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/>
+      <text x="680" y="31" text-anchor="middle" fill="#084e4a" font-weight="700">4 · ⇓ r0w1</text>
+      <text x="680" y="56" text-anchor="middle" fill="#62757c">降序：读 0，写 1</text>
+      <path d="M760 37 H800" stroke="#d5632e" stroke-width="4" marker-end="url(#ma)"/>
+
+      <rect x="800" width="160" height="74" rx="8" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+      <text x="880" y="31" text-anchor="middle" fill="#8b6a1d" font-weight="700">5 · ⇓ r1w0</text>
+      <text x="880" y="56" text-anchor="middle" fill="#5b5138">降序：读 1，写 0</text>
+      <path d="M960 37 H1000" stroke="#d5632e" stroke-width="4" marker-end="url(#ma)"/>
+
+      <rect x="1000" width="100" height="74" rx="8" fill="#12323a"/>
+      <text x="1050" y="31" text-anchor="middle" fill="#ffffff" font-weight="700">6 · r0</text>
+      <text x="1050" y="56" text-anchor="middle" fill="#a7e3db">最终检查</text>
+    </g>
+
+    <rect x="90" y="205" width="980" height="105" rx="10" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/>
+    <text x="580" y="238" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">每个元素的执行语义</text>
+    <text x="580" y="270" text-anchor="middle" fill="#344a50">对当前地址完成元素中的全部操作，然后移动到下一个地址</text>
+    <text x="580" y="296" text-anchor="middle" fill="#62757c">地址方向与读写顺序共同形成故障激活与观察条件</text>
+
+    <rect x="220" y="350" width="720" height="88" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/>
+    <text x="580" y="384" text-anchor="middle" font-size="20" font-weight="700" fill="#8b6a1d">操作计数：1 + 2 + 2 + 2 + 2 + 1 = 10</text>
+    <text x="580" y="416" text-anchor="middle" fill="#5b5138">若地址数为 N，则 March C- 为 10N 次存储操作</text>
+  </g>
+  <defs><marker id="ma" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d5632e"/></marker></defs>
+</svg>
