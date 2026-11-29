@@ -37,7 +37,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 <div class="formula"><span class="formula-label">全章评价链</span>可测性度量 → 结构改造 → 规则检查 → 扫描验证 → 面积/时延/时间成本</div>
 
-<p class="small">学时口径：3 × 45 分钟（评审估计）；全章只讨论理论模型与结构，不安排工具操作。</p>
+<p class="small">课程安排：3 × 45 分钟；全章只讨论理论模型与结构，不安排工具操作。</p>
 
 <!--
 说明三个节次的递进关系。度量不是装饰性数字，而是决定测试点或扫描选择；结构必须经过规则和验证；最终报告必须包含成本。时间为课程设计值。
@@ -52,7 +52,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 ## 如何量化“难控制”和“难观察”
 
-<p>45 分钟（评审估计）· SCOAP、概率、模拟与 RTL 可测性</p>
+<p>本节预计 45 分钟 · SCOAP、概率、模拟与 RTL 可测性</p>
 
 <!--
 进入度量。可测性不是一个绝对物理量，而是相对于主输入、主输出、测试模式和测试图形分布的相对成本。
@@ -91,9 +91,12 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 <table>
 <tr><th>门</th><th>0-可控性</th><th>1-可控性</th><th>输入可观性</th></tr>
-<tr><td>AND / NAND</td><td>min(输入 CC0) + 1</td><td>Σ 输入 CC1 + 1</td><td>CO<sub>out</sub> + 其他输入 CC1 + 1</td></tr>
-<tr><td>OR / NOR</td><td>Σ 输入 CC0 + 1</td><td>min(输入 CC1) + 1</td><td>CO<sub>out</sub> + 其他输入 CC0 + 1</td></tr>
-<tr><td>NOT / BUFFER</td><td>相反值输入 + 1</td><td>对应输入 + 1</td><td>CO<sub>out</sub> + 1</td></tr>
+<tr><td>AND</td><td>min(输入 CC0) + 1</td><td>Σ 输入 CC1 + 1</td><td>CO<sub>out</sub> + 其他输入 CC1 + 1</td></tr>
+<tr><td>NAND</td><td>Σ 输入 CC0 + 1</td><td>min(输入 CC1) + 1</td><td>CO<sub>out</sub> + 其他输入 CC0 + 1</td></tr>
+<tr><td>OR</td><td>Σ 输入 CC0 + 1</td><td>min(输入 CC1) + 1</td><td>CO<sub>out</sub> + 其他输入 CC0 + 1</td></tr>
+<tr><td>NOR</td><td>min(输入 CC0) + 1</td><td>Σ 输入 CC1 + 1</td><td>CO<sub>out</sub> + 其他输入 CC1 + 1</td></tr>
+<tr><td>NOT</td><td>输入 CC1 + 1</td><td>输入 CC0 + 1</td><td>CO<sub>out</sub> + 1</td></tr>
+<tr><td>BUFFER</td><td>输入 CC0 + 1</td><td>输入 CC1 + 1</td><td>CO<sub>out</sub> + 1</td></tr>
 <tr><td>Primary input</td><td>1</td><td>1</td><td>—</td></tr>
 <tr><td>Primary output</td><td>—</td><td>—</td><td>0</td></tr>
 </table>
@@ -127,7 +130,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 <p><strong>结果（CC0/CC1/CO）：</strong>a:1/1/4　b:1/1/4　c:1/1/3　g:2/3/2　z:2/5/0</p>
 
-<p class="small">依据：[1] §2.2.1.1（印刷页 41–43）；例题为本课程简化。</p>
+<p class="small">依据：[1] §2.2.1.1（印刷页 41–43）；例题为课程简化。</p>
 
 <!--
 完整展示每一步。解释 z 的 CC1=3+1+1=5，因为 OR 要输出 1，必须同时把一个输入置 1；观察 g 需把 c 置 0，观察 c 需把 g 置 0。结果中最难控制的是 z 的 1，最难观察的是 a、b。
@@ -207,7 +210,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 <div class="callout">对照 SCOAP：同一与门的 CC1=3，而概率型 C1=.25。两者量纲和方向不同，不能直接比较数值大小。</div>
 
-<p class="small">依据：[1] §2.2.2 的规则与定义（印刷页 45–47）；数值为本课程算例。</p>
+<p class="small">依据：[1] §2.2.2 的规则与定义（印刷页 45–47）；数值为课程算例。</p>
 
 <!--
 从概率型例题推出激活与传播的联合概率。强调两种度量不能混用阈值。若固定型故障的激活概率极小，可插入控制点或增加偏置随机测试。
@@ -215,7 +218,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 ---
 
-# 模拟型与 RTL 度量把拓扑近似变成行为证据
+# 模拟型使用向量结果，RTL 型补充高层结构信息
 
 <div class="grid-2">
 <div class="concept">
@@ -243,7 +246,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <p class="small">依据：[1] §2.2.3–§2.2.4（印刷页 47–50）。</p>
 
 <!--
-模拟型用行为证据，RTL 型用结构或功能信息。RTL 可以减少重汇聚和计算量，但保真度取决于模型粒度。时序深度不是实际测试周期数，而是相对复杂度提示。
+模拟型使用仿真结果，RTL 型使用结构或功能信息。RTL 可以减少重汇聚和计算量，但保真度取决于模型粒度。时序深度不是实际测试周期数，而是相对复杂度提示。
 -->
 
 ---
@@ -254,7 +257,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <tr><th>方法</th><th>输入信息</th><th>计算特征</th><th>适用解释</th></tr>
 <tr><td>SCOAP</td><td>门级拓扑</td><td>近线性递推，快速</td><td>确定性测试难度和测试点位置</td></tr>
 <tr><td>概率型</td><td>门级拓扑与输入概率</td><td>快速，但独立性近似</td><td>随机/伪随机测试抵抗性</td></tr>
-<tr><td>模拟型</td><td>电路与样本向量</td><td>较慢，依赖样本</td><td>实际向量集下的控制和观察证据</td></tr>
+<tr><td>模拟型</td><td>电路与样本向量</td><td>较慢，依赖样本</td><td>实际向量集下的控制和观察结果</td></tr>
 <tr><td>RTL</td><td>寄存器与功能块</td><td>早期、可扩展</td><td>状态深度和高层可测性改造</td></tr>
 </table>
 
@@ -275,7 +278,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 ## 用测试点和扫描单元重构状态访问
 
-<p>45 分钟（评审估计）· Ad hoc DFT、扫描单元与扫描架构</p>
+<p>本节预计 45 分钟 · Ad hoc DFT、扫描单元与扫描架构</p>
 
 <!--
 进入结构改造。先讲局部测试点，再讲可系统化的扫描。核心比较是：局部修补改善若干节点，扫描把大量状态组织成统一访问机制。
@@ -357,7 +360,8 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <tr><td>正常/捕获</td><td>0</td><td>装入 DI</td></tr>
 <tr><td>移位</td><td>1</td><td>装入 SI</td></tr>
 </table>
-<div class="formula">功能路径延迟 ≈ t<sub>clk→Q</sub> + t<sub>comb</sub> + t<sub>mux</sub></div>
+<div class="formula">数据到达时间 ≈ t<sub>clk→Q</sub> + t<sub>comb</sub> + t<sub>mux</sub></div>
+<p>周期约束还必须加入捕获触发器的建立时间。</p>
 </div>
 </div>
 
@@ -387,7 +391,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <h3>LSSD</h3>
 <ul>
 <li>L1/L2 双锁存、极性保持结构。</li>
-<li>C 捕获，A/B 非重叠移位。</li>
+<li>C 把响应装入 L1；+L1 系统由 C 捕获，+L2 系统需 C 后接 B；全扫描使用非重叠 C1/C2。</li>
 <li>适合锁存器设计，目标是无竞争扫描。</li>
 <li>额外时钟与布线增加复杂度。</li>
 </ul>
@@ -455,7 +459,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <div class="compare-panel highlight">
 <h3>形式化近似</h3>
 <div class="formula">T<sub>scan</sub> ≈ (N+1)L + N c<sub>capture</sub></div>
-<p>N 为测试图形数；若捕获为一个周期，通常写成 (N+1)L+N。</p>
+<p>L 为平衡后的最大链长；N 为测试图形数。该式假设每向量一个捕获周期，且响应移出与下一向量移入重叠。</p>
 </div>
 </div>
 
@@ -476,7 +480,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <li>只把一部分存储元件替换为扫描单元。</li>
 <li>非扫描触发器仍需时序 ATPG 控制。</li>
 <li>可以保留关键路径上的原触发器。</li>
-<li>面积较小，但覆盖率与测试时间可能变差。</li>
+<li>面积较小，但 ATPG 时间可能更长，覆盖率也可能降低。</li>
 </ul>
 </div>
 <div class="compare-panel highlight">
@@ -509,7 +513,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 <li>可只更新需要变化的位，降低平均切换。</li>
 <li>地址、译码和路由开销高。</li>
 </ul>
-<div class="formula">地址宽度 a = ⌈log<sub>2</sub> n⌉</div>
+<div class="formula">地址宽度 a = ⌈log<sub>2</sub> n⌉<br>n=4096 ⇒ a=12</div>
 </div>
 <div class="compare-panel highlight">
 <h3>扫描时间比较</h3>
@@ -519,7 +523,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 </div>
 </div>
 
-<p class="small">依据：[1] §2.5.3（印刷页 67–70）；时间为简化模型，不含刷新、竞争和压缩开销。</p>
+<p class="small">依据：[1] §2.5.3（印刷页 67–70）；时间为简化模型，不含地址装载、竞争和压缩开销。</p>
 
 <!--
 n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但译码器和布线成本大。渐进 RAS 用行使能和列地址降低地址开销，但仍需比较具体访问模式。
@@ -534,10 +538,10 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 
 ## 从扫描规则到可实现、可验证的设计流程
 
-<p>45 分钟（评审估计）· 六类规则、扫描综合、成本与特殊结构</p>
+<p>本节预计 45 分钟 · 六类规则、扫描综合、成本与特殊结构</p>
 
 <!--
-进入实施层。扫描不是简单替换触发器，还要消除会在移位或捕获时破坏可预测性的结构，并用提取、验证和成本分析闭环。
+进入实施层。扫描不是简单替换触发器，还要消除会在移位或捕获时破坏可预测性的结构，并完成提取、验证和成本分析。
 -->
 
 ---
@@ -547,8 +551,8 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 <table>
 <tr><th>类别</th><th>典型违规</th><th>为什么破坏扫描</th><th>修复原则</th></tr>
 <tr><td>三态/双向 I/O</td><td>多个驱动器竞争或方向翻转</td><td>移位时出现未知值或电气冲突</td><td>移位期强制单一驱动或固定方向</td></tr>
-<tr><td>门控/派生时钟</td><td>时钟不由 PI 直接控制</td><td>扫描单元不能按预期移位</td><td>移位期旁路或使能时钟</td></tr>
-<tr><td>组合反馈环</td><td>无存储元件的闭环</td><td>状态不可控或振荡</td><td>断环或插入测试点</td></tr>
+<tr><td>门控/派生时钟</td><td>时钟不由 PI 直接控制</td><td>扫描单元不能按预期移位或捕获</td><td>门控时钟至少在移位期禁用；派生时钟在整个测试操作中旁路，包括捕获</td></tr>
+<tr><td>组合反馈环</td><td>无存储元件的反馈路径</td><td>状态不可控或振荡</td><td>断环或插入测试点</td></tr>
 <tr><td>异步置位/复位</td><td>扫描中意外清零或置位</td><td>链内容被破坏</td><td>移位期置无效，捕获期按设计释放</td></tr>
 <tr><td>时钟当数据</td><td>时钟经组合逻辑进入 D 端</td><td>数据和时钟同时翻转，采样不确定</td><td>在数据路径隔离或旁路</td></tr>
 <tr><td>浮空/非扫描状态</td><td>浮空总线、无法初始化的触发器</td><td>传播出 X 或状态不可重复</td><td>加 keeper、初始化、旁路或透明化</td></tr>
@@ -569,7 +573,7 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 <h3>典型修复</h3>
 <ul>
 <li>用 SE 在移位期禁止双向缓冲器输出。</li>
-<li>用测试模式旁路派生时钟。</li>
+<li>派生时钟在整个测试操作中旁路，包括捕获；门控时钟至少在移位期禁用。</li>
 <li>用独立复位使能区分移位和捕获。</li>
 <li>用 lock-up latch 跨越时钟域。</li>
 </ul>
@@ -604,7 +608,7 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 
 <div class="grid-3">
 <div class="metric"><strong>Repair</strong><h3>先消除违规</h3><p>RTL 或门级阶段发现三态、时钟、反馈和异步控制问题。</p></div>
-<div class="metric"><strong>Synthesize</strong><h3>再组织链</h3><p>配置、替换、重排、拼接形成可执行的 scan architecture。</p></div>
+<div class="metric"><strong>Synthesize</strong><h3>再组织链</h3><p>配置、替换、重排和拼接形成可实现的扫描架构。</p></div>
 <div class="metric"><strong>Verify</strong><h3>最后证明可用</h3><p>提取实际链结构，验证移位和捕获的时序行为。</p></div>
 </div>
 
@@ -634,14 +638,14 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 <h3>重排与拼接</h3>
 <ul>
 <li>重排减少链连线长度和拥塞。</li>
-<li>跨时钟边界插入 lock-up latch。</li>
+<li>跨时钟边界按条件插入 lock-up latch。</li>
 <li>把 SI/SO 接到可访问端口并保持方向确定。</li>
 <li>负边沿与正边沿单元按可移位次序组织。</li>
 </ul>
 </div>
 </div>
 
-<div class="callout">配置决定测试时间与引脚，替换决定面积与时延，重排决定布线，拼接决定链的正确连接；四者不能互相替代。</div>
+<div class="callout">配置决定测试时间与引脚，替换决定面积与时延，重排决定布线，拼接决定链的正确连接。lock-up latch 只有在跨域偏斜小于移位时钟脉冲宽度或占空比时，才能容忍任意时钟次序；否则应降低移位频率或调整占空比。</div>
 
 <p class="small">依据：[1] §2.7.2（印刷页 79–83）。</p>
 
@@ -709,19 +713,19 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 
 <!-- _class: dense -->
 
-# 完整成本例题：20000 位状态、1000 个图形与不同链数
+# 完整成本例题：10000 位状态、1000 个图形与不同链数
 
 <div class="grid-2">
 <div class="compare-panel">
 <h3>扫描时间</h3>
-<p>取 20 条平衡链，L=1000；10 条链，L=2000；单链，L=20000。</p>
-<div class="formula">20 链：(1001)×1000+1000 = 1,002,000 周期<br>10 链：(1001)×2000+1000 = 2,003,000 周期<br>1 链：(1001)×20000+1000 = 20,021,000 周期</div>
-<p>在 100 MHz 下分别约为 10.02 ms、20.03 ms、200.21 ms。</p>
+<p>取 20 条平衡链，L=500；10 条链，L=1000；单链，L=10000。</p>
+<div class="formula">20 链：(1001)×500+1000 = 501,500 周期<br>10 链：(1001)×1000+1000 = 1,002,000 周期<br>1 链：(1001)×10000+1000 = 10,011,000 周期</div>
+<p>在 100 MHz 下分别约为 5.02 ms、10.02 ms、100.11 ms。</p>
 </div>
 <div class="compare-panel highlight">
 <h3>面积示例</h3>
-<p>原始组合逻辑 C=200000 等效门；M=10000 个触发器按 10 门计；8000 个 MUX-D 单元每个增加 4 门。</p>
-<div class="formula">ΔA/A<sub>0</sub> = 32000/(200000+100000) ≈ 10.67%</div>
+<p>原始组合逻辑 C=200000 等效门；M=10000 个触发器按 10 门计；10000 个 MUX-D 单元每个增加 4 门。</p>
+<div class="formula">ΔA/A<sub>0</sub> = 40000/(200000+100000) ≈ 13.33%</div>
 <p>尚未计入布线、锁存器、扫描控制和时钟树。</p>
 </div>
 </div>
@@ -782,14 +786,14 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 <h3>Error-resilient scan</h3>
 <ul>
 <li>系统触发器与影子扫描部分并行保存状态。</li>
-<li>软错误使两路不一致时，C-element 保持先前正确值。</li>
+<li>两路不一致时，C-element 保持先前输出；若软错误已越过 C-element 并写入 keeper，仍可能继续传播。</li>
 <li>测试模式下仍可移位和捕获。</li>
 <li>代价是更多控制信号、时钟和面积。</li>
 </ul>
 </div>
 </div>
 
-<div class="callout warning">Snapshot 解决诊断可见性，Error-resilient scan 解决在线软错误保护；二者都不是单纯提高固定型覆盖率的扫描变体。</div>
+<div class="callout warning">Snapshot 提供运行状态可见性；Error-resilient scan 降低部分在线软错误传播风险，但不能保护已经越过 C-element 或进入下游存储元件的状态。</div>
 
 <p class="small">依据：[1] §2.8.2–§2.8.3（印刷页 88–92）。</p>
 
@@ -824,7 +828,7 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 </div>
 </div>
 
-<div class="callout">RTL scan synthesis 插入扫描等价结构；pseudo RTL scan synthesis 只声明 PPI/PPO 和链边界，便于后续集成 BIST、压缩和边界扫描。</div>
+<div class="callout">RTL scan synthesis 插入扫描等价结构；pseudo RTL scan synthesis 只声明 PPI/PPO，并把它们接到 PI/PO，供后续综合使用；这一阶段不插入串行扫描链。</div>
 
 <p class="small">依据：[1] §2.9（印刷页 92–95）。</p>
 
@@ -849,7 +853,7 @@ n=4096 时地址 12 位。传统 RAS 可减少切换和部分测试数据，但�
 <p class="small">依据：[1] 第 2 章 §2.1–§2.9（印刷页 37–95）。</p>
 
 <!--
-回收度量、结构、规则、验证和成本五层。最后的口头问题把全章评价链收束到四个证据维度。扫描不是“插入即完成”，而是需要结构正确、时序可预测和经济可接受。
+回收度量、结构、规则、验证和成本五层。最后的口头问题把全章评价归纳为四类可验证结果。扫描不是“插入即完成”，而是需要结构正确、时序可预测和经济可接受。
 -->
 
 ---

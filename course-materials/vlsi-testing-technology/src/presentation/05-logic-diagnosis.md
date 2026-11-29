@@ -13,22 +13,22 @@ footer: '第 5 章 · 逻辑诊断'
 
 # 逻辑诊断
 
-## 从一条失败工单，走向可复核的缺陷候选
+## 从一条失败记录，走向可检查的缺陷候选
 
 <div class="tag-row">
-  <span class="tag">故事驱动</span>
+  <span class="tag">工程案例</span>
   <span class="tag">因果关系</span>
   <span class="tag">候选排序</span>
   <span class="tag">扫描链</span>
   <span class="tag">BIST 诊断</span>
 </div>
 
-<p class="small">3 × 45 分钟纯理论课堂 · 3 个独立工程故事 · [1] 第 7 章</p>
+<p class="small">3 × 45 分钟纯理论课堂 · 3 个工程案例 · [1] 第 7 章</p>
 
 <span class="source">理论依据：[1] 第 7 章，印刷页 397–450</span>
 
 <!--
-本章按三节独立故事重写。每节都回答一个完整工程问题，但共同使用“故事—概念—机制—手算—边界—离堂题”模板。
+本章按三个工程问题组织。每节都完成问题定义、概念说明、机制分析、手算、限制和课堂练习。
 -->
 
 ---
@@ -59,20 +59,20 @@ footer: '第 5 章 · 逻辑诊断'
 
 <!-- _class: dense -->
 
-# 每节课使用同一张教学模板
+# 三节课的共同分析步骤
 
 <div class="lesson-template">
-  <div><strong>1 · 工单 0–5′</strong><span>先出现一个必须做决定的生产或调试问题。</span></div>
+  <div><strong>1 · 工程问题 0–5′</strong><span>先提出生产或调试中的具体问题。</span></div>
   <div><strong>2 · 概念 5–15′</strong><span>只引入解决该问题需要的对象、定义和图。</span></div>
   <div><strong>3 · 机制 15–24′</strong><span>把一个算法拆成可以口头复述的状态转换。</span></div>
   <div><strong>4 · 手算 24–34′</strong><span>用小型响应表、位流或候选表走完一次。</span></div>
   <div><strong>5 · 边界 34–40′</strong><span>说明方法何时失效，以及报告不能证明什么。</span></div>
-  <div><strong>6 · 离堂 40–45′</strong><span>完成一道迁移题，并留下通往下一课的问题。</span></div>
+  <div><strong>6 · 课堂练习 40–45′</strong><span>完成一道拓展练习，并留下下一节的问题。</span></div>
 </div>
 
 <div class="formula">
   <span class="formula-label">课堂节奏</span>
-  每节课 = 一个故事 + 一张核心图 + 一次手算 + 一个可复核结论
+  每节以一个工程问题、一张核心图、一次手算和一个可检查结论组织
 </div>
 
 ---
@@ -139,19 +139,19 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/diagnosis-layers.svg" alt="制造测试、逻辑诊断和物理失效分析的分工">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>测试回答“是否通过”。</li>
       <li>诊断回答“哪些模型内位置能解释失败”。</li>
       <li>物理失效分析回答“硅片里真正发生了什么”。</li>
     </ul>
-    <p>越往右，证据越接近物理事实，但检查和设备成本也越高。</p>
+    <p>越往右，结果越接近物理事实，但检查和设备成本也越高。</p>
   </div>
 </div>
 
 ---
 
-# 诊断输出必须写成“候选 + 排名 + 证据边界”
+# 诊断输出必须写成“候选 + 排名 + 结论限制”
 
 <div class="grid-2">
   <div class="concept">
@@ -160,22 +160,22 @@ footer: '第 5 章 · 逻辑诊断'
     <p>没有具体候选、没有失败向量、没有排名依据，也没有说明模型遗漏。</p>
   </div>
   <div class="concept">
-    <h3>一份可复核的报告</h3>
+    <h3>一份可检查的报告</h3>
     <p>候选 `{C17, DFF_42, net_183}`；按可修复向量排序；列出支持的测试向量、未解释输出和可能遗漏的桥接/多缺陷。</p>
   </div>
 </div>
 
-<div class="callout question">本章所有方法都围绕同一件事：把“可能是哪里”变成可检查、可比较、可反驳的证据。</div>
+<div class="callout question">本章所有方法都围绕同一件事：把“可能是哪里”变成可检查、可比较、可反驳的结果。</div>
 
 ---
 
-# 工单 1：三片失效分析名额该给谁？
+# 案例 1：三片失效分析名额该给谁？
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 01 · Wafer Sort Room</span>
+    <span class="scene">晶圆分选诊断</span>
     <blockquote>“Lot L23 的良率从 91% 掉到 68%。测试机只告诉我们哪些 die 失败，我们却只有三个切片名额。”</blockquote>
-    <p class="stakes">交付物不是一句“可能短路”，而是一份候选位置排序，帮助 FA 工程师先检查最有把握的区域。</p>
+    <p class="stakes">报告内容不是一句“可能短路”，而是一份候选位置排序，帮助 FA 工程师先检查最有把握的区域。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>已知</strong><span>无故障门级网表、ATE 测试图形、失败芯片的实际响应。</span></div>
@@ -185,7 +185,7 @@ footer: '第 5 章 · 逻辑诊断'
 </div>
 
 <!--
-本课先不讨论复杂现场。学生只需要回答：从黑箱失败数据到少量候选，第一层工具是什么。
+本节先不讨论复杂现场。学生只需要回答：从黑箱失败数据到少量候选，第一层工具是什么。
 -->
 
 ---
@@ -213,7 +213,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
 </div>
 
-<div class="callout">同一条测试向量既能用于判定，也能成为诊断证据；区别在问题是“是否失败”还是“为什么失败”。</div>
+<div class="callout">同一条测试向量既能用于判定，也能成为诊断信息；区别在问题是“是否失败”还是“为什么失败”。</div>
 
 <span class="source">[1] 7.1 节，印刷页 397–401</span>
 
@@ -233,7 +233,7 @@ footer: '第 5 章 · 逻辑诊断'
   <p>只要某个输出对出现不一致，该测试向量就是失败向量；产生不一致的输出称为失配输出。</p>
 </div>
 
-<div class="callout warning">失败芯片内部不可直接读取。诊断只能在无故障网表和外部响应之间推理，因此结论始终带模型边界。</div>
+<div class="callout warning">芯片内部状态通常不能逐一直接探测。诊断依赖扫描链、BIST 和片上调试结构等 DFT 机制提供的观测，因此结论始终受模型和可观测范围限制。</div>
 
 <span class="source">[1] Definitions 7.1–7.3，印刷页 400 与 406</span>
 
@@ -265,7 +265,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 无故障基线、失败向量与通过向量都属于证据
+# 无故障基线、失败向量与通过向量共同构成诊断依据
 
 <div class="grid-3">
   <div class="concept">
@@ -298,8 +298,8 @@ footer: '第 5 章 · 逻辑诊断'
 | 诊断分辨率 | 报告了多少候选？ | 候选少，但可能全部漏掉真实位置；对纯排名列表没有意义 |
 | 首次命中 | 第一个真实缺陷出现在排名第几？ | 只对带排名工具有意义 |
 | Top-N 命中 | 前 N 个候选中命中多少个真实缺陷？ | 多缺陷芯片要按根因数评价 |
-| 成功率 | 物理检查一次能命中多少芯片？ | 与允许检查时间和资源有关 |
-| 运行时间 | 是否能在生产决策周期内完成？ | 快但定位不准没有工程价值 |
+| 成功率 | 在一次芯片检查会话中，至少命中一个真实缺陷的芯片比例 | 与允许检查时间和资源有关 |
+| 运行时间 | 是否能在生产判定周期内完成？ | 快但定位不准没有工程价值 |
 
 <div class="formula">
   <span class="formula-label">候选集合型工具</span>
@@ -322,7 +322,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
   <div class="compare-panel highlight">
     <h3>较宽但可靠</h3>
-    <p>工具报告 8 个候选，前三个覆盖大多数真实位置，并给出未解释证据。</p>
+    <p>工具报告 8 个候选，前三个覆盖大多数真实位置，并给出未解释失配。</p>
     <p><strong>分辨率不是 1，但 FA 队列更有用。</strong></p>
   </div>
 </div>
@@ -389,16 +389,16 @@ footer: '第 5 章 · 逻辑诊断'
 
 <div class="formula">
   <span class="formula-label">完整响应字典</span>
-  |D| = O(F × V × O<sub>bits</sub>)
+  |D| = O(F × V × O)
 </div>
 
 <div class="grid-3">
   <div class="metric"><h3>F</h3><strong>故障数</strong><p>故障点 × 每点故障类型。</p></div>
   <div class="metric"><h3>V</h3><strong>测试向量数</strong><p>失败与未失败向量都可能参与区分。</p></div>
-  <div class="metric"><h3>O</h3><strong>可观察位数</strong><p>主输出与伪输出都计入。</p></div>
+  <div class="metric"><h3>O</h3><strong>可观察输出数</strong><p>主输出与全扫描形成的伪输出总数；全扫描把触发器数据输入端作为伪输出。</p></div>
 </div>
 
-<div class="callout">全扫描把内部节点变成伪输出，但输出位数增加后，完整字典可能比想象中更大。</div>
+<div class="callout">全扫描提高内部状态的可观测性，但可观察输出数增加后，完整字典也会显著增大。</div>
 
 <span class="source">[1] 7.2.1 节，印刷页 401–403</span>
 
@@ -411,7 +411,7 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/fault-signature.svg" alt="候选故障响应签名矩阵与实测失败签名">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>每一行是一个候选故障在全部向量下的响应。</li>
       <li>第一行是无故障基线，不是候选。</li>
@@ -433,11 +433,11 @@ footer: '第 5 章 · 逻辑诊断'
 
 <div class="worked-box">
   <div class="worked-step"><b>1</b><p><strong>比较</strong> X 与 g，得到失败向量 v2、v3。</p></div>
-  <div class="worked-step"><b>2</b><p><strong>筛选</strong> 候选签名必须至少在相同向量上产生对应的失配。</p></div>
+  <div class="worked-step"><b>2</b><p><strong>筛选</strong> 候选取值必须在每个向量、每个输出上与实测完整响应一致；若允许近似匹配，必须另行定义距离和容差。</p></div>
   <div class="worked-step"><b>3</b><p><strong>报告</strong> 不能只报“v2 失败”，还要报失败输出和候选集合。</p></div>
 </div>
 
-<div class="callout warning">通过向量也是证据。一个候选若在 X 正常的向量上产生新失配，就不能与完整 syndrome 相符。</div>
+<div class="callout warning">通过向量也是诊断依据。一个候选若在 X 正常的向量上产生新失配，就不能与完整 syndrome 相符。</div>
 
 ---
 
@@ -515,13 +515,13 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
 </div>
 
-<div class="callout question">如果树太浅，问题不是树画得不好，而是测试证据本身不够。</div>
+<div class="callout question">如果树太浅，问题不是树画得不好，而是测试数据本身不够。</div>
 
 <span class="source">[1] 7.2.1 节，诊断树与字典压缩，印刷页 403–405</span>
 
 ---
 
-# 诊断树实例：每个分支都是一次证据检查
+# 诊断树实例：每个分支都是一次观测检查
 
 <div class="bitstream">
   <span class="label">full set</span>{f1, f2, f3, f4, f5}<br>
@@ -535,7 +535,7 @@ footer: '第 5 章 · 逻辑诊断'
   <div class="worked-step"><b>3</b><p><strong>到达叶子</strong> 叶子可以只有一个故障，也可能是一组诊断等价故障。</p></div>
 </div>
 
-<div class="callout">观测签名 <code>0 1 1 0 1</code> 沿诊断树最终只能到达 f5；这是教材例 7.1 的模型内结论。</div>
+<div class="callout">沿诊断树最终到达的是一个叶子；若当前测试集无法区分多个故障，该叶子会包含一个诊断等价类，不能强行缩成单一候选。</div>
 
 <span class="source">[1] 7.2.1 节，例 7.1 与图 7.2，印刷页 402–403</span>
 
@@ -618,9 +618,9 @@ footer: '第 5 章 · 逻辑诊断'
 </div>
 
 <div class="grid-3">
-  <div class="concept"><h3>恢复什么</h3><p>能拆开最大等价类的输出位，而不是任意丢失的输出位。</p></div>
-  <div class="concept"><h3>何时停止</h3><p>候选组大小满足 FA 队列需要，或达到存储上限。</p></div>
-  <div class="concept"><h3>如何验收</h3><p>用原始完整字典对照，确认恢复后的组确实被拆开。</p></div>
+  <div class="concept"><h3>恢复目标</h3><p>从通过/失败字典逐步恢复输出列，使已建模故障恢复完整诊断分辨率。</p></div>
+  <div class="concept"><h3>何时停止</h3><p>恢复结果达到原始完整字典的区分能力；若存储不足，则必须明确记录尚未区分的候选组。</p></div>
+  <div class="concept"><h3>如何验收</h3><p>用原始完整字典对照，确认恢复后的诊断等价类与完整响应定义一致。</p></div>
 </div>
 
 ---
@@ -646,7 +646,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
 </div>
 
-<div class="callout warning">除非额外建立并验证概率模型，否则排名只是一条可解释的检查顺序，不是“候选 A 有 80% 概率”。</div>
+<div class="callout warning">除非额外建立并验证概率模型，否则排名只是一条可说明的检查顺序，不是“候选 A 有 80% 概率”。</div>
 
 <span class="source">[1] 7.1–7.2.1 节，印刷页 400–405</span>
 
@@ -656,7 +656,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 <div class="takeaways">
   <li>测试把芯片变成 PASS/FAIL；诊断把失败响应变成候选集合。</li>
-  <li>失败签名必须与无故障基线共同解释，正常向量也属于证据。</li>
+  <li>失败签名必须与无故障基线共同解释，正常向量也属于诊断依据。</li>
   <li>完整字典查询快但存储大；通过/失败字典更小但可能增加等价候选组。</li>
   <li>分辨率只描述候选组大小，准确性还取决于真实缺陷是否落在候选里。</li>
   <li>故障字典只能解释已建模的故障，不能自动覆盖桥接、多缺陷或未建模机制。</li>
@@ -664,14 +664,14 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 离堂题 1：给 FA 写第一封邮件
+# 课堂练习 1：给 FA 写第一封邮件
 
 <div class="exit-card">
   <h2>用 5 行完成一份候选报告</h2>
   <ol>
     <li>失败向量与失配输出是什么？</li>
     <li>候选集合与诊断分辨率是什么？</li>
-    <li>哪个正常向量提供了排除证据？</li>
+    <li>哪个正常向量提供了排除依据？</li>
     <li>哪一个候选是等价类，不能强行二选一？</li>
     <li>字典模型遗漏了哪一类缺陷？</li>
   </ol>
@@ -692,11 +692,11 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 工单 2：字典没命中，而且报表显示两个异常区
+# 案例 2：字典没命中，而且报表显示两个异常区
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 02 · Customer Return Lab</span>
+    <span class="scene">客户退片诊断</span>
     <blockquote>“同一颗退回芯片在六条向量上失败，但没有一条故障字典签名完全匹配。客户认为是设计问题，制造团队认为是封装缺陷。”</blockquote>
     <p class="stakes">这次不能再假定只有一个固定型故障。任务是生成竞争候选、解释哪些输出被修复，并设计新的区分实验。</p>
   </div>
@@ -709,7 +709,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 本课目标：从“候选区域”走到“可排序假设”
+# 本节目标：从“候选区域”走到“可排序假设”
 
 <div class="lecture-roadmap">
   <div>结构裁剪</div>
@@ -720,7 +720,7 @@ footer: '第 5 章 · 逻辑诊断'
 </div>
 
 <div class="exercise">
-  <h3>离堂能力</h3>
+  <h3>练习目标</h3>
   <p>给定一份失败响应和一个小网表，先说明单故障假设为何失败，再用结构裁剪、注入评分和诊断向量保留至少两个竞争原因。</p>
 </div>
 
@@ -793,7 +793,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
 </div>
 
-<div class="callout warning">算法结果不能脱离假设解读。“只报一个候选”可能来自强假设，不来自芯片证据充分。</div>
+<div class="callout warning">算法结果不能脱离假设解读。“只报一个候选”可能来自强假设，不来自芯片依据充分。</div>
 
 <span class="source">[1] 7.2.2–7.2.5 节，印刷页 405–427</span>
 
@@ -806,7 +806,7 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/d-symbol.svg" alt="D 和 D-bar 分别表示无故障与故障电路的一对值">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>同样的输入同时作用于无故障和故障模型。</li>
       <li><code>D=1/0</code> 表示正常为 1、故障为 0。</li>
@@ -900,7 +900,7 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/backtrace-example.svg" alt="AND、NAND 和 OR 电路中的反向追踪候选">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>从无故障模型的 z=0 反向追踪；失败芯片 z=1。</li>
       <li>OR 输出为 0，两路扇入共同维持输出。</li>
@@ -946,7 +946,7 @@ footer: '第 5 章 · 逻辑诊断'
   <div class="worked-step"><b>3</b><p><strong>下一步</strong> 对候选逐一注入故障值，检查能否复现实际 syndrome。</p></div>
 </div>
 
-<div class="callout warning">反向追踪只做必要性和结构可达性筛选，不保证每个保留候选都能解释全部证据。</div>
+<div class="callout warning">反向追踪只做必要性和结构可达性筛选，不保证每个保留候选都能解释全部失配。</div>
 
 ---
 
@@ -1033,7 +1033,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
   <div class="concept">
     <h3>可修复输出数</h3>
-    <p>候选改善了多少具体失配输出，可作为次级证据。</p>
+    <p>候选改善了多少具体失配输出，可作为次级指标。</p>
   </div>
   <div class="concept">
     <h3>新增失配惩罚</h3>
@@ -1052,14 +1052,14 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 多缺陷让“一个候选解释全部证据”失效
+# 多缺陷让“一个候选解释全部失配”失效
 
 <div class="figure-explainer">
   <figure>
     <img src="assets/ch05/multi-defect.svg" alt="多个失配输出、重叠扇入锥与两个缺陷">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>三个失配输出不等于三个独立故障。</li>
       <li>两个根因的扇入锥可以重叠。</li>
@@ -1112,7 +1112,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
 </div>
 
-<div class="callout warning">教材报告过从 72.3 个主候选降到 3.7 个词级候选的历史案例，但那是特定设计数据，不能当作本课程或你项目的预期收益。</div>
+<div class="callout warning">教材报告过从 72.3 个主候选降到 3.7 个词级候选的历史案例，但那是特定设计数据，不能当作课程或实际项目的预期收益。</div>
 
 <span class="source">[1] Definitions 7.8–7.12，印刷页 420–425</span>
 
@@ -1158,33 +1158,33 @@ footer: '第 5 章 · 逻辑诊断'
     <p>至少一个输出不同，该向量可把 f1 与 f2 放入不同诊断组。</p>
   </div>
   <div class="concept">
-    <h3>若 ATPG 无解</h3>
-    <p>在该 ATPG 模型和约束下，两候选不可区分；报告应写“当前模型下等价”，不能写成物理等价。</p>
+    <h3>若完备搜索证明不可满足</h3>
+    <p>在该 ATPG 模型和约束下，两候选不可区分；报告应写“当前模型下等价”，不能写成物理等价。超时、资源中止或工具未找到向量都不能据此证明等价。</p>
   </div>
 </div>
 
-<div class="callout">诊断向量解决的是“证据设计”，不是提高制造测试覆盖率。</div>
+<div class="callout">诊断向量解决的是“观测设计”，不是提高制造测试覆盖率。</div>
 
 ---
 
-# 桥接故障不只是“两个节点都卡住”
+# 桥接故障的逻辑模型不能覆盖所有短接行为
 
 <div class="grid-3">
   <div class="concept">
-    <h3>AND 型桥接</h3>
+    <h3>AND 型逻辑桥接</h3>
     <p>被短接信号表现为逻辑 AND 的投票关系。一个强 0 可能覆盖其他节点的 1。</p>
   </div>
   <div class="concept">
-    <h3>OR 型桥接</h3>
+    <h3>OR 型逻辑桥接</h3>
     <p>被短接信号表现为逻辑 OR 的投票关系。一个强 1 可能覆盖其他节点的 0。</p>
   </div>
   <div class="concept">
-    <h3>Dominant 桥接</h3>
+    <h3>Dominant 逻辑桥接</h3>
     <p>某个驱动器占主导，使另一个受害节点跟随其值；故障可能随输入条件改变表现。</p>
   </div>
 </div>
 
-<div class="callout warning">桥接缺陷在不同向量、驱动强度和方向上可能产生不同受害者信号，因此单固定型签名经常无法精确解释。</div>
+<div class="callout warning">真实短接可能停留在非 0/1 的模拟电压，并被不同阈值的扇出门解释成不同逻辑值（Byzantine 现象）；因此 AND/OR/dominant 只能作为可选逻辑模型，不能覆盖全部桥接行为。</div>
 
 <span class="source">[1] 7.2.5 节与练习 7.3，印刷页 427、451</span>
 
@@ -1218,7 +1218,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 # 一份多缺陷诊断报告应包含什么？
 
-| 内容 | 必要证据 | 不能省略的风险 |
+| 内容 | 必要数据 | 不能省略的风险 |
 |---|---|---|
 | 候选区域 | 扇入锥或分区来源 | 交集为空、多缺陷并集过大 |
 | 候选排序 | 可修复向量、可修复输出、惩罚项 | 权重是启发式，不是概率 |
@@ -1235,14 +1235,14 @@ footer: '第 5 章 · 逻辑诊断'
 <div class="takeaways">
   <li>结构裁剪先把网表缩小到与失配输出相关的扇入锥。</li>
   <li>反向追踪根据当前门值和敏化条件继续做功能裁剪，不能靠错误口诀。</li>
-  <li>注入评估要求候选解释原失配且不制造新失配，可修复向量是最强证据。</li>
+  <li>注入评估要求候选解释原失配且不制造新失配，可修复向量是最直接支持。</li>
   <li>多缺陷需要先解释独立原因、再重分区，不能直接把失配输出分成相同数量的故障。</li>
-  <li>诊断 ATPG 主动生成区分证据，但结论仍受 ATPG 模型和故障假设限制。</li>
+  <li>诊断 ATPG 主动生成区分测试，但结论仍受 ATPG 模型和故障假设限制。</li>
 </div>
 
 ---
 
-# 离堂题 2：保留两个假设，而不是编造一个答案
+# 课堂练习 2：保留两个假设，而不是编造一个答案
 
 <div class="exit-card">
   <h2>给定候选 A、B 与三个失败向量</h2>
@@ -1270,11 +1270,11 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 工单 3：一条扫描链把所有模式都变成同一段错误位流
+# 案例 3：一条扫描链把所有模式都变成同一段错误位流
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 03 · First Silicon Bring-up</span>
+    <span class="scene">首硅上电诊断</span>
     <blockquote>“八条扫描链里只有 chain 5 异常。逻辑单元测试还能通过，但这条链每次移出都在固定位置之后失真。逻辑 BIST 只留下几个失败签名。”</blockquote>
     <p class="stakes">问题不再是某个组合输出错了，而是扫描移入、捕获或移出路径上的一个单元可能污染后续整段位流。</p>
   </div>
@@ -1287,7 +1287,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 本课目标：把被压缩的时间与空间信息找回来
+# 本节目标：把被压缩的时间与空间信息找回来
 
 <div class="lecture-roadmap">
   <div>理解扫描链</div>
@@ -1298,8 +1298,8 @@ footer: '第 5 章 · 逻辑诊断'
 </div>
 
 <div class="exercise">
-  <h3>离堂能力</h3>
-  <p>给定一条扫描链和一组观测位流，先判断故障类型，再选择硬件反相、注入模拟、功能剖面、区间二分或确定性掩码中的一种证据路径。</p>
+  <h3>练习目标</h3>
+  <p>给定一条扫描链和一组观测位流，先判断故障类型，再选择硬件反相、注入模拟、功能剖面、区间二分或确定性掩码中的一种观测路径。</p>
 </div>
 
 ---
@@ -1311,7 +1311,7 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/scan-chain.svg" alt="扫描输入、扫描单元、组合逻辑捕获和扫描输出">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>Shift in：把测试图形逐拍送入扫描单元。</li>
       <li>Capture：功能时钟打一拍，把逻辑响应装入触发器。</li>
@@ -1330,7 +1330,7 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/scan-cell.svg" alt="MUX-D 扫描触发器的功能输入、扫描输入、扫描使能和输出">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li><code>SE=0</code> 时选择功能输入 D，正常捕获组合逻辑。</li>
       <li><code>SE=1</code> 时选择扫描输入 SI，逐拍形成移位链。</li>
@@ -1455,7 +1455,7 @@ footer: '第 5 章 · 逻辑诊断'
 <div class="grid-2">
   <div class="concept">
     <h3>能回答什么</h3>
-    <p>全 0 或全 1 图像优先提示固定型方向；特定重复模式可能提示跳变或桥接。</p>
+    <p>全 0 或全 1 图像优先提示固定型方向；缺失跳变提示跳变故障。桥接需要另行建模和检查。</p>
   </div>
   <div class="concept">
     <h3>不能回答什么</h3>
@@ -1478,7 +1478,7 @@ footer: '第 5 章 · 逻辑诊断'
 </div>
 
 <div class="formula">
-  <span class="formula-label">硬件成本换位置证据</span>
+  <span class="formula-label">硬件成本换位置结果</span>
   额外异或/控制 = 更直接的链内定位能力
 </div>
 
@@ -1563,13 +1563,13 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/bist-diagnosis.svg" alt="PRPG、多条扫描链、组合逻辑、MISR 与压缩签名">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>PRPG 生成大量内部测试图形。</li>
       <li>扫描链和组合逻辑产生多拍响应。</li>
       <li>MISR 把多拍、多位响应压缩成少量签名。</li>
     </ul>
-    <p>测试通过压缩变得可承受，诊断却必须从未压缩的运行或分区中恢复证据。</p>
+    <p>测试通过压缩变得可承受，诊断却必须从未压缩的运行或分区中恢复观测信息。</p>
   </div>
 </div>
 
@@ -1621,8 +1621,10 @@ footer: '第 5 章 · 逻辑诊断'
 
 <div class="bitstream">
   <span class="label">BIST pattern</span>01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16<br>
-  <span class="label">known result</span>P  P  P  P  P  P  P  P  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>
+  <span class="label">解释用真值</span>P  P  P  P  P  P  P  P  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>  <span class="fault-bit">F</span>
 </div>
+
+<p class="small">诊断算法事先并不知道逐拍 P/F；图中的结果只是用于解释区间重跑后的签名如何缩小首个失败窗口。</p>
 
 <div class="worked-box">
   <div class="worked-step"><b>1</b><p><strong>[1..8] 重跑</strong> 通过 → 首个失败在 [9..16]。</p></div>
@@ -1645,23 +1647,23 @@ footer: '第 5 章 · 逻辑诊断'
 </div>
 
 <div class="grid-2">
-  <div class="concept"><h3>二分搜索</h3><p>运行次数少、顺序自适应，但要求 PRPG/模式计数器可从指定种子与位置重新开始。</p></div>
-  <div class="concept"><h3>区间卸载</h3><p>一次保存多个区间，减少重跑次数，但增加测试设备存储与数据搬运。</p></div>
+  <div class="concept"><h3>二分搜索</h3><p>存储少、重跑次数多且顺序自适应；要求 PRPG/模式计数器可从指定种子与位置重新开始。</p></div>
+  <div class="concept"><h3>区间卸载</h3><p>重跑次数少，但需要保存多个区间签名和失败窗口原始响应，增加测试设备存储与数据搬运。</p></div>
 </div>
 
 <span class="source">[1] 7.4.2 节，例 7.21–7.22，印刷页 443–446</span>
 
 ---
 
-# 诊断成本三角：运行次数、存储、定位分辨率
+# BIST 诊断的运行次数、存储与定位分辨率
 
 <div class="grid-3">
-  <div class="metric"><h3>运行次数</h3><strong>↓</strong><p>二分搜索可能需要多次 BIST 重跑；区间卸载尝试减少重跑。</p></div>
-  <div class="metric"><h3>测试存储</h3><strong>↑</strong><p>保存非压缩响应或多个区间签名增加 ATE 存储和后处理。</p></div>
-  <div class="metric"><h3>分辨率</h3><strong>↑</strong><p>更多分区、更多掩码或更多响应位可以恢复位置，但提高代价。</p></div>
+  <div class="metric"><h3>运行次数</h3><strong>↓</strong><p>二分搜索通过多次区间重跑确定首个失败窗口；区间卸载减少重跑次数。</p></div>
+  <div class="metric"><h3>测试存储</h3><strong>↑</strong><p>区间卸载保存多个区间签名和失败窗口响应，增加 ATE 存储和后处理。</p></div>
+  <div class="metric"><h3>分辨率</h3><strong>↑</strong><p>确定性掩码可更精确恢复空间位置，但需要额外控制与多次运行。</p></div>
 </div>
 
-<div class="callout">BIST 诊断没有免费午餐：三种资源不能同时最省。方案选择取决于 FA 时间预算、测试设备能力和需要的定位粒度。</div>
+<div class="callout">不同诊断方法在运行次数、存储和定位分辨率上取舍不同，方案选择取决于 FA 时间预算、测试设备能力和所需定位粒度。</div>
 
 <span class="source">[1] 7.4.2–7.4.3 节，印刷页 443–449</span>
 
@@ -1674,7 +1676,7 @@ footer: '第 5 章 · 逻辑诊断'
     <img src="assets/ch05/mask-matrix.svg" alt="扫描链与扫描切片矩阵以及确定性掩码选择">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>每一列是一条扫描链。</li>
       <li>每一行是一个扫描切片/时间窗口。</li>
@@ -1691,8 +1693,8 @@ footer: '第 5 章 · 逻辑诊断'
 <div class="compare">
   <div class="compare-panel">
     <h3>伪随机掩码</h3>
-    <p>每次让不同子集进入 MISR，多次签名形成包含/排除证据。</p>
-    <p>实现简单、并行度高，但定位精度依赖掩码集合和错误数。</p>
+    <p>每次让不同子集进入 MISR，多次签名形成包含/排除结果。</p>
+    <p>可在一次测试设备运行中收集全部所需签名，但需要足够存储，并且不保证精确定位。</p>
   </div>
   <div class="compare-panel highlight">
     <h3>确定性掩码</h3>
@@ -1701,7 +1703,7 @@ footer: '第 5 章 · 逻辑诊断'
   </div>
 </div>
 
-<div class="callout question">诊断是选择“可接受证据”的过程：你要的是快、存储少，还是可证明地定位到唯一单元？</div>
+<div class="callout question">诊断方案要在运行时间、存储量和定位分辨率之间取舍；三者很难同时达到最优。</div>
 
 ---
 
@@ -1731,15 +1733,15 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 先选可观测证据，再选诊断算法
+# 先选可观测结果，再选诊断算法
 
-| 现场限制 | 优先证据 | 合理方法 | 仍不能证明 |
+| 现场限制 | 优先观测 | 合理方法 | 仍不能证明 |
 | --- | --- | --- | --- |
 | 可修改扫描单元 | 图像边界与硬件模式 | 反相辅助 | 物理缺陷机制 |
 | 无额外硬件 | 完整位流映射 | scan-capture-scan 注入 | 模型外桥接行为 |
 | 多张功能快照 | 频率剖面 | 平滑与边缘检测 | 单次测量的因果性 |
 | 只保存区间签名 | 失败时间窗口 | 二分或区间卸载 | 精确扫描单元位置 |
-| 可控制链与切片掩码 | 空间分区证据 | 确定性掩码 | 协议外或间歇故障 |
+| 可控制链与切片掩码 | 空间分区结果 | 确定性掩码 | 协议外或间歇故障 |
 
 <div class="callout question">方法选择由“还能观察到什么”决定，不由算法名称的复杂度决定。</div>
 
@@ -1747,7 +1749,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-# 回到工单 3：怎样组合证据，而不是只选一个算法
+# 回到案例 3：怎样组合观测结果，而不是只选一个算法
 
 <div class="flow">
   <div class="flow-step">Flush 先分类</div>
@@ -1759,7 +1761,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 <div class="grid-2">
   <div class="concept">
-    <h3>证据链</h3>
+    <h3>诊断流程</h3>
     <p>先排除逻辑模式问题，再确定链故障类别；然后用独立实验缩小到链段，最后在 BIST 中恢复时间和空间。</p>
   </div>
   <div class="concept">
@@ -1772,7 +1774,7 @@ footer: '第 5 章 · 逻辑诊断'
 
 # 三种诊断方法放在一起比较
 
-| 方法 | 核心证据 | 优势 | 主要边界 |
+| 方法 | 核心观测 | 优势 | 主要边界 |
 |---|---|---|---|
 | 故障字典 | 预计算响应签名 | 查询快、固定型故障清晰 | 存储大、模型外缺陷无签名 |
 | 注入/排序 | 候选复现 syndrome | 可处理多缺陷与桥接 | 计算量大、评分依赖模型 |
@@ -1780,7 +1782,7 @@ footer: '第 5 章 · 逻辑诊断'
 | BIST 区间 | 重跑窗口与签名 | 恢复失败时间 | 需要可重复种子/模式控制 |
 | BIST 掩码 | 链×切片分区 | 恢复空间位置 | 运行次数、存储和控制成本 |
 
-<div class="callout">诊断方案不是越先进越好，而是证据成本、定位分辨率和物理检查收益之间的选择。</div>
+<div class="callout">诊断方案不是越先进越好，而是诊断成本、定位分辨率和物理检查收益之间的选择。</div>
 
 ---
 
@@ -1790,14 +1792,14 @@ footer: '第 5 章 · 逻辑诊断'
   <div><strong>物理异常</strong><span>缺陷、颗粒、开路、短路、薄弱时序。</span></div>
   <div><strong>逻辑效应</strong><span>故障模型激活后形成错误值。</span></div>
   <div><strong>观测签名</strong><span>失配输出、失败向量、扫描位流或压缩签名。</span></div>
-  <div><strong>候选报告</strong><span>位置、机制、排名、未解释证据与下一步测试。</span></div>
+  <div><strong>候选报告</strong><span>位置、机制、排名、未解释失配与下一步测试。</span></div>
 </div>
 
 <div class="callout warning">每一次翻译都可能丢失信息或引入假设。优秀诊断不是消除所有不确定性，而是让不确定性可见、可验证、可继续缩小。</div>
 
 ---
 
-# 离堂题 3：选择证据路径并写出报告
+# 课堂练习 3：选择观测路径并写出报告
 
 <div class="exit-card">
   <h2>八条扫描链中只有一条失败</h2>
@@ -1819,29 +1821,29 @@ footer: '第 5 章 · 逻辑诊断'
   <li>故障字典用原因到结果换查询速度；因果反演用动态计算换模型灵活性。</li>
   <li>反向追踪必须从敏化条件出发，不能死记某个门的“0/1 口诀”。</li>
   <li>多缺陷需要可修复向量、分区和主动区分实验，而不是强行选一个候选。</li>
-  <li>扫描链诊断恢复空间信息，BIST 区间与掩码恢复时间和空间信息；任何压缩都会改变证据可见性。</li>
+  <li>扫描链诊断恢复空间信息，BIST 区间与掩码恢复时间和空间信息；任何压缩都会改变诊断可见性。</li>
 </div>
 
 ---
 
-# 课件编排参考与方法边界
-
-<p class="small">以下材料只用于课程结构、叙事和图示方式的研究，不复制其正文、图片或习题。</p>
+# 诊断方案检查表
 
 <div class="grid-3">
   <div class="concept">
-    <h3>[2] IC Design Introduction</h3>
-    <p>GitHub 公开课程；采用“前站/当前站/下一站、工程问题、术语卡、检查点”的组织方式。用于观察课程故事链，不作为 VLSI 诊断技术依据。</p>
+    <h3>输入是否完整</h3>
+    <p>确认无故障网表、测试向量、失败响应、时钟模式和故障模型都与被测芯片一致。</p>
   </div>
   <div class="concept">
-    <h3>[3] NTHU VLSI Testing</h3>
-    <p>公开课程项目仓库；展示故障仿真、LFSR 和边界扫描等小型实验对象。用于理解教学案例粒度，不采用其作业或代码内容。</p>
+    <h3>观测是否足够</h3>
+    <p>说明保留的是完整响应、通过/失败字典、扫描位流还是签名，并列出因此丢失的时间或空间信息。</p>
   </div>
   <div class="concept">
-    <h3>[4] OpenROAD</h3>
-    <p>高星开源 EDA 项目；其文档采用“概念—对象—命令—示例—限制”的组织方式。本课只借鉴解释顺序，不把工具文档当成课程理论结论。</p>
+    <h3>结论是否可继续验证</h3>
+    <p>报告候选位置、排序依据、未解释失配和下一项区分实验，不用单一分数代替物理失效分析。</p>
   </div>
 </div>
+
+<span class="source">[1] 第 7 章，印刷页 397–450</span>
 
 ---
 
@@ -1849,10 +1851,4 @@ footer: '第 5 章 · 逻辑诊断'
 
 [1] L.-T. Wang, C.-W. Wu, and X. Wen, Eds., *VLSI Test Principles and Architectures: Design for Testability*. San Francisco, CA, USA: Morgan Kaufmann, 2006.
 
-[2] chenwei810, *IC Design Introduction*, GitHub, accessed 2026-11-25. <https://github.com/chenwei810/IC_Design_Introduction>
-
-[3] laplaceyc, *VLSI-Testing*, GitHub, accessed 2026-11-25. <https://github.com/laplaceyc/VLSI-Testing>
-
-[4] The OpenROAD Project, *OpenROAD*, GitHub, accessed 2026-11-25. <https://github.com/The-OpenROAD-Project/OpenROAD>
-
-<p class="small">[1] 的章、节和印刷页码用于技术内容核对；[2]–[4] 仅用于课件编排观察，不替代教材、标准或实验结果。GitHub 的 stars/forks 只说明关注度，不代表课程质量或技术正确性。</p>
+<p class="small">本章的章节和印刷页码均指上述教材第 7 章。</p>

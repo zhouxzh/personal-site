@@ -12,7 +12,7 @@
 <header>超大规模集成电路测试基础</header>
 
 <h1 id="%E9%80%BB%E8%BE%91%E4%B8%8E%E6%95%85%E9%9A%9C%E4%BB%BF%E7%9C%9F%E6%B5%8B%E8%AF%95%E7%94%9F%E6%88%90">逻辑与故障仿真、测试生成</h1>
-<h2 id="%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E5%88%B0%E4%B8%80%E6%9D%A1%E5%8F%AF%E6%89%A7%E8%A1%8C%E6%B5%8B%E8%AF%95%E5%90%91%E9%87%8F">从一个故障模型到一条可执行测试向量</h2>
+<h2 id="%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%95%85%E9%9A%9C%E6%A8%A1%E5%9E%8B%E5%88%B0%E4%B8%80%E6%9D%A1%E5%8F%AF%E6%96%BD%E5%8A%A0%E7%9A%84%E6%B5%8B%E8%AF%95%E5%90%91%E9%87%8F">从一个故障模型到一条可施加的测试向量</h2>
 <p>超大规模集成电路测试基础 · 第 3 章</p>
 <div class="source">理论依据：VLSI Test Principles and Architectures，第 3、4 章（[1] 印刷页 105–262）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
@@ -41,7 +41,7 @@
 </div>
 </div>
 <div class="callout question">贯穿问题：当电路规模和故障数同时增长时，哪一层抽象可以保留“检测结论”，同时降低计算量？</div>
-<div class="source">[1] 第 3 章 §3.1、§3.4，第 4 章 §4.1–§4.11（印刷页 105–154、161–248）</div>
+<div class="source">[1] 第 3 章 §3.1–§3.4，第 4 章 §4.1–§4.11（印刷页 105–154、161–248）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-header="超大规模集成电路测试基础" data-footer="第 3 章 · 逻辑与故障仿真、测试生成" data-class="divider" data-theme="vlsi-testing" lang="en-US" class="divider" data-marpit-pagination="3" style="--paginate:true;--header:超大规模集成电路测试基础;--footer:第 3 章 · 逻辑与故障仿真、测试生成;--class:divider;--theme:vlsi-testing;" data-marpit-pagination-total="32" data-size="16:9">
@@ -186,7 +186,7 @@
 <span class="formula-label">输入扫描规则</span>
 有任一输入等于 c ⇒ 输出 c ⊕ i<br />
 无控制值但有输入 u ⇒ 输出 u<br />
-全部输入为非控制值 ⇒ 输出 c ⊕ i
+全部输入为非控制值 ⇒ 输出 ¬c ⊕ i
 </div>
 <div class="flow">
 <div class="flow-step">扫描输入，记录是否见 c</div>
@@ -236,7 +236,7 @@ T<sub>out</sub> = T<sub>in</sub> + d<sub>f</sub> − d<sub>r</sub>
 <div class="formula">
 <span class="formula-label">把未知时刻显式化</span>
 V<sup>1</sup> 与 V<sup>2</sup> 的逐位过渡向量 V<sup>+</sup>：<br />
-v<sub>i</sub><sup>+</sup> = v<sub>i</sub><sup>1</sup>（保持不变）；否则为 u
+若 v<sub>i</sub><sup>1</sup> = v<sub>i</sub><sup>2</sup>，则 v<sub>i</sub><sup>+</sup> = v<sub>i</sub><sup>1</sup>；否则 v<sub>i</sub><sup>+</sup> = u
 </div>
 <p>顺序仿真 <code>V¹ → V⁺ → V²</code>。若输出出现 <code>0u0</code> 或 <code>1u1</code>，存在静态 hazard 的最坏情况。六值逻辑可区分静态、上升、下降及静态 hazard；八值逻辑再表达动态 hazard。</p>
 <div class="callout question">若 hazard 接到异步清零端，为什么“最终逻辑值正确”仍可能不足以保证电路正确？</div>
@@ -403,7 +403,7 @@ K = NOR(H,J)       level(K) = 3
 </div>
 <ul>
 <li>第一组向量使 <code>A/1</code> 的故障响应与无故障响应不同，因此检测 <code>A/1</code>。</li>
-<li><code>J/0</code> 在前两组被 <code>H=0</code> 掩盖，第三组 <code>H=0</code> 且 <code>J</code> 正常应为 1，故输出差异出现。</li>
+<li><code>J/0</code> 在前两组没有被激活，因为正常 <code>J=0</code>；第三组正常 <code>J=1</code>、故障值为 0，且 <code>H=0</code> 允许差异传到输出。</li>
 <li>故障一旦被检测即可丢弃，后续向量只继续模拟尚未检测的故障；诊断场景不能随意丢弃。</li>
 </ul>
 <div class="source">[1] 第 3 章 §3.4.1（印刷页 133–135）</div>
@@ -480,7 +480,7 @@ L<sub>z</sub> = ⋃<sub>j∈I</sub> L<sub>j</sub> ∪ {z/(c ⊕ i)}
 <li>每个门保存并发故障列表；条目记录故障编号与该故障下的输入/输出值。</li>
 <li>坏门输出与正常门相同：不可见，不向后传播。</li>
 <li>坏门输出不同：可见，产生坏事件并可能在后继门分叉。</li>
-<li>某个故障被主输出观察到后，可从所有相关列表中删除。</li>
+<li>某个故障被主输出观察到后，可从所有相关列表中删除；若坏门重新与正常门一致，只有非本地故障项可删除，本地故障项仍保留在本门的并发故障列表中。</li>
 </ul>
 <p>这种方法能自然处理 <code>X/Z</code> 和部分延迟/功能模型，并适合时序电路；代价是坏门状态与动态列表可能占用大量内存。</p>
 <div class="source">[1] 第 3 章 §3.4.4（印刷页 143–146）</div>
@@ -501,7 +501,7 @@ L<sub>z</sub> = ⋃<sub>j∈I</sub> L<sub>j</sub> ∪ {z/(c ⊕ i)}
 </div>
 <div class="formula">
 <span class="formula-label">核心存储</span>
-存的是 <strong>F<sub>i,j</sub> − F<sub>i−1,j</sub></strong> 的差异事件，而不是每个故障的完整门级状态
+存的是 <strong>F<sub>i,j</sub> − F<sub>i−1,j</sub></strong> 的存储元件状态差，而不是每个故障的全部门级信号状态
 </div>
 <p>优点是内存明显小于并发法，且在时序电路中可复用故障状态；难点是事件的实际时间顺序可能被“故障次序”打乱，若必须保留精确延迟，就要额外保存时间信息。</p>
 <div class="source">[1] 第 3 章 §3.4.5（印刷页 146–148）</div>
@@ -516,11 +516,11 @@ L<sub>z</sub> = ⋃<sub>j∈I</sub> L<sub>j</sub> ∪ {z/(c ⊕ i)}
 <div class="metric"><strong>关键路径</strong><p>从主输出反向追踪当前向量下的关键线网。</p></div>
 </div>
 <div class="formula">
-<span class="formula-label">故障采样的标准误</span>
-σ<sub>fc</sub> ≈ √(FC(1−FC)/m)
+<span class="formula-label">故障采样的二项式近似</span>
+σ<sub>fc</sub> ≈ √(FC(1−FC)/m) · √((M−m)/(M−1))
 </div>
-<p>若估计覆盖率 <code>FC=0.9</code>、样本 <code>m=1000</code>，则标准误约 <code>0.0095</code>；三倍标准误约 <code>±0.0285</code>。采样偏差比样本量更危险，必须随机且覆盖故障类型。</p>
-<p>STAFAN 用无故障仿真统计 <code>C0_x</code>、<code>C1_x</code> 与敏化概率 <code>O_x</code>，估计 <code>d_x(SA0)=C1_x·O_x</code>，再预测 <code>N</code> 个向量至少检测一次的概率 <code>1−(1−d_x)^N</code>。它适合覆盖率估计，不足以替代精确诊断信息。</p>
+<p>当总体故障数 M 远大于样本数 m 时，末项接近 1。若估计覆盖率 <code>FC=0.9</code>、样本 <code>m=1000</code>，则二项式标准误约 <code>0.0095</code>；三倍标准误约 <code>±0.0285</code>。采样偏差比样本量更危险，必须随机且覆盖故障类型。</p>
+<p>STAFAN 用无故障仿真统计 <code>C0_x</code>、<code>C1_x</code>，以 <code>S_x</code> 表示敏化概率、<code>O_x</code> 表示可观测概率，估计 <code>d_x(SA0)=C1_x·S_x·O_x</code>，再预测 <code>N</code> 个向量至少检测一次的概率 <code>1−(1−d_x)^N</code>；该式进一步假设随机图形彼此独立。它适合覆盖率估计，不足以替代精确诊断信息。</p>
 <div class="source">[1] 第 3 章 §3.4.8（印刷页 151–154）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
 </section>
@@ -532,7 +532,7 @@ L<sub>z</sub> = ⋃<sub>j∈I</sub> L<sub>j</sub> ∪ {z/(c ⊕ i)}
 <thead>
 <tr>
 <th>方法</th>
-<th>主要共享对象</th>
+<th>主要共享信息</th>
 <th style="text-align:right">时间</th>
 <th style="text-align:right">空间</th>
 <th>延迟/时序</th>
@@ -577,7 +577,7 @@ L<sub>z</sub> = ⋃<sub>j∈I</sub> L<sub>j</sub> ∪ {z/(c ⊕ i)}
 </tbody>
 </table>
 </div>
-<p>选择取决于信号变化密度、是否时序、是否含 <code>X/Z</code>、是否需要精确延迟，以及内存上限。多遍划分与分布式执行可控制内存和墙钟时间，但不会消除算法本身的信息损失。</p>
+<p>选择取决于信号变化密度、是否时序、是否含 <code>X/Z</code>、是否需要精确延迟，以及内存上限。多遍划分与分布式执行可控制内存和实际运行时间，但不会消除算法本身的信息损失。</p>
 <div class="callout question">如果目标是“快速估计一亿门设计的覆盖率”，与“定位一块芯片的失效候选”，应优先保留哪类信息？</div>
 <div class="source">[1] 第 3 章 §3.4.6–§3.4.7（印刷页 148–151）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
@@ -603,7 +603,7 @@ P(至少一次检测) = 1 − (1 − d<sub>f</sub>)<sup>N</sup>
 <div class="formula">
 N ≥ ⌈log(0.01) / log(1−0.00390625)⌉ = 1177
 </div>
-<p>随机测试实现简单，但会重复向量，并可能长期漏掉 random-pattern-resistant 故障。穷举测试枚举 <code>2ⁿ</code> 个二元向量，对 n 小且需要所有组合故障时可靠；输入增多后成本指数上升。伪穷举可按输出锥分组，而非对全部输入直接穷举。</p>
+<p>在输入向量独立且均匀随机抽取的前提下，<code>d_f=|T_f|/2^n</code>。随机测试实现简单，但可能重复向量，并可能长期漏掉 random-pattern-resistant 故障。穷举测试枚举 <code>2ⁿ</code> 个二元向量，对 n 小且需要所有组合故障时可靠；输入增多后成本指数上升。伪穷举可按输出锥分组，而非对全部输入直接穷举。</p>
 <div class="source">[1] 第 4 章 §4.2–§4.2.1（印刷页 163–166）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
 </section>
@@ -661,6 +661,7 @@ D 算法可能在内部节点决策；PODEM 只在主输入赋值，内部值由
   pi_value = backtrace(objective)
   simulate_and_imply(pi_value)
   if PODEM_RECUR(): return success
+  undo(pi_value)
   simulate_and_imply(opposite(pi_value))
   if PODEM_RECUR(): return success
   undo(pi_value)
@@ -691,7 +692,7 @@ z=1 ⇒ a=1 ∧ b=1<br />
 a=0 ⇒ z=0<br />
 (a=1 ∧ z=0) ⇒ b=0
 </div>
-<p>静态蕴含在 ATPG 前一次性学习，动态蕴含在搜索中结合当前 D/D̄ 与已赋值传播。逆否命题可把 <code>a=1→z=1</code> 扩为 <code>z=0→a=0</code>；扩展反向蕴含再多步检查未证明的分支。</p>
+<p>静态蕴含在 ATPG 前一次性学习，动态蕴含在搜索中结合当前 D/D̄ 与已赋值传播。例如 <code>a=0→z=0</code> 的逆否命题是 <code>z=1→a=0</code>；扩展反向蕴含再多步检查未证明的分支。</p>
 <div class="callout question">更强的蕴含一定会减少总运行时间吗？还要把学习、存储和查询成本计入。</div>
 <div class="source">[1] 第 4 章 §4.4.5–§4.4.7（印刷页 186–194）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
@@ -716,23 +717,23 @@ a=0 ⇒ z=0<br />
 <h1 id="%E9%9D%9E%E5%9B%BA%E5%AE%9A%E5%9E%8B-atpg-%E5%A2%9E%E5%8A%A0%E4%BA%86%E6%97%B6%E9%97%B4%E6%88%96%E5%8F%8C%E7%BA%BF%E7%BA%A6%E6%9D%9F">非固定型 ATPG 增加了“时间”或“双线约束”</h1>
 <div class="grid-3">
 <div class="metric"><strong>路径延迟</strong><p>两向量激活一条路径；robust 测试不受其他延迟故障影响，non-robust 依赖其他侧输入按时到达。</p></div>
-<div class="metric"><strong>跳变故障</strong><p>节点 slow-to-rise/slow-to-fall；故障数与前缀规模线性相关，测试同样需要 `V₁,V₂`。</p></div>
+<div class="metric"><strong>跳变故障</strong><p>每个节点有 slow-to-rise 和 slow-to-fall 两类故障，因此故障数随线路规模线性增长；测试同样需要 `V₁,V₂`。</p></div>
 <div class="metric"><strong>桥接故障</strong><p>先令两线取值不同，再按 AND/OR/支配模型预测汇聚值。</p></div>
 </div>
 <div class="formula">
-<span class="formula-label">路径延迟的完整条件</span>
-V₁ 激活路径起点；V₂ 产生跳变<br />
-所有 off-input 在 V₂ 保持非控制值
+<span class="formula-label">robust 与非-robust 条件</span>
+V₁ 激活路径起点，V₂ 产生跳变；所有 off-input 在 V₂ 必须为非控制值<br />
+robust：控制→非控制时 V₁ 可为 don't-care；非控制→控制时 V₁ 也须保持非控制
 </div>
-<p>应用方式有 launch-on-capture、launch-on-shift 和 enhanced-scan；前两者存储少但对第二向量有约束，后者覆盖更强但硬件与数据代价更高。</p>
+<p>Launch-on-capture 和 launch-on-shift 每次应用模式所需存储较少，但对第二向量有限制；enhanced-scan 硬件与数据代价更高。若按达到相同延迟故障覆盖率比较，enhanced-scan 可能用更少存储模式或更少总数据量。</p>
 <div class="source">[1] 第 4 章 §4.10（印刷页 231–245）</div>
 <footer>第 3 章 · 逻辑与故障仿真、测试生成</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="31" data-paginate="true" data-header="超大规模集成电路测试基础" data-footer="第 3 章 · 逻辑与故障仿真、测试生成" data-class="dense" data-theme="vlsi-testing" lang="en-US" class="dense" data-marpit-pagination="31" style="--paginate:true;--header:超大规模集成电路测试基础;--footer:第 3 章 · 逻辑与故障仿真、测试生成;--class:dense;--theme:vlsi-testing;" data-marpit-pagination-total="32" data-size="16:9">
 <header>超大规模集成电路测试基础</header>
 
-<h1 id="%E5%B0%8F%E7%BB%93%E5%8E%8B%E7%BC%A9%E6%B5%8B%E8%AF%95%E9%9B%86%E4%B8%94%E4%BF%9D%E7%95%99%E8%A6%86%E7%9B%96">小结：压缩测试集且保留覆盖</h1>
-<p>静态压缩求解集合覆盖：选择最少向量覆盖全部故障列；动态压缩填充 don't-care 位，让每条新向量覆盖更多故障。</p>
+<h1 id="%E5%B0%8F%E7%BB%93%E6%B5%8B%E8%AF%95%E9%9B%86%E7%B2%BE%E7%AE%80%E4%B8%8E-n-%E6%A3%80%E6%B5%8B">小结：测试集精简与 N 检测</h1>
+<p>静态压缩以集合覆盖为目标，寻找能够覆盖原始测试集所覆盖故障的较小向量集；精确最小集合覆盖是 NP-hard，实际流程常用启发式。动态压缩填充 don't-care 位，让每条新向量覆盖更多故障。</p>
 <div class="formula">
 <span class="formula-label">N 检测目标</span>
 每个故障至少被 n 条不同向量检测；测试集规模通常随 n 近似线性增长
@@ -743,7 +744,7 @@ V₁ 激活路径起点；V₂ 产生跳变<br />
 <li>随机/穷举建立概率与规模基线；布尔差分和路径敏化给出条件。</li>
 <li>D 算法、PODEM、FAN 与蕴含分别从表示、决策位置和搜索剪枝降低复杂度。</li>
 <li>时序、延迟、桥接与 N 检测改变的是判定条件，不是“覆盖率数字”本身。</li>
-<li>可测性来自模型、仿真和搜索的闭环，最终仍以向量能否区分故障响应为准。</li>
+<li>可测性取决于故障模型、仿真和搜索的共同作用，最终仍以向量能否区分故障响应为准。</li>
 </ul>
 </div>
 <div class="callout question">若测试集已覆盖 99% 单固定型故障，却漏掉关键路径延迟，覆盖率还能否代表产品测试质量？</div>

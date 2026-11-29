@@ -14,30 +14,30 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 # 测试导论、缺陷与故障建模
 
-## 从制造不确定性到可计算、可评价的测试对象
+## 从制造不确定性到可计算、可评价的测试问题
 
 <p class="small">3 × 45 分钟理论课堂 · [1] 第 1 章章节结构 · 历史工艺数据仅作理论语境</p>
 
 <p class="small">理论依据：[1] 第 1 章 §1.1–§1.6。</p>
 
 <!--
-本页建立全章中心矛盾：制造缺陷不可避免，而测试只能通过有限的外部激励和响应间接判断芯片。后续三节分别回答“为什么测”“怎样建模”“怎样生成与评价”。
+本页建立全章中心矛盾：制造缺陷不可避免，而测试只能依赖有限的可控端口、可观测端口以及片上 DFT/BIST 机制推断芯片状态。后续三节分别回答“为什么测”“怎样建模”“怎样生成与评价”。
 -->
 
 ---
 
-# 一条问题链贯穿三个 45 分钟节次
+# 三节内容共同回答“有限测试如何约束制造不确定性”
 
 <div class="agenda-grid">
 <div class="agenda-item"><h3>01 · 质量与成本</h3><p>测试生命周期、成品率、拒收率、缺陷等级与 ATE 通路</p></div>
 <div class="agenda-item"><h3>02 · 缺陷到模型</h3><p>缺陷—故障—错误—失效，以及数字、存储器和模拟故障模型</p></div>
-<div class="agenda-item"><h3>03 · 生成与评价</h3><p>ATPG、故障模拟、覆盖率、测试时间与经济学闭环</p></div>
+<div class="agenda-item"><h3>03 · 生成与评价</h3><p>ATPG、故障模拟、覆盖率、测试时间与经济性分析</p></div>
 <div class="agenda-item"><h3>中心问题</h3><p>一个有限的测试向量集，凭什么代表大量不可直接观察的制造缺陷？</p></div>
 </div>
 
 <div class="formula"><span class="formula-label">全章主线</span>物理缺陷 → 抽象故障 → 可观察错误 → 系统失效</div>
 
-<p class="small">学时口径：3 × 45 分钟（评审估计）；节次连续，全程围绕理论推导与结构分析。</p>
+<p class="small">课程安排：3 × 45 分钟；三节连续，以理论推导和结构分析为主。</p>
 
 <!--
 说明三个节次不是三个并列专题。第一节给出经济目标，第二节构造计算对象，第三节把对象、算法和成本连成评价闭环。时间口径是课程设计值，不是实测讲授时长。
@@ -52,7 +52,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ## 测试为什么必须贯穿产品生命周期
 
-<p>45 分钟（评审估计）· 质量、成品率、拒收率与测试成本</p>
+<p>本节预计 45 分钟 · 质量、成品率、拒收率与测试成本</p>
 
 <!--
 进入质量问题。先不讨论具体故障模型，只回答测试在不同阶段降低什么风险，以及“通过测试”为什么不等于“绝对无缺陷”。
@@ -88,9 +88,9 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 <!-- _class: dense -->
 
-# 个人流片案例一：55 nm eFlash 存算一体 AI 芯片从版图走向量产筛选
+# 个人流片案例一：55 nm eFlash 存算一体 AI 芯片从版图引出的量产测试问题
 
-<p class="small"><span class="tag">授课教师个人流片经验</span> 素材：[2]。原始材料未给出具体功能、参数、良率实测条件。</p>
+<p class="small"><span class="tag">授课教师个人流片经验</span> 来源：[2]。原始材料未给出具体功能、参数和良率实测条件。</p>
 
 <div class="case-gallery">
 <figure>
@@ -104,17 +104,16 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 </div>
 
 <div class="flow">
-<div class="flow-step">功能测试<br>AI/eFlash 通路</div>
-<div class="flow-step">参数测试<br>电压/电流/时序</div>
-<div class="flow-step">晶圆/终测<br>筛选坏片</div>
-<div class="flow-step">量产统计<br>成品率与分布</div>
-<div class="flow-step">失效分析<br>定位缺陷机理</div>
+<div class="flow-step">晶圆探针 / 终测<br>制造阶段</div>
+<div class="flow-step">功能 / 参数 / 压力测试<br>测试类型</div>
+<div class="flow-step">量产统计<br>拟议流程</div>
+<div class="flow-step">失效分析<br>拟议流程</div>
 </div>
 
 <p class="small"><strong>待核验：</strong>存储读写/保持、计算功能、功耗速度、良率统计和失效定位的实际测试方案与数据；不能由版图或裸片照片推断这些指标已经通过。</p>
 
 <!--
-这是授课教师个人流片经验，不是第三方产品评测。两张图分别证明物理版图和流片后的裸片存在；功能和良率结论仍需要测试程序、测试条件、样本和统计证据。该链从版图/流片进入功能、参数、量产筛选、良率和失效分析，后续第二节再把具体缺陷映射为故障模型。
+这是授课教师个人流片经验，不是第三方产品评测。两张图分别证明物理版图和流片后的裸片存在；功能和良率结论仍需要测试程序、测试条件、样本和统计数据。该链从版图/流片进入功能、参数、量产筛选、良率和失效分析，后续第二节再把具体缺陷映射为故障模型。
 -->
 
 ---
@@ -123,7 +122,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 # 个人流片案例二：IGBT 必须把连续参数与热工况纳入判据
 
-<p class="small"><span class="tag">授课教师个人流片经验</span><span class="tag">2024-2</span> 素材：[3]。</p>
+<p class="small"><span class="tag">授课教师个人流片经验</span><span class="tag">2024 年项目</span> 来源：[3]。</p>
 
 <div class="case-gallery compact">
 <figure>
@@ -154,14 +153,14 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 <!-- _class: dense -->
 
-# 两类器件的判据不同，但“缺陷→故障→判据”骨架相同
+# 两类器件的判据不同，但缺陷、故障与观测条件的关系相同
 
 <table>
 <tr><th>比较项</th><th>数字/AI 芯片：eFlash 存算一体</th><th>模拟/功率器件：IGBT + 驱动器</th></tr>
 <tr><td>主要物理对象</td><td>逻辑网络、eFlash 阵列、互连、时钟与计算数据通路</td><td>连续电压/电流、载流子输运、结温、封装热路径与栅极驱动</td></tr>
 <tr><td>典型缺陷</td><td>开路、桥接、固定型、延迟、串扰、存储保持/耦合异常</td><td>耐压不足、通态压降漂移、开关能量异常、电容偏移、热退化</td></tr>
 <tr><td>可观察量</td><td>数字响应、时序、电流、存储内容与覆盖率</td><td>I-V/C-V 曲线、开关波形、损耗、温升与可靠性循环</td></tr>
-<tr><td>测试判据</td><td>R<sub>meas</sub>(T)=R<sub>golden</sub>(T)，并满足时间和故障覆盖</td><td>L<sub>j</sub>(Θ) ≤ m<sub>j</sub> ≤ U<sub>j</sub>(Θ)，Θ 含温度、电流、栅阻、负载</td></tr>
+<tr><td>测试判据</td><td>单器件响应和采样时序符合期望；测试集指标包括故障模型、覆盖率与测试时间</td><td>L<sub>j</sub>(Θ) ≤ m<sub>j</sub> ≤ U<sub>j</sub>(Θ)，Θ 含温度、电流、栅阻、负载</td></tr>
 <tr><td>主要风险</td><td>逻辑逃逸、时序失效、存储保持与控制错误</td><td>参数边界漂移、热失效、过测试和测试条件外推</td></tr>
 </table>
 
@@ -250,7 +249,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 </div>
 </div>
 
-<div class="callout question">思考：把覆盖率从 96% 提高到 99%，逃逸概率会按 3 倍还是远大于 3 倍的速度下降？</div>
+<div class="callout question">思考：覆盖率从 96% 提高到 99% 后，逃逸缺陷约从 3330 PPM 降至 833 PPM，为什么只下降约 4 倍？</div>
 
 <p class="small">例题采用独立同分布假设，用于展示公式敏感性，不代表特定产品的现场失效率。</p>
 
@@ -282,11 +281,11 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 # 测试经济学要把一次判定拆成时间、设备与质量损失
 
-<div class="formula"><span class="formula-label">单器件测试时间</span>T<sub>test</sub> = t<sub>handling</sub> + N<sub>v</sub>(t<sub>vector</sub> + t<sub>measure</sub>)</div>
+<div class="formula"><span class="formula-label">单器件测试时间</span>T<sub>test</sub> = t<sub>handling</sub> + Σ<sub>v</sub>t<sub>cycle</sub>(v) + Σ<sub>m</sub>t<sub>measure,m</sub> + t<sub>settling</sub></div>
 
 <div class="grid-3">
-<div class="metric"><strong>N<sub>v</sub></strong><h3>向量数</h3><p>更多图形可能提高覆盖率，但直接增加施加时间和数据存储。</p></div>
-<div class="metric"><strong>t<sub>vector</sub></strong><h3>单图形代价</h3><p>由时序精度、并行测试能力和每引脚活动决定。</p></div>
+<div class="metric"><strong>Σ<sub>v</sub>t<sub>cycle</sub></strong><h3>向量执行时间</h3><p>逐个向量累计施加和响应时间；图形越多，覆盖率与数据存储压力通常越高。</p></div>
+<div class="metric"><strong>Σ<sub>m</sub>t<sub>measure,m</sub></strong><h3>测量与稳定时间</h3><p>DC/AC 测量只在部分测试点或程序段执行，必须与向量执行时间分开记录。</p></div>
 <div class="metric"><strong>D</strong><h3>逃逸损失</h3><p>漏坏的器件越晚被发现，诊断、返修和系统停机的代价越高。</p></div>
 </div>
 
@@ -326,7 +325,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ## 从物理缺陷到可计算的故障模型
 
-<p>45 分钟（评审估计）· 抽象层次、模型谱系与模型边界</p>
+<p>本节预计 45 分钟 · 抽象层次、模型谱系与适用范围</p>
 
 <!--
 进入建模。关键句：模型不是缺陷的完整复制，而是为测试生成保留可区分的好坏行为，同时控制计算复杂度。
@@ -338,9 +337,9 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 <div class="flow">
 <div class="flow-step">缺陷<br>物理异常</div>
-<div class="flow-step">故障<br>行为偏差的表示</div>
-<div class="flow-step">错误<br>信号或状态不正确</div>
-<div class="flow-step">失效<br>系统偏离规格</div>
+<div class="flow-step">可能形成故障<br>行为偏差的表示</div>
+<div class="flow-step">可能产生错误<br>信号或状态不正确</div>
+<div class="flow-step">条件满足时失效<br>系统偏离规格</div>
 </div>
 
 <div class="compare">
@@ -350,8 +349,8 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 </div>
 <div class="compare-panel highlight">
 <h3>检测概率的简化视角</h3>
-<div class="formula">P<sub>detect</sub> ≈ P<sub>activate</sub> × P<sub>propagate</sub></div>
-<p>只有故障被激活并把差异传播到可观察输出，测试才可能区分好坏电路。</p>
+<div class="formula">P<sub>detect</sub> = P<sub>activate</sub> × P(propagate | activate)</div>
+<p>只有故障被激活并把差异传播到可观察输出，测试才可能区分好坏电路。若另作独立假设，第二项可写成 P<sub>propagate</sub>。</p>
 </div>
 </div>
 
@@ -429,11 +428,11 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 </div>
 <div class="compare-panel">
 <h3>支配关系</h3>
-<p>若检测某故障的每个测试也能检测另一故障，则后者被支配，可在特定计算中省略。</p>
+<p>若所有检测故障 A 的测试也检测故障 B，则 B 支配 A；可省略 B，保留 A 即可覆盖两者。</p>
 </div>
 </div>
 
-<div class="formula"><span class="formula-label">无扇出组合电路的折叠数</span>N<sub>collapse</sub> = 2N<sub>PO</sub> + N<sub>fanout</sub> + N<sub>gate-input</sub> − N<sub>inverter</sub></div>
+<div class="formula"><span class="formula-label">基本门组合电路的折叠后单固定型故障数</span>N<sub>collapse</sub> = 2N<sub>PO</sub> + N<sub>fanout</sub> + N<sub>gate-input</sub> − N<sub>inverter</sub></div>
 
 <div class="callout">完整例题：二输入与门只有 1 个主输出、0 个扇出源、2 个门输入、0 个反相器，因此折叠后为 2 + 0 + 2 = 4 个代表故障。</div>
 
@@ -454,7 +453,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 </div>
 <div class="compare-panel">
 <h3>Stuck-short</h3>
-<p>应关断的晶体管导通。可能出现 V<sub>DD</sub> 到 V<sub>SS</sub> 的稳态电流通路，可用 IDDQ 等电流观察方法辅助检测。</p>
+<p>应关断的晶体管导通。可能出现 V<sub>DD</sub> 到 V<sub>SS</sub> 的稳态电流通路，在 1980s–1990s 的低漏电 CMOS 中可用 IDDQ 辅助检测；现代高漏电工艺中该方法适用性显著受限。</p>
 </div>
 </div>
 
@@ -577,7 +576,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ## 测试生成、故障模拟与测试经济学
 
-<p>45 分钟（评审估计）· ATPG 问题、覆盖率、算法演进与综合例题</p>
+<p>本节预计 45 分钟 · ATPG、覆盖率、算法演进与综合例题</p>
 
 <!--
 进入如何自动找到测试。主线是：先定义可计算故障，再生成能激活并传播故障的向量，最后用故障模拟和成本模型评价整个测试方案。
@@ -585,7 +584,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ---
 
-# 测试生成是在输入空间中寻找可区分好坏电路的证据
+# 测试生成是在输入空间中寻找能区分好坏电路的向量
 
 <div class="compare">
 <div class="compare-panel">
@@ -632,7 +631,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ---
 
-# 测试技术史是一条“抽象层级不断上移”的链路
+# 测试技术在不同抽象层次上扩展，并逐步进入设计流程
 
 <div class="timeline">
 <div><strong>1960s</strong><span>结构化测试与固定型模型；ATE 产业化。</span></div>
@@ -703,7 +702,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 <h3>模型的边界</h3>
 <ul>
 <li>p 可能未知且随图形变化</li>
-<li>扇出重汇聚使故障检测不独立</li>
+<li>重汇聚使 p 难以解析计算，并使同一向量下不同故障的检测事件相关</li>
 <li>均匀随机输入不一定满足控制条件</li>
 </ul>
 <p>因此需要用故障模拟测实际覆盖，而不是用公式替代。</p>
@@ -712,7 +711,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 <div class="callout">N-detect 测试要求每个固定型故障至少被 N 个不同向量检测，以增加击中未建模缺陷的机会，但同样不保证覆盖所有物理缺陷。</div>
 
-<p class="small">依据：[1] §1.3.2.1、§1.3.2.4（印刷页 14–20）；概率公式为本课程推导。</p>
+<p class="small">依据：[1] §1.3.2.1、§1.3.2.4（印刷页 14–20）；概率公式由课程推导。</p>
 
 <!--
 推导随机测试图形数并标注独立性假设。N-detect 是未建模缺陷防御策略，不是数学上检测全部缺陷的证明。与下一页的完整评价例题衔接。
@@ -740,7 +739,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 </div>
 </div>
 
-<div class="callout">结论不是一个“合格”百分比，而是覆盖率、逃逸质量、测试时间和并行资源的四元权衡。</div>
+<div class="callout">结论不能只写一个“合格”百分比；还要同时比较覆盖率、逃逸率、测试时间和并行资源。</div>
 
 <p class="small">数值为教学算例；实际项目必须使用器件故障表、ATE 时序和产线数据。</p>
 
@@ -750,7 +749,7 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ---
 
-# 测试成本模型把工程取舍变成可比较的量
+# 测试成本模型用于比较不同测试方案
 
 <div class="formula"><span class="formula-label">概念性单器件成本</span>C<sub>device</sub> ≈ C<sub>ATE</sub>t/(H<sub>eff</sub>) + C<sub>DFT</sub>/N<sub>volume</sub> + C<sub>escape</sub>D + C<sub>yield</sub>(1−Y)</div>
 
@@ -770,13 +769,13 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ---
 
-# 全章结论：测试质量来自模型、向量与观察的共同约束
+# 全章结论：测试质量取决于模型、向量与观测条件
 
 <ul class="takeaways">
 <li>测试贯穿设计、制造和运行阶段，成品率与缺陷等级描述不同的总体。</li>
 <li>缺陷、故障、错误和失效处在不同抽象层，故障模型保留的是对测试有用的差异。</li>
 <li>固定型、晶体管、开路短路、桥接、延迟、串扰、存储器和模拟模型各自回答不同物理问题。</li>
-<li>ATPG 生成证据，故障模拟评价覆盖，覆盖率必须与故障集合和不可测判定一起报告。</li>
+<li>ATPG 生成测试向量，故障模拟评价覆盖率；覆盖结果必须同时说明故障集合和不可测判定。</li>
 <li>质量、时间、面积和逃逸成本共同决定测试方案，不能用一个百分比替代工程判断。</li>
 </ul>
 
