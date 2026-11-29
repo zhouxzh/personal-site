@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">IEEE 1500 核测试壳与 TAM</title><desc id="d">测试源经 WSP、WPP 和 TAM 进入核壳，WIR 控制壳，WBY 旁路核，壳隔离内部核并转发测试。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">1500 标准化核边界，不标准化核内部 DFT</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#d5632e"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="50" y="145" width="170" height="190" rx="10" fill="#12323a"/><text x="135" y="195" text-anchor="middle" fill="#fff" font-weight="700">测试源</text><text x="135" y="230" text-anchor="middle" fill="#a7e3db">外部 ATE</text><text x="135" y="260" text-anchor="middle" fill="#a7e3db">片上控制器</text>
+    <rect x="275" y="145" width="210" height="190" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <text x="380" y="180" text-anchor="middle" font-weight="700" fill="#084e4a">TAM</text><text x="380" y="215" text-anchor="middle" fill="#344a50">WSP 串行</text><text x="380" y="245" text-anchor="middle" fill="#344a50">WPP 并行</text><text x="380" y="275" text-anchor="middle" fill="#344a50">调度与线宽分配</text>
+    <path d="M220 240 H265" stroke="#d5632e" stroke-width="5" marker-end="url(#a)"/>
+    <rect x="530" y="105" width="510" height="285" rx="12" fill="#f7faf9" stroke="#b58a24" stroke-width="3"/>
+    <text x="785" y="142" text-anchor="middle" font-size="21" font-weight="700" fill="#8b6a1d">核测试壳</text>
+    <rect x="570" y="170" width="120" height="140" rx="8" fill="#fff" stroke="#cfdcd7"/><text x="630" y="207" text-anchor="middle" fill="#344a50">WIR</text><text x="630" y="237" text-anchor="middle" fill="#62757c">指令</text><text x="630" y="267" text-anchor="middle" fill="#62757c">壳状态</text>
+    <rect x="720" y="170" width="100" height="140" rx="8" fill="#fff" stroke="#cfdcd7"/><text x="770" y="207" text-anchor="middle" fill="#344a50">WBY</text><text x="770" y="237" text-anchor="middle" fill="#62757c">旁路</text>
+    <rect x="850" y="170" width="150" height="140" rx="8" fill="#edf3f1" stroke="#0d766e"/><text x="925" y="207" text-anchor="middle" fill="#084e4a">CORE</text><text x="925" y="237" text-anchor="middle" fill="#62757c">核内部 DFT</text><text x="925" y="264" text-anchor="middle" fill="#62757c">由供应方提供</text>
+    <path d="M485 240 H520" stroke="#d5632e" stroke-width="5" marker-end="url(#a)"/>
+    <rect x="160" y="395" width="840" height="65" rx="9" fill="#12323a"/><text x="580" y="435" text-anchor="middle" font-size="18" fill="#fff">壳负责隔离、控制、并行访问与模式切换；不自动提供核内测试图形或覆盖证据</text>
+  </g>
+</svg>

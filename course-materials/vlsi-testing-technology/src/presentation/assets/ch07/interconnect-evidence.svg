@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">板级互连证据矩阵</title><desc id="d">驱动值、接收值和拓扑关系共同形成开路、短路、固定值和配置错误的证据。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">TDO 观测值必须与网络拓扑一起解释</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="70" y="95" width="1020" height="270" rx="12" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/>
+    <rect x="90" y="125" width="220" height="48" fill="#084e4a"/><text x="200" y="156" text-anchor="middle" fill="#fff" font-weight="700">驱动/接收</text>
+    <rect x="310" y="125" width="220" height="48" fill="#084e4a"/><text x="420" y="156" text-anchor="middle" fill="#fff" font-weight="700">观测</text>
+    <rect x="530" y="125" width="480" height="48" fill="#084e4a"/><text x="770" y="156" text-anchor="middle" fill="#fff" font-weight="700">可能假设</text>
+    <g fill="#fff"><rect x="90" y="173" width="220" height="50"/><rect x="90" y="223" width="220" height="50"/><rect x="90" y="273" width="220" height="50"/><rect x="90" y="323" width="220" height="50"/></g>
+    <g fill="#f5f8f7"><rect x="310" y="173" width="220" height="50"/><rect x="310" y="223" width="220" height="50"/><rect x="310" y="273" width="220" height="50"/><rect x="310" y="323" width="220" height="50"/></g>
+    <g fill="#fff"><rect x="530" y="173" width="480" height="50"/><rect x="530" y="223" width="480" height="50"/><rect x="530" y="273" width="480" height="50"/><rect x="530" y="323" width="480" height="50"/></g>
+    <g fill="#344a50"><text x="200" y="204" text-anchor="middle">驱动 1</text><text x="200" y="254" text-anchor="middle">驱动 0</text><text x="200" y="304" text-anchor="middle">1 → 0</text><text x="200" y="354" text-anchor="middle">0 → 1</text></g>
+    <g fill="#344a50"><text x="420" y="204" text-anchor="middle">0</text><text x="420" y="254" text-anchor="middle">1</text><text x="420" y="304" text-anchor="middle">始终 0/1</text><text x="420" y="354" text-anchor="middle">始终 0/1</text></g>
+    <g fill="#5d3734"><text x="770" y="204" text-anchor="middle">固定低 / 错连 / 驱动配置</text><text x="770" y="254" text-anchor="middle">固定高 / 短接电源 / 接收配置</text><text x="770" y="304" text-anchor="middle">开路偏置 / 固定型 / 未真正驱动</text><text x="770" y="354" text-anchor="middle">开路偏置 / 固定型 / 未真正驱动</text></g>
+    <g stroke="#cfdcd7" fill="none"><path d="M90 173H1010M90 223H1010M90 273H1010M90 323H1010M90 373H1010M310 173V373M530 173V373"/></g>
+    <rect x="150" y="430" width="860" height="52" rx="8" fill="#12323a"/><text x="580" y="463" text-anchor="middle" font-size="18" fill="#fff">一个 1→0 失效只说明链路假设异常，不直接给出物理开路/短路结论</text>
+  </g>
+</svg>

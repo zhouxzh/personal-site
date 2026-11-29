@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">四芯片板级边界扫描链</title><desc id="d">TDI 经过四颗器件的 TAP 链，驱动器件把值送到板级网络，接收器件捕获并移出。</desc>
+  <rect width="1160" height="520" fill="#fff"/>
+  <text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">板级互连测试：先驱动，再捕获</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#d5632e"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <rect x="60" y="120" width="170" height="180" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <rect x="320" y="120" width="170" height="180" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <rect x="580" y="120" width="170" height="180" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <rect x="840" y="120" width="170" height="180" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/>
+    <text x="145" y="155" text-anchor="middle" font-weight="700" fill="#084e4a">DRV</text><text x="405" y="155" text-anchor="middle" font-weight="700" fill="#084e4a">MID 1</text><text x="665" y="155" text-anchor="middle" font-weight="700" fill="#084e4a">MID 2</text><text x="925" y="155" text-anchor="middle" font-weight="700" fill="#084e4a">RCV</text>
+    <text x="145" y="187" text-anchor="middle" fill="#62757c">加载 EXTEST</text><text x="405" y="187" text-anchor="middle" fill="#62757c">加载 BYPASS</text><text x="665" y="187" text-anchor="middle" fill="#62757c">加载 BYPASS</text><text x="925" y="187" text-anchor="middle" fill="#62757c">SAMPLE / EXTEST</text>
+    <rect x="82" y="220" width="126" height="45" rx="5" fill="#f7f4e9" stroke="#b58a24"/><text x="145" y="249" text-anchor="middle" fill="#5b5138">BSR 驱动</text>
+    <rect x="342" y="220" width="126" height="45" rx="5" fill="#fff" stroke="#cfdcd7"/><text x="405" y="249" text-anchor="middle" fill="#62757c">BYPASS</text>
+    <rect x="602" y="220" width="126" height="45" rx="5" fill="#fff" stroke="#cfdcd7"/><text x="665" y="249" text-anchor="middle" fill="#62757c">BYPASS</text>
+    <rect x="862" y="220" width="126" height="45" rx="5" fill="#f8eeee" stroke="#a53b35"/><text x="925" y="249" text-anchor="middle" fill="#7c4c48">BSR 捕获</text>
+    <path d="M230 210 H320" stroke="#d5632e" stroke-width="5" marker-end="url(#a)"/><path d="M490 210 H580" stroke="#d5632e" stroke-width="5" marker-end="url(#a)"/><path d="M750 210 H840" stroke="#d5632e" stroke-width="5" marker-end="url(#a)"/>
+    <path d="M1010 210 H1100" stroke="#364b52" stroke-width="4" marker-end="url(#a)"/>
+    <text x="1105" y="215" text-anchor="end" fill="#364b52">TDO</text>
+    <rect x="180" y="385" width="800" height="66" rx="9" fill="#12323a"/>
+    <text x="580" y="426" text-anchor="middle" font-size="19" fill="#fff">驱动 BSR 更新 → 目标板级网络 → 接收 BSR 捕获 → 沿 TDI/TDO 链移出</text>
+  </g>
+</svg>

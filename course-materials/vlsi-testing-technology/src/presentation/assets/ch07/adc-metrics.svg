@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">ADC 静态与动态指标</title><desc id="d">静态转移曲线描述 offset、gain、DNL 和 INL；动态频谱描述基波、噪声、谐波与 SNDR。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">静态看转移曲线，动态看频谱</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <rect x="55" y="90" width="480" height="350" rx="10" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/><text x="295" y="125" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">静态：code transition curve</text>
+    <g stroke="#cfdcd7" stroke-width="1" fill="none"><path d="M105 155V390H495M105 355H495M105 320H495M105 285H495M105 250H495M105 215H495"/></g>
+    <path d="M110 385 L180 350 L250 315 L320 280 L390 245 L460 210" stroke="#0d766e" stroke-width="5" fill="none"/>
+    <path d="M110 390 L460 155" stroke="#b58a24" stroke-width="3" stroke-dasharray="9 6" fill="none"/>
+    <text x="130" y="175" fill="#8b6a1d">理想直线</text><text x="350" y="250" fill="#62757c">实测码沿</text>
+    <text x="295" y="425" text-anchor="middle" fill="#344a50">Offset / Gain / DNL / INL</text>
+
+    <rect x="590" y="90" width="515" height="350" rx="10" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/><text x="848" y="125" text-anchor="middle" font-size="21" font-weight="700" fill="#8b6a1d">动态：frequency spectrum</text>
+    <g stroke="#cfdcd7" fill="none"><path d="M630 390H1070M630 330H1070M630 270H1070M630 210H1070M630 150H1070"/></g>
+    <g fill="#0d766e"><rect x="700" y="160" width="14" height="220"/><rect x="770" y="350" width="8" height="30"/><rect x="815" y="335" width="8" height="45"/><rect x="860" y="345" width="8" height="35"/><rect x="930" y="320" width="8" height="60"/></g>
+    <text x="707" y="145" text-anchor="middle" fill="#084e4a" font-weight="700">F</text><text x="790" y="410" text-anchor="middle" fill="#62757c">noise</text><text x="865" y="410" text-anchor="middle" fill="#62757c">harmonics</text><text x="965" y="300" text-anchor="middle" fill="#a53b35">spurs</text>
+    <text x="848" y="425" text-anchor="middle" fill="#344a50">SNR / THD / SNDR / ENOB</text>
+    <rect x="210" y="462" width="740" height="42" rx="7" fill="#12323a"/><text x="580" y="489" text-anchor="middle" font-size="17" fill="#fff">静态与动态指标回答不同误差，不能互相替代</text>
+  </g>
+</svg>

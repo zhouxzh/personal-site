@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">边界扫描链与目标板级网络是两条不同路径</title><desc id="d">上方是 TDI 经四颗器件到 TDO 的测试控制链；下方是驱动 BSR、目标 PCB 网络和接收 BSR 组成的目标互连路径。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="36" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">不要把 JTAG 数据链和被测板级网络画成同一条线</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#d5632e"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="15">
+    <text x="70" y="85" font-weight="700" fill="#084e4a">JTAG 控制/数据链</text>
+    <rect x="55" y="102" width="120" height="58" rx="7" fill="#12323a"/><text x="115" y="137" text-anchor="middle" fill="#fff">TDI</text>
+    <rect x="215" y="102" width="150" height="58" rx="7" fill="#edf3f1" stroke="#0d766e"/><text x="290" y="137" text-anchor="middle" fill="#084e4a">DRV TAP</text>
+    <rect x="405" y="102" width="150" height="58" rx="7" fill="#f7faf9" stroke="#cfdcd7"/><text x="480" y="137" text-anchor="middle" fill="#62757c">MID 1 BYPASS</text>
+    <rect x="595" y="102" width="150" height="58" rx="7" fill="#f7faf9" stroke="#cfdcd7"/><text x="670" y="137" text-anchor="middle" fill="#62757c">MID 2 BYPASS</text>
+    <rect x="785" y="102" width="150" height="58" rx="7" fill="#edf3f1" stroke="#0d766e"/><text x="860" y="137" text-anchor="middle" fill="#084e4a">RCV TAP</text>
+    <rect x="985" y="102" width="110" height="58" rx="7" fill="#12323a"/><text x="1040" y="137" text-anchor="middle" fill="#fff">TDO</text>
+    <g stroke="#d5632e" stroke-width="4"><path d="M175 131H215" marker-end="url(#a)"/><path d="M365 131H405" marker-end="url(#a)"/><path d="M555 131H595" marker-end="url(#a)"/><path d="M745 131H785" marker-end="url(#a)"/><path d="M935 131H985" marker-end="url(#a)"/></g>
+    <text x="70" y="235" font-weight="700" fill="#a53b35">独立的目标 PCB 网络</text>
+    <rect x="145" y="260" width="240" height="105" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="265" y="295" text-anchor="middle" font-weight="700" fill="#084e4a">DRV 边界输出单元</text><text x="265" y="326" text-anchor="middle" fill="#344a50">EXTEST 更新驱动值</text>
+    <rect x="765" y="260" width="240" height="105" rx="8" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="885" y="295" text-anchor="middle" font-weight="700" fill="#a53b35">RCV 边界输入单元</text><text x="885" y="326" text-anchor="middle" fill="#5d3734">Capture 采样网络</text>
+    <path d="M385 312 H765" stroke="#0d766e" stroke-width="6" marker-end="url(#a)"/><text x="575" y="295" text-anchor="middle" fill="#084e4a" font-weight="700">目标板级网络（PCB trace）</text>
+    <rect x="150" y="415" width="860" height="58" rx="8" fill="#12323a"/><text x="580" y="450" text-anchor="middle" font-size="18" fill="#fff">上链负责“选指令、送值、移出”；下链才是当前被验证的物理网络</text>
+  </g>
+</svg>

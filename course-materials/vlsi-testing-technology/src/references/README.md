@@ -193,13 +193,16 @@ toc: true
 
 IEEE SA 页面在访问日显示的状态如下。这里的“现行”“失效预留”和在研项目不能混写。
 
-| 标准或项目 | 最近已核验出版物与日期 | 2026-10-26 状态 | 对本课程的含义 |
+| 标准或项目 | 最近已核验出版物与日期 | 2026-11-29 状态 | 对本课程的含义 |
 | --- | --- | --- | --- |
 | [IEEE 1149.1](https://standards.ieee.org/ieee/1149.1/4484/) | 1149.1-2013，2013-05-13 发布 | **Inactive-Reserved**，2024-03-21 转为该状态；页面显示暂无 Active Standard | 第 7 章仍可讲其 TAP、BSR、BSDL 等架构基础，但必须注明该行政状态 |
 | [P1149.1](https://standards.ieee.org/ieee/1149.1/10977/) | 尚未形成新发布版 | **Active PAR**，2022-06-16 批准 | 只能写成在研修订项目，不能写成“最新已发布标准” |
 | [IEEE 1149.6](https://standards.ieee.org/ieee/1149.6/4706/) | 1149.6-2015，2016-03-18 发布 | **Inactive-Reserved**，2026-03-26 转为该状态 | 第 7 章讲交流耦合和差分互连扩展时注明状态 |
 | [P1149.6](https://standards.ieee.org/ieee/1149.6/11790/) | 尚未形成新发布版 | **Active PAR**，2024-09-26 批准 | 只能作为修订动态引用 |
 | [IEEE 1500](https://standards.ieee.org/ieee/1500/7704/) | 1500-2022，2022-10-12 发布 | **Active Standard** | 第 7 章核心测试壳、核测试与 CTL 参考 |
+| [IEEE 1149.4](https://standards.ieee.org/ieee/1149.4/10427/) | 1149.4-2024 发布 | **Active Standard** | 第 7 章模拟边界模块与混合信号测试总线参考；教材的 1999 架构只作历史基线 |
+| [IEEE 1057](https://standards.ieee.org/ieee/1057/5945/) | 1057-2017 发布 | **Active Standard** | 用于数字化波形记录器和波形分析术语；教材第 11 章采用 1057-1994 |
+| [IEEE 1241](https://standards.ieee.org/ieee/1241/6797/) | 1241-2023 发布 | **Active Standard** | ADC 静态/动态术语与测试方法的优先标准入口 |
 | [IEEE 1687](https://standards.ieee.org/ieee/1687/3931/) | 1687-2014，2014-12-05 发布 | **Inactive-Reserved**，2025-03-27 转为该状态 | 第 8 章可作内嵌仪器访问与 ICL/PDL 的架构参考 |
 | [P1687](https://standards.ieee.org/ieee/1687/10896/) | 尚未形成新发布版 | **Active PAR**，2022-03-24 批准 | 只能作为修订项目引用 |
 | [P1687.1](https://standards.ieee.org/ieee/1687.1/11961/) | 未找到已发布版本 | **Active PAR**，2025-02-13 批准 | 只能作为 IJTAG 网络接口与控制器扩展的在研项目 |
@@ -221,7 +224,7 @@ IEEE 1149.1 和 1149.6 的旧版仍在课程中承担概念与架构教学作用
 | 第 4 章 逻辑内建自测试与测试压缩 | Wang、Wu、Wen 第 5–6 章；Huhn、Drechsler 的压缩与重定向章节 | 机器学习测试综述作为覆盖增强扩展 | TPG、ORA、BIST 架构、at-speed 控制和压缩必须连续讲授 |
 | 第 5 章 逻辑诊断 | Wang、Wu、Wen 第 7 章；Pradhan、Bhattacharya 的机器学习测试综述 | FAN ATPG 的诊断输出可作格式参考 | 从故障字典、因果反演到扫描链和 BIST 诊断构成独立主线 |
 | 第 6 章 存储器测试、诊断与内建自修复 | Wang、Wu、Wen 第 8–9 章 | autoMBIST 的算法与 BIRA/BISR 文档 | March、RAMSES/TAGS、诊断、冗余分析与修复率需要统一量化 |
-| 第 7 章 边界扫描、核级与模拟/混合信号测试 | Wang、Wu、Wen 第 10–11 章；IEEE 1149.1/1149.6/1500 官方状态页 | jtag-boundary-scanner | 区分板级访问、核测试壳、层次化控制与 AMS 参数测试 |
+| 第 7 章 边界扫描、核级与模拟/混合信号测试 | Wang、Wu、Wen 第 10–11 章；IEEE 1149.1/1149.6/1149.4/1500/1057/1241 官方页面 | jtag-boundary-scanner | 区分板级访问、核测试壳、层次化控制、ADC 参数和混合信号总线 |
 | 第 8 章 纳米测试议题与现代补充 | Wang、Wu、Wen 第 12 章；IEEE 1687/1838/1450 官方页；机器学习测试章节 | Huhn、Drechsler；近年综述与开放电子书 | 把延迟/可靠性议题延伸到高速 I/O、RF、3D、IJTAG、低功耗和 AI 辅助测试 |
 
 ## 使用边界与缺口

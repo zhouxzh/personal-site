@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">两个模拟边界模块之间的开短路测试</title><desc id="d">源 ABM 在源引脚驱动 VH、VL、VH，目标 ABM 通过比较器对目标引脚与 VTH 比较，验证互连。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">1149.4 开短路：源 ABM 驱动，目标 ABM 比较</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#d5632e"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <rect x="55" y="120" width="360" height="270" rx="12" fill="#edf3f1" stroke="#0d766e" stroke-width="3"/><text x="235" y="156" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">Source ABM</text>
+    <rect x="95" y="190" width="280" height="70" rx="8" fill="#fff" stroke="#cfdcd7"/><text x="235" y="219" text-anchor="middle" fill="#344a50">驱动器选择 VH / VL</text><text x="235" y="246" text-anchor="middle" fill="#62757c">H → L → H</text>
+    <path d="M235 260 V330" stroke="#0d766e" stroke-width="4" marker-end="url(#a)"/><text x="235" y="358" text-anchor="middle" fill="#084e4a">source pin</text>
+    <rect x="745" y="120" width="360" height="270" rx="12" fill="#f8eeee" stroke="#a53b35" stroke-width="3"/><text x="925" y="156" text-anchor="middle" font-size="21" font-weight="700" fill="#a53b35">Destination ABM</text>
+    <rect x="785" y="190" width="280" height="70" rx="8" fill="#fff" stroke="#cfdcd7"/><text x="925" y="219" text-anchor="middle" fill="#5d3734">比较器输入 vs VTH</text><text x="925" y="246" text-anchor="middle" fill="#7c4c48">captured 1-bit result</text>
+    <path d="M925 330 V260" stroke="#a53b35" stroke-width="4"/>
+    <text x="925" y="358" text-anchor="middle" fill="#a53b35">destination pin</text>
+    <path d="M415 330 H745" stroke="#b58a24" stroke-width="7" marker-end="url(#a)"/><text x="580" y="309" text-anchor="middle" font-size="18" font-weight="700" fill="#8b6a1d">被测互连网络</text>
+    <rect x="145" y="430" width="870" height="50" rx="8" fill="#12323a"/><text x="580" y="462" text-anchor="middle" font-size="18" fill="#fff">H→L→H 验证源与目标两端真实连通；开路/短路或错误连接会改变比较器序列</text>
+  </g>
+</svg>
