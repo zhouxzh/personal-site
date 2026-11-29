@@ -555,15 +555,16 @@
 
 <h1 id="%E6%89%8B%E7%AE%97-2%E4%B8%A4%E4%B8%AA%E9%A9%B1%E5%8A%A8%E5%9B%BE%E5%BD%A2%E8%87%B3%E5%B0%91%E6%90%AC%E7%A7%BB%E5%A4%9A%E5%B0%91%E4%BD%8D">手算 2：两个驱动图形至少搬移多少位</h1>
 <div class="formula">
-  <span class="formula-label">位流搬运下界</span>
-  B<sub>shift</sub> ≥ N<sub>pattern</sub> × L<sub>DR</sub> = 2 × 49 = 98 bit
+  <span class="formula-label">单向位流</span>
+  B<sub>TDI</sub> = 2 × 49 = 98 bit<br />
+  B<sub>TDO</sub> = 2 × 49 = 98 bit
 </div>
 <div class="grid-3">
-  <div class="metric"><strong>98</strong><h3>数据位下界</h3><p>只统计算移入和移出期间的数据位数量。</p></div>
-  <div class="metric"><strong>+状态周期</strong><h3>TAP 迁移</h3><p>Capture、Update、Pause 和指令路径还要额外 TCK 周期。</p></div>
-  <div class="metric"><strong>+延迟</strong><h3>协议证据</h3><p>同 TMS 下 Update 到 Capture 的迁移必须单独检查。</p></div>
+  <div class="metric"><strong>147</strong><h3>Shift clocks</h3><p>首图形载入 + 中间图形同时载入/读回 + 末图形读回：49+49+49。</p></div>
+  <div class="metric"><strong>196</strong><h3>TDI+TDO bits</h3><p>两个方向各搬 98 bit，合计 196 bit。</p></div>
+  <div class="metric"><strong>+状态</strong><h3>TAP 迁移</h3><p>Capture、Update、Pause 和 IR 路径还要额外周期。</p></div>
 </div>
-<div class="callout warning">98 不是“整个测试只需 98 个 TCK”的承诺。缺少 TMS 路径、IR 长度和边界条件时，不能把数据位下界冒充总周期。</div>
+<div class="callout warning">147 个移位时钟和 196 个单向位仍不是总测试时间。TMS 路径、IR、捕获和协议延迟必须另计。</div>
 <p><span class="source">[1] §10.2.2、§10.2.5–10.2.6，印刷页 563–572；计算为课程推导</span></p>
 <footer>第 7 章 · 边界扫描、核级测试与混合信号测试</footer>
 </section>
@@ -576,7 +577,7 @@
 <tr><td>配置</td><td>DRV=EXTEST，MID_A=BSR，MID_B=BYPASS，RCV=EXTEST</td><td>必须有链顺序与器件实例</td></tr>
 <tr><td>激励</td><td>目标位先后驱动 1、0</td><td>需确认驱动单元与方向控制</td></tr>
 <tr><td>响应</td><td>按 49 位路径移出接收端边界值</td><td>需按单元索引和移位方向对齐</td></tr>
-<tr><td>结论</td><td>“网络在当前配置下对两图形均符合期望”</td><td>不等于物理根因或长期可靠性已证明</td></tr>
+<tr><td>结论</td><td>“网络在当前配置下对两图形均符合期望”，记录 147 个移位时钟与 196 个单向位</td><td>不等于物理根因或长期可靠性已证明</td></tr>
 </table>
 <p><span class="source">[1] §10.2.6–10.2.7，印刷页 569–575；证据表为课程构造</span></p>
 <footer>第 7 章 · 边界扫描、核级测试与混合信号测试</footer>
@@ -738,7 +739,7 @@
 <div class="grid-2">
   <div class="concept">
     <h3>模拟测试接收器</h3>
-    <p>直接观察差分输入端的跃迁边沿，而不是只观察差分缓冲器之后的逻辑电平。</p>
+    <p>差分两条腿各有一个单端 AC test receiver；两者结果被重构为边沿极性，而不是只看差分缓冲器输出。</p>
   </div>
   <div class="concept">
     <h3>数字驱动逻辑</h3>
@@ -746,7 +747,7 @@
   </div>
   <div class="concept">
     <h3>数字接收逻辑</h3>
-    <p>把模拟接收器检测到的有效边沿锁存为可扫描的逻辑结果。</p>
+    <p>把两条单端接收器的结果重构为极性敏感的可扫描逻辑值：上升与下降不能被压成同一个“发生了边沿”。</p>
   </div>
   <div class="concept">
     <h3>扩展 TAP 行为</h3>
@@ -760,7 +761,7 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="40" data-paginate="true" data-header="超大规模集成电路测试基础" data-footer="第 7 章 · 边界扫描、核级测试与混合信号测试" data-theme="vlsi-testing" lang="en-US" data-marpit-pagination="40" style="--paginate:true;--header:超大规模集成电路测试基础;--footer:第 7 章 · 边界扫描、核级测试与混合信号测试;--theme:vlsi-testing;" data-marpit-pagination-total="90" data-size="16:9">
 <header>超大规模集成电路测试基础</header>
 
-<h1 id="extest_pulse-%E4%BA%A7%E7%94%9F%E5%8F%8D%E5%90%91%E8%84%89%E5%86%B2%E6%8E%A5%E6%94%B6%E5%99%A8%E5%8F%AA%E5%88%A4%E6%96%AD%E6%98%AF%E5%90%A6%E5%8F%91%E7%94%9F%E4%BA%86%E6%9C%89%E6%95%88%E8%B7%83%E8%BF%81">EXTEST_PULSE 产生反向脉冲，接收器只判断“是否发生了有效跃迁”</h1>
+<h1 id="extest_pulse-%E4%BA%A7%E7%94%9F%E5%8F%8D%E5%90%91%E8%84%89%E5%86%B2%E6%8E%A5%E6%94%B6%E5%99%A8%E9%87%8D%E6%9E%84%E4%B8%8A%E5%8D%87%E6%88%96%E4%B8%8B%E9%99%8D%E6%9E%81%E6%80%A7">EXTEST_PULSE 产生反向脉冲，接收器重构上升或下降极性</h1>
 <div class="flow">
   <div class="flow-step">Update 驱动正确值</div>
   <div class="flow-step">进入 Run-Test/Idle 产生反相</div>
@@ -812,9 +813,9 @@
     <ul>
       <li>初始化为迟滞记忆建立已知起点。</li>
       <li>PULSE/TRAIN 在交流耦合链路上产生跃迁。</li>
-      <li>接收器判断本向量是否出现有效边沿。</li>
+      <li>差分两条腿的两个单端接收器共同重构边沿极性。</li>
     </ul>
-    <p>捕获的 1 bit 不是完整模拟波形，也不能替代眼图与抖动裕量。</p>
+    <p>捕获位不是完整模拟波形，也不能替代眼图与抖动裕量。</p>
   </div>
 </div>
 <p><span class="source">[1] §10.3.2、§10.3.4–10.3.5，印刷页 581–584</span></p>
@@ -823,17 +824,17 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="43" data-paginate="true" data-header="超大规模集成电路测试基础" data-footer="第 7 章 · 边界扫描、核级测试与混合信号测试" data-theme="vlsi-testing" lang="en-US" data-marpit-pagination="43" style="--paginate:true;--header:超大规模集成电路测试基础;--footer:第 7 章 · 边界扫描、核级测试与混合信号测试;--theme:vlsi-testing;" data-marpit-pagination-total="90" data-size="16:9">
 <header>超大规模集成电路测试基础</header>
 
-<h1 id="%E4%B8%80%E4%B8%AA%E8%BE%B9%E6%B2%BF%E4%BD%8D%E8%AE%B0%E5%BD%95%E7%9A%84%E6%98%AF%E6%9C%AC%E5%90%91%E9%87%8F%E7%9C%8B%E5%88%B0%E6%9C%89%E6%95%88%E8%B7%83%E8%BF%81%E4%B8%8D%E6%98%AF%E6%A8%A1%E6%8B%9F%E6%B3%A2%E5%BD%A2%E5%85%A8%E8%B2%8C">一个边沿位记录的是“本向量看到有效跃迁”，不是模拟波形全貌</h1>
+<h1 id="%E6%8D%95%E8%8E%B7%E4%BD%8D%E8%AE%B0%E5%BD%95%E9%87%8D%E6%9E%84%E5%90%8E%E7%9A%84%E8%BE%B9%E6%B2%BF%E6%9E%81%E6%80%A7%E4%B8%8D%E6%98%AF%E6%A8%A1%E6%8B%9F%E6%B3%A2%E5%BD%A2%E5%85%A8%E8%B2%8C">捕获位记录重构后的边沿极性，不是模拟波形全貌</h1>
 <div class="bitstream">
   <span class="label">memory start</span>0<br />
-  <span class="label">expected edge</span>positive transition<br />
-  <span class="label">captured bit</span>1 = 有效跃迁<br />
+  <span class="label">receiver legs</span>leg P / leg N 各自检测单端跃迁<br />
+  <span class="label">captured result</span>1 = 重构为正跃迁；0 = 重构为负跃迁<br />
   <span class="label">next vector</span>先重新初始化，再判断下一次跃迁
 </div>
 <div class="grid-3">
-  <div class="concept"><h3>能证明</h3><p>当前测试配置下，接收端检测到符合门限和迟滞条件的跃迁。</p></div>
+  <div class="concept"><h3>能证明</h3><p>当前配置下，两条单端接收器的结果符合所期望的边沿极性。</p></div>
   <div class="concept"><h3>不能证明</h3><p>眼图张开度、抖动容限或所有工作速率下的信号质量。</p></div>
-  <div class="concept"><h3>仍需条件</h3><p>脉冲宽度、TCK 频率、衰减时间、接收器偏置与初始化时序。</p></div>
+  <div class="concept"><h3>仍需条件</h3><p>脉冲宽度、TCK 频率、衰减时间、接收器阈值与初始化时序。</p></div>
 </div>
 <p><span class="source">[1] §10.3.2–10.3.4，印刷页 581–584</span></p>
 <footer>第 7 章 · 边界扫描、核级测试与混合信号测试</footer>
@@ -919,13 +920,13 @@
 
 <h1 id="1500-%E6%B5%8B%E8%AF%95%E5%A3%B3%E7%94%B1%E4%B8%B2%E8%A1%8C%E5%8F%A3%E5%B9%B6%E8%A1%8C%E5%8F%A3wirwby-%E4%B8%8E-wbr-%E7%BB%84%E6%88%90">1500 测试壳由串行口、并行口、WIR、WBY 与 WBR 组成</h1>
 <div class="figure-explainer compact">
-  <figure><img src="assets/ch07/core-wrapper.svg" alt="IEEE 1500 TAM、WSP、WPP、WIR、WBY 与核测试壳" /></figure>
+  <figure><img src="assets/ch07/core-wrapper.svg" alt="IEEE 1500 TAM 外部运输和含 WSP、WPP、WIR、WBY、WBR 与 Core 的测试壳" /></figure>
   <div class="readout">
     <h3>如何读图</h3>
     <ul>
-      <li>TAM 把测试源和系统环境接到核边界。</li>
-      <li>WSP 串行口是基础，WPP 提供可选并行带宽。</li>
-      <li>WIR 选模式，WBY 可旁路，WBR 隔离核。</li>
+      <li>TAM 是把测试源/汇连接到壳端口的外部运输网络。</li>
+      <li>WSP 是必需串行壳端口，WPP 是可选并行壳端口。</li>
+      <li>WIR、WBY、WBR 位于壳边界并控制核访问。</li>
     </ul>
     <p>壳定义访问与隔离；核内测试图形仍由供应方提供。</p>
   </div>
@@ -1117,15 +1118,15 @@
   </div>
   <div class="compare-panel highlight">
     <h3>理想周期下界</h3>
-    <p><code>T<sub>WSP</sub>≈800×512=409,600</code></p>
+    <p><code>T<sub>WSP</sub>≈800×256=204,800</code></p>
     <p><code>T<sub>WPP</sub>≈800×16=12,800</code></p>
   </div>
 </div>
 <div class="formula">
   <span class="formula-label">加速比</span>
-  T<sub>WSP</sub> / T<sub>WPP</sub> = 32
+  T<sub>WSP</sub> / T<sub>WPP</sub> = 16
 </div>
-<div class="callout warning">这里假设输入与输出各 16 位可重叠搬运，并忽略指令加载、Capture、等待、调度、旁路和测试功耗约束。32 倍是架构下界示例，不是实测结果。</div>
+<div class="callout warning">这里假设输入与输出在两个方向都可重叠搬运，并忽略指令加载、Capture、等待、调度、旁路和测试功耗约束。16 倍是架构下界示例，不是实测结果。</div>
 <p><span class="source">[1] §10.4.2、§10.4.6，印刷页 588–589、603–606；计算为课程推导</span></p>
 <footer>第 7 章 · 边界扫描、核级测试与混合信号测试</footer>
 </section>
@@ -1156,7 +1157,7 @@
     <li>先写 1149.6 的初始化、驱动、捕获与判定对象。</li>
     <li>再说明哪个核用 WSP 串行试跑，哪个核适合 WPP 并行运行。</li>
     <li>用 800 图形、256 bit 输入与 256 bit 输出重算两种时间下界。</li>
-    <li>指出 32 倍加速比忽略了哪三项实际成本。</li>
+    <li>指出 16 倍加速比忽略了哪三项实际成本。</li>
     <li>分别说明 1149.6-2015 和 1500-2022 的版本边界。</li>
   </ol>
 </div>
@@ -1564,8 +1565,8 @@
   <div class="flow-step">计算 DNL / INL</div>
 </div>
 <div class="grid-3">
-  <div class="concept"><h3>理想</h3><p>所有码宽接近 1 LSB，码箱计数近似相等。</p></div>
-  <div class="concept"><h3>Gain error</h3><p>转换曲线斜率变化，使不同区域计数不再均匀。</p></div>
+  <div class="concept"><h3>理想</h3><p>所有码宽接近 1 LSB，均匀斜坡下码箱计数近似相等。</p></div>
+  <div class="concept"><h3>Gain error</h3><p>纯线性增益误差使内部码箱仍近似等高，主要改变边界码和超出输入范围的计数；内部非均匀更指向局部 DNL。</p></div>
   <div class="concept"><h3>Offset</h3><p>整体平移会改变边界码的计数分布。</p></div>
 </div>
 <p><span class="source">[1] §11.3.5，印刷页 654–658</span></p>
@@ -1635,15 +1636,15 @@
 
 <h1 id="%E5%A6%82%E4%BD%95%E8%AF%BB-11494-%E5%BC%80%E7%9F%AD%E8%B7%AF%E6%B5%8B%E8%AF%95h%E2%86%92l%E2%86%92h-%E6%98%AF%E4%B8%BA%E4%BA%86%E8%AF%81%E6%98%8E%E9%A9%B1%E5%8A%A8%E7%9C%9F%E7%9A%84%E8%BF%9E%E6%8E%A5">如何读 1149.4 开短路测试：H→L→H 是为了证明驱动真的连接</h1>
 <div class="figure-explainer compact">
-  <figure><img src="assets/ch07/mixed-signal-bus.svg" alt="IEEE 1149.4 的 AT 总线、TBIC、ABM、模拟引脚和比较器" /></figure>
+  <figure><img src="assets/ch07/mixed-signal-bus.svg" alt="源 ABM 驱动、被测互连和目标 ABM 比较的 IEEE 1149.4 开短路流程" /></figure>
   <div class="readout">
     <h3>如何读图</h3>
     <ul>
-      <li>AT1/AT2 连接外部模拟测试总线。</li>
-      <li>TBIC 经 AB1/AB2 接入内部测试资源。</li>
-      <li>ABM 驱动 VH/VL，并通过比较器形成 1 位判据。</li>
+      <li>源 ABM 在源引脚驱动 VH、VL、VH。</li>
+      <li>目标 ABM 对目标引脚与 VTH 比较并捕获结果。</li>
+      <li>H→L→H 证明两端真实连接，而不只是测到单一稳态。</li>
     </ul>
-    <p>H→L→H 证明驱动和接收都真实连接；不能替代完整传输函数测量。</p>
+    <p>该 1 位判据不能替代完整传输函数测量。</p>
   </div>
 </div>
 <p><span class="source">[1] §11.4.4.1 与图 11.48，印刷页 666–667</span></p>
