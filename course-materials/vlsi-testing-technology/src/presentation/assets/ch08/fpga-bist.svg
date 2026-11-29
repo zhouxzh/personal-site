@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">FPGA logic BIST</title><desc id="d">部分可编程逻辑块临时配置为测试图形生成器和响应分析器，同构块输出比较，角色翻转后重复测试。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">可编程逻辑可以临时变成测试仪器</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#0d766e"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <rect x="60" y="175" width="180" height="110" rx="8" fill="#12323a"/><text x="150" y="215" text-anchor="middle" fill="#fff" font-weight="700">TPG block</text><text x="150" y="245" text-anchor="middle" fill="#a7e3db">伪随机/确定性图形</text>
+    <path d="M240 230 H330" stroke="#0d766e" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="330" y="120" width="240" height="90" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="450" y="156" text-anchor="middle" font-weight="700" fill="#084e4a">BUT / 可配置逻辑</text><text x="450" y="186" text-anchor="middle" fill="#62757c">逻辑与布线资源</text>
+    <rect x="330" y="250" width="240" height="90" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="450" y="286" text-anchor="middle" font-weight="700" fill="#084e4a">同构 BUT</text><text x="450" y="316" text-anchor="middle" fill="#62757c">相同测试模式</text>
+    <path d="M570 165 H680 M570 295 H680" stroke="#0d766e" stroke-width="4"/>
+    <rect x="690" y="165" width="220" height="125" rx="8" fill="#f7f4e9" stroke="#b58a24" stroke-width="3"/><text x="800" y="203" text-anchor="middle" font-weight="700" fill="#8b6a1d">Comparator ORA</text><text x="800" y="235" text-anchor="middle" fill="#5b5138">比较同构输出</text><text x="800" y="264" text-anchor="middle" fill="#756749">差异 → 失败区域</text>
+    <rect x="955" y="175" width="145" height="105" rx="8" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="1027" y="215" text-anchor="middle" fill="#a53b35" font-weight="700">配置翻转</text><text x="1027" y="245" text-anchor="middle" fill="#7c4c48">交换角色再测</text>
+    <path d="M910 227 H945" stroke="#a53b35" stroke-width="4" marker-end="url(#a)"/>
+    <rect x="150" y="420" width="860" height="52" rx="8" fill="#12323a"/><text x="580" y="453" text-anchor="middle" font-size="18" fill="#fff">比较式 ORA 只证明比较区域存在差异；角色翻转可改善诊断覆盖与定位</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">信号完整性安全带</title><desc id="d">波形在电压、时间、噪声和抖动约束内才是有效证据；越界面积可与完整性风险相关但不能单独预测失效。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">波形是否落在时间—电压安全带内？</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="90" y="90" width="970" height="340" rx="12" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/>
+    <rect x="180" y="170" width="780" height="180" fill="#edf3f1" stroke="#0d766e" stroke-width="3" stroke-dasharray="10 7"/>
+    <path d="M105 350 C180 340 220 310 270 250 C320 180 350 150 420 150 C490 150 510 290 570 290 C630 290 660 180 720 180 C800 180 860 250 1040 250" stroke="#a53b35" stroke-width="5" fill="none"/>
+    <text x="570" y="260" text-anchor="middle" font-size="20" font-weight="700" fill="#084e4a">安全时间窗口</text>
+    <text x="110" y="135" fill="#62757c">电压窗口</text><text x="950" y="410" text-anchor="end" fill="#62757c">时间 / 抖动窗口</text>
+    <rect x="120" y="450" width="920" height="46" rx="8" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="580" y="480" text-anchor="middle" font-size="18" fill="#7c4c48">越界面积是概念化风险指标；实际失效仍需噪声、抖动、接收器与时序模型</text>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">现代测试证据阶梯</title><desc id="d">教材历史、公式推导、标准状态、研究结果、工具行为和产品实测属于不同证据层级，不能互相替代。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">每个现代结论都要标注证据层级</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <g transform="translate(95 95)">
+      <g fill="#e5f0ed" stroke="#0d766e"><rect width="970" height="52" y="210"/><rect x="60" width="910" height="52" y="158"/><rect x="120" width="850" height="52" y="106"/><rect x="180" width="790" height="52" y="54"/><rect x="240" width="730" height="52" y="2"/></g>
+      <text x="485" y="243" text-anchor="middle" fill="#344a50">教材历史：2006 年教材、当时标准与时代假设</text>
+      <text x="515" y="191" text-anchor="middle" fill="#344a50">自身推导：公式、模型、假设与手算</text>
+      <text x="545" y="139" text-anchor="middle" fill="#5b5138">标准状态：当前版本、行政状态、范围</text>
+      <text x="575" y="87" text-anchor="middle" fill="#5b5138">研究/工具：论文、开源实现、可复现实验</text>
+      <text x="605" y="35" text-anchor="middle" fill="#084e4a">产品实测：样品、条件、原始数据与签核阈值</text>
+    </g>
+    <rect x="210" y="388" width="740" height="70" rx="9" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="580" y="421" text-anchor="middle" font-weight="700" fill="#a53b35">低层证据不能包装成高层结论</text><text x="580" y="448" text-anchor="middle" fill="#7c4c48">标准存在 ≠ 工具实现 ≠ 产品覆盖 ≠ 性能提升</text>
+  </g>
+</svg>

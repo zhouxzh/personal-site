@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">RF 收发指标链</title><desc id="d">接收支路为 LNA、下变频混频器和基带；发射支路为基带、上变频混频器和 PA。两个支路共享本振，但指标参考面不同。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">RF 指标必须带着收发支路与参考面一起报告</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#0d766e"/></marker></defs>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <text x="560" y="95" text-anchor="middle" font-weight="700" fill="#a53b35">RX receive path</text>
+    <rect x="70" y="115" width="150" height="90" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="145" y="150" text-anchor="middle" font-weight="700" fill="#084e4a">RF input</text><text x="145" y="180" text-anchor="middle" fill="#62757c">匹配 / 功率</text>
+    <rect x="265" y="115" width="150" height="90" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="340" y="150" text-anchor="middle" font-weight="700" fill="#084e4a">LNA</text><text x="340" y="180" text-anchor="middle" fill="#62757c">NF / gain</text>
+    <rect x="460" y="115" width="170" height="90" rx="8" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/><text x="545" y="150" text-anchor="middle" font-weight="700" fill="#8b6a1d">RX mixer</text><text x="545" y="180" text-anchor="middle" fill="#5b5138">down-conversion</text>
+    <rect x="675" y="115" width="220" height="90" rx="8" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/><text x="785" y="150" text-anchor="middle" font-weight="700" fill="#084e4a">Baseband / ADC</text><text x="785" y="180" text-anchor="middle" fill="#62757c">SNR / SNDR / EVM</text>
+    <g stroke="#0d766e" stroke-width="4"><path d="M220 160H255" marker-end="url(#a)"/><path d="M415 160H450" marker-end="url(#a)"/><path d="M630 160H665" marker-end="url(#a)"/></g>
+
+    <rect x="390" y="245" width="280" height="70" rx="8" fill="#12323a"/><text x="530" y="276" text-anchor="middle" fill="#fff" font-weight="700">Shared LO</text><text x="530" y="301" text-anchor="middle" fill="#a7e3db">频率 / 相位噪声 / 功率</text>
+    <path d="M530 245 V210" stroke="#b58a24" stroke-width="3" marker-end="url(#a)"/>
+    <path d="M530 315 V355" stroke="#b58a24" stroke-width="3" marker-end="url(#a)"/>
+
+    <text x="560" y="340" text-anchor="middle" font-weight="700" fill="#a53b35">TX transmit path</text>
+    <rect x="70" y="365" width="220" height="90" rx="8" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/><text x="180" y="400" text-anchor="middle" font-weight="700" fill="#084e4a">Baseband / DAC</text><text x="180" y="430" text-anchor="middle" fill="#62757c">ACPR / EVM</text>
+    <rect x="325" y="365" width="170" height="90" rx="8" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/><text x="410" y="400" text-anchor="middle" font-weight="700" fill="#8b6a1d">TX mixer</text><text x="410" y="430" text-anchor="middle" fill="#5b5138">up-conversion</text>
+    <rect x="530" y="365" width="150" height="90" rx="8" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="605" y="400" text-anchor="middle" font-weight="700" fill="#a53b35">PA</text><text x="605" y="430" text-anchor="middle" fill="#7c4c48">P1dB / TOI</text>
+    <rect x="715" y="365" width="170" height="90" rx="8" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="800" y="400" text-anchor="middle" font-weight="700" fill="#084e4a">RF output</text><text x="800" y="430" text-anchor="middle" fill="#62757c">power / spectrum</text>
+    <g stroke="#0d766e" stroke-width="4"><path d="M290 410H315" marker-end="url(#a)"/><path d="M495 410H520" marker-end="url(#a)"/><path d="M680 410H705" marker-end="url(#a)"/></g>
+
+    <rect x="920" y="205" width="200" height="165" rx="9" fill="#12323a"/><text x="1020" y="245" text-anchor="middle" fill="#fff" font-weight="700">System metric</text><text x="1020" y="278" text-anchor="middle" fill="#a7e3db">灵敏度</text><text x="1020" y="307" text-anchor="middle" fill="#a7e3db">动态范围</text><text x="1020" y="336" text-anchor="middle" fill="#a7e3db">BER / throughput</text>
+    <text x="580" y="492" text-anchor="middle" font-size="17" fill="#5b5138">同一模块指标不能跨 RX/TX、频率、端口、匹配和功率条件随意比较</text>
+  </g>
+</svg>

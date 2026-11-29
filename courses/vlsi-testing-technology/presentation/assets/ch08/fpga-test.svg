@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">FPGA 测试对象</title><desc id="d">FPGA 测试同时覆盖配置位、逻辑块、布线资源和应用相关路径。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">FPGA 的可编程性本身就是测试对象</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="70" y="100" width="250" height="300" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="195" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">配置存储</text><text x="195" y="185" text-anchor="middle">SRAM / flash configuration</text><text x="195" y="220" text-anchor="middle">控制逻辑与布线开关</text><text x="195" y="280" text-anchor="middle" fill="#62757c">需要读写、保持与单粒子风险</text>
+    <rect x="365" y="100" width="250" height="300" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/><text x="490" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#8b6a1d">逻辑资源</text><text x="490" y="185" text-anchor="middle">LUT、寄存器、DSP</text><text x="490" y="220" text-anchor="middle">部分逻辑可临时变为 TPG/ORA</text><text x="490" y="280" text-anchor="middle" fill="#756749">Logic BIST 提升可观测性</text>
+    <rect x="660" y="100" width="250" height="300" rx="10" fill="#f7faf9" stroke="#cfdcd7" stroke-width="2"/><text x="785" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">布线资源</text><text x="785" y="185" text-anchor="middle">线段、mux、开关盒</text><text x="785" y="220" text-anchor="middle">Routing BIST 做比较/奇偶检查</text><text x="785" y="280" text-anchor="middle" fill="#62757c">缺陷可能只在特定配置出现</text>
+    <rect x="955" y="100" width="130" height="300" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="1020" y="155" text-anchor="middle" font-size="20" font-weight="700" fill="#a53b35">应用</text><text x="1020" y="200" text-anchor="middle">真实路径</text><text x="1020" y="245" text-anchor="middle">配置相关</text><text x="1020" y="290" text-anchor="middle">时序裕量</text>
+    <rect x="160" y="455" width="840" height="45" rx="8" fill="#12323a"/><text x="580" y="483" text-anchor="middle" font-size="18" fill="#fff">“配置写入成功”不能推出逻辑、布线与应用时序全部合格</text>
+  </g>
+</svg>

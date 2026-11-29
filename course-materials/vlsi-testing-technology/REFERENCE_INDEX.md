@@ -46,7 +46,7 @@ src/presentation/07-boundary-scan-core-and-mixed-signal-testing.md
 src/presentation/08-nanometer-test-trends-and-high-speed-io.md
 ```
 
-They replace `reference/presentation-v1/`. The current decks total 434 slides. Chapters 5, 6, and 7 were rebuilt to 90 slides each so that their three 45-minute sessions contain independent engineering stories, foundational concepts, diagrams, worked examples, limitations, and transfer checkpoints. The first-version audit found only 159 slides, about 95 substantive theory slides, a theoretical-capacity shortfall, and discontinuous chapter-7 and chapter-8 lecture sequences. Those findings are historical and must not be used to describe the current decks.
+They replace `reference/presentation-v1/`. The current decks total 491 slides. Chapters 5 through 8 were rebuilt to 90 slides each so that their three 45-minute sessions contain independent engineering stories, foundational concepts, diagrams, worked examples, limitations, and transfer checkpoints. The first-version audit found only 159 slides, about 95 substantive theory slides, a theoretical-capacity shortfall, and discontinuous chapter-7 and chapter-8 lecture sequences. Those findings are historical and must not be used to describe the current decks.
 
 ## Citation And Evidence Rules
 

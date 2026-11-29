@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">高速接口时钟演进</title><desc id="d">公共时钟、源同步和嵌入式时钟链路把时序预算分布在不同位置，眼图、抖动和 BER 是联合观测结果。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">时钟从哪里来，决定时序预算怎样分</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="17">
+    <rect x="55" y="95" width="320" height="320" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="215" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">公共时钟</text><text x="215" y="180" text-anchor="middle">TX/RX 共享参考</text><text x="215" y="215" text-anchor="middle">时钟偏斜与飞行时间</text><text x="215" y="250" text-anchor="middle">进入建立/保持预算</text>
+    <rect x="420" y="95" width="320" height="320" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/><text x="580" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#8b6a1d">源同步</text><text x="580" y="180" text-anchor="middle">选通与数据一起发送</text><text x="580" y="215" text-anchor="middle">选通边沿提供采样</text><text x="580" y="250" text-anchor="middle">通道匹配影响裕量</text>
+    <rect x="785" y="95" width="320" height="320" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="945" y="135" text-anchor="middle" font-size="21" font-weight="700" fill="#a53b35">嵌入式时钟</text><text x="945" y="180" text-anchor="middle">时钟从数据恢复</text><text x="945" y="215" text-anchor="middle">均衡、CDR、协议层叠合</text><text x="945" y="250" text-anchor="middle">眼高/眼宽/jitter/ BER</text>
+    <rect x="135" y="445" width="890" height="45" rx="8" fill="#12323a"/><text x="580" y="473" text-anchor="middle" font-size="18" fill="#fff">速率提高不是同一测试的“提速版”；时域、频域、协议和误码统计同时变化</text>
+  </g>
+</svg>

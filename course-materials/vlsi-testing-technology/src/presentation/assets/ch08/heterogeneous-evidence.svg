@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" role="img" aria-labelledby="t d">
+  <title id="t">异构 SoC 测试证据矩阵</title><desc id="d">数字扫描、MBIST、核壳、IJTAG、3D 堆叠和 STIL 数据分别覆盖不同对象，最终要组合成系统级证据。</desc>
+  <rect width="1160" height="520" fill="#fff"/><text x="580" y="38" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#16262c">异构系统没有单一“全部通过”证据</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="16">
+    <rect x="55" y="100" width="300" height="270" rx="10" fill="#edf3f1" stroke="#0d766e" stroke-width="2"/><text x="205" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#084e4a">数字/存储</text><text x="205" y="185" text-anchor="middle">scan / BIST / MBIST</text><text x="205" y="225" text-anchor="middle">逻辑覆盖</text><text x="205" y="260" text-anchor="middle">存储器修复</text><text x="205" y="300" text-anchor="middle">片上时序与功耗</text>
+    <rect x="405" y="100" width="340" height="270" rx="10" fill="#f7f4e9" stroke="#b58a24" stroke-width="2"/><text x="575" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#8b6a1d">核与访问</text><text x="575" y="185" text-anchor="middle">1500 wrapper</text><text x="575" y="225" text-anchor="middle">1687 instrumentation</text><text x="575" y="260" text-anchor="middle">1450 STIL</text><text x="575" y="300" text-anchor="middle">1838 stack access</text>
+    <rect x="795" y="100" width="310" height="270" rx="10" fill="#f8eeee" stroke="#a53b35" stroke-width="2"/><text x="950" y="140" text-anchor="middle" font-size="21" font-weight="700" fill="#a53b35">系统证据</text><text x="950" y="185" text-anchor="middle">板级互连</text><text x="950" y="225" text-anchor="middle">高速 I/O / RF</text><text x="950" y="260" text-anchor="middle">热、可靠性、老化</text><text x="950" y="300" text-anchor="middle">现场在役监测</text>
+    <rect x="180" y="430" width="800" height="52" rx="8" fill="#12323a"/><text x="580" y="463" text-anchor="middle" font-size="18" fill="#fff">最终签核是多条证据链的条件组合，而不是一个标准编号或单一覆盖率</text>
+  </g>
+</svg>
