@@ -17,7 +17,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ## 从板级互连可见性，到核级隔离与连续信号判据
 
 <div class="tag-row">
-  <span class="tag">三个独立工单</span>
+  <span class="tag">三个工程问题</span>
   <span class="tag">边界扫描</span>
   <span class="tag">1500 测试壳</span>
   <span class="tag">ADC 参数</span>
@@ -31,7 +31,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 02 -->
-# 三个层次都在回答同一个问题：怎样让不可见对象变成可判定证据
+# 三个层次都在回答同一个问题：怎样让不可见的连接或参数形成可判定的结果
 
 <div class="three-questions">
   <div>
@@ -47,23 +47,23 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   <div>
     <span class="number">03</span>
     <h3>连续信号</h3>
-    <p>模拟与混合信号没有统一单故障模型时，怎样把“坏”转成可复核的规格偏差？</p>
+    <p>模拟与混合信号没有统一单故障模型时，怎样把“坏”转成可检查的规格偏差？</p>
   </div>
 </div>
 
-<div class="callout">三条路线共享同一条工程逻辑：先获得访问，再施加激励，然后捕获响应，最后把响应与可解释的判据比较。</div>
+<div class="callout">三个层次采用同一条分析顺序：先获得访问，再施加激励，然后捕获响应，最后把响应与明确判据比较。</div>
 
 <span class="source">[1] 第 10 章印刷页 557–587；第 11 章印刷页 619–627</span>
 
 ---
 
 <!-- slide: 03 -->
-# 三节课是三个工单，不是三张术语表
+# 三节课围绕三个工程问题展开
 
 <div class="grid-3">
   <div class="concept">
     <h3>第一节课 · 板级抢修</h3>
-    <p>一张四芯片板卡在 ICT 工位无法探测内部网络。需要定位一条可疑互连，并给出可复核的通过/失败证据。</p>
+    <p>一张四芯片板卡在 ICT 工位无法探测内部网络。需要定位一条可疑互连，并给出可检查的通过/失败记录。</p>
   </div>
   <div class="concept">
     <h3>第二节课 · 首硅链路</h3>
@@ -71,30 +71,30 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   </div>
   <div class="concept">
     <h3>第三节课 · ADC 终测</h3>
-    <p>一颗精密 ADC 的静态与动态指标不一致。需要设计参数证据链，并判断板级模拟访问能证明什么。</p>
+    <p>一颗精密 ADC 的静态与动态指标不一致。需要设计参数验证流程，并判断板级模拟访问能证明什么。</p>
   </div>
 </div>
 
-<div class="callout warning">三个工单均为教学构造，不冒充实测项目。所有数值计算都标明假设、公式和不能证明的部分。</div>
+<div class="callout warning">三个案例均为教学构造，不冒充实测项目。所有数值计算都标明假设、公式和不能证明的部分。</div>
 
-<span class="source">故事组织参考第 5 章六段模板；技术范围见 [1] 第 10–11 章，印刷页 557–673</span>
+<span class="source">案例按统一的分析步骤组织；技术范围见 [1] 第 10–11 章，印刷页 557–673</span>
 
 ---
 
 <!-- slide: 04 -->
-# 每节课沿用第 5 章的六段模板
+# 三节课采用相同的分析步骤
 
 <div class="lesson-template">
-  <div><strong>1 · 工单</strong><span>先出现一个必须做决定的板级、首硅或终测现场。</span></div>
+  <div><strong>1 · 问题</strong><span>先提出板级、首硅或终测中的具体问题。</span></div>
   <div><strong>2 · 概念</strong><span>引入对象、边界、寄存器和判据，不先堆标准编号。</span></div>
   <div><strong>3 · 机制</strong><span>把控制、捕获、更新或参数转换拆成可复述步骤。</span></div>
   <div><strong>4 · 手算</strong><span>完成链长、周期、TAM 时间或 ADC 指标推导。</span></div>
-  <div><strong>5 · 边界</strong><span>说明模型外缺陷、版本漂移和证据不能支持什么。</span></div>
-  <div><strong>6 · 离堂</strong><span>完成迁移任务，并留下通向下一节课的问题。</span></div>
+  <div><strong>5 · 限制</strong><span>说明模型外缺陷、版本漂移和结论不能覆盖什么。</span></div>
+  <div><strong>6 · 课堂练习</strong><span>完成拓展练习，并留下下一节需要回答的问题。</span></div>
 </div>
 
 <div class="formula">
-  <span class="formula-label">版本合同</span>
+  <span class="formula-label">版本要求</span>
   教材架构仍可用，但把教材版本、现行标准和课程未核验事项分开写
 </div>
 
@@ -117,13 +117,13 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 06 -->
-# 工单 1：四芯片板卡的内部网络已经失去探针入口
+# 案例 1：四芯片板卡的内部网络已经失去探针入口
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 01 · Board Rework Bench</span>
+    <span class="scene">板级返修</span>
     <blockquote>“ICT 只能碰到外部测试点。板上有四颗芯片，疑似一条内部网络在封装后失效。两小时后必须决定返修还是放行。”</blockquote>
-    <p class="stakes">目标不是猜一个物理缺陷，而是用板级可观察证据判断：目标网络能否被驱动、能否被接收，以及异常是否与拓扑一致。</p>
+    <p class="stakes">目标不是猜一个物理缺陷，而是用板级观察结果判断：目标网络能否被驱动、能否被接收，以及异常是否与拓扑一致。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>已知</strong><span>四颗器件均声明兼容 1149.1。</span></div>
@@ -165,7 +165,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 08 -->
-# 本课路线：先走通一条网络，再解释整条链
+# 本节分析步骤：先走通一条网络，再解释整条链
 
 <div class="lecture-roadmap">
   <div>板级不可达</div>
@@ -176,11 +176,11 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 </div>
 
 <div class="exercise">
-  <h3>离堂能力</h3>
+  <h3>练习目标</h3>
   <p>给定四颗器件的 BSR 长度、旁路配置和网络表，写出数据链长度、最少位流搬运量、期望接收值，以及不能据此确认的故障原因。</p>
 </div>
 
-<span class="source">教学路线按第 5 章“工单→概念→机制→手算→边界→离堂”；技术范围见 [1] 印刷页 561–578</span>
+<span class="source">分析顺序为问题、概念、机制、手算、限制和课堂练习；技术范围见 [1] 印刷页 561–578</span>
 
 ---
 
@@ -215,7 +215,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 # 边界扫描与核测试是多标准分工，不能用“JTAG”替代层次判断
 
 <table>
-<tr><th>标准</th><th>教材所述目标</th><th>在本课中的位置</th></tr>
+<tr><th>标准</th><th>教材所述目标</th><th>在课程中的位置</th></tr>
 <tr><td>1149.1</td><td>数字芯片与芯片间互连的边界扫描架构</td><td>第一节课主线</td></tr>
 <tr><td>1149.4</td><td>模拟与混合信号测试总线</td><td>第三节课讨论访问边界</td></tr>
 <tr><td>1149.6</td><td>交流耦合、差分等高速数字网络扩展</td><td>第二节课前半</td></tr>
@@ -307,7 +307,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/tap-state.svg" alt="TAP 控制器复位、指令寄存器路径和数据寄存器路径"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>控制器状态决定当前操作的是 IR 还是 DR。</li>
       <li>Capture、Shift、Update 是两条路径共有的三步。</li>
@@ -367,7 +367,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 17 -->
-# BYPASS 和 IDCODE 都在“少搬无关信息”，但证据不同
+# BYPASS 和 IDCODE 都减少无关数据，但用途不同
 
 <div class="compare">
   <div class="compare-panel">
@@ -461,12 +461,12 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 21 -->
-# 如何读图：先在板上找到驱动端、接收端和无关键
+# 图示说明：先在板上找到驱动端、接收端和无关键
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/board-chain.svg" alt="驱动、无关旁路和接收芯片组成的四芯片板级扫描链"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>先找到目标网络的驱动端和接收端。</li>
       <li>无关器件可 BYPASS，但其 IR 仍在指令路径中。</li>
@@ -492,7 +492,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   <div class="flow-step">Shift-DR</div>
 </div>
 
-<div class="callout">这就是本节的核心闭环。任何一步的寄存器选择、边沿或位序错了，最终比较到的都不是预期的“驱动端到接收端”证据。</div>
+<div class="callout">这就是完整的互连测试流程。任何一步的寄存器选择、边沿或位序错了，最终比较到的都不是预期的“驱动端到接收端”结果。</div>
 
 <span class="source">[1] §10.2.2、§10.2.5–10.2.6，印刷页 563–574</span>
 
@@ -520,7 +520,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 24 -->
-# 位序与极性约定错了，数据“移出来了”仍然没有证据价值
+# 位序与极性约定错了，数据“移出来了”仍然没有比较价值
 
 <div class="bitstream">
   <span class="label">shift direction</span>TDI → cell 1 → cell 2 → ... → cell n → TDO<br>
@@ -539,7 +539,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 25 -->
-# 手算前置：驱动 1 和 0，接收端各应留下什么证据
+# 手算前置：驱动 1 和 0，接收端各应留下什么响应
 
 <table>
 <tr><th>驱动图形</th><th>正常期望</th><th>异常示例</th><th>可提出的假设</th></tr>
@@ -558,9 +558,9 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 # 互连异常解释必须同时保留逻辑值和拓扑信息
 
 <div class="figure-explainer compact">
-  <figure><img src="assets/ch07/interconnect-evidence.svg" alt="驱动值、接收观测与开路短路等候选假设矩阵"></figure>
+  <figure><img src="assets/ch07/interconnect-evidence.svg" alt="驱动值、接收观测与开路短路等候选假设对照表"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>同一观测可以对应多个逻辑假设。</li>
       <li>拓扑、驱动方向和多个向量共同缩小候选。</li>
@@ -640,17 +640,17 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 30 -->
-# 手算 3：把 49 位链转换成可签字的板级证据
+# 手算 3：把 49 位链转换成可使用的板级测试结果
 
 <table>
-<tr><th>步骤</th><th>本工单记录</th><th>证据边界</th></tr>
+<tr><th>步骤</th><th>本案例记录</th><th>结论限制</th></tr>
 <tr><td>配置</td><td>DRV=EXTEST，MID_A=BSR，MID_B=BYPASS，RCV=EXTEST</td><td>必须有链顺序与器件实例</td></tr>
 <tr><td>激励</td><td>目标位先后驱动 1、0</td><td>需确认驱动单元与方向控制</td></tr>
 <tr><td>响应</td><td>按 49 位路径移出接收端边界值</td><td>需按单元索引和移位方向对齐</td></tr>
 <tr><td>结论</td><td>“网络在当前配置下对两图形均符合期望”，记录 147 个移位时钟与 196 个单向位</td><td>不等于物理根因或长期可靠性已证明</td></tr>
 </table>
 
-<span class="source">[1] §10.2.6–10.2.7，印刷页 569–575；证据表为课程构造</span>
+<span class="source">[1] §10.2.6–10.2.7，印刷页 569–575；记录表为课程构造</span>
 
 ---
 
@@ -679,7 +679,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 32 -->
-# 离堂题 1：给返修台写一张四芯片证据单
+# 课堂练习 1：给返修台写一张四芯片测试记录
 
 <div class="exit-card">
   <h2>只允许使用板级 1149.1 信息</h2>
@@ -688,7 +688,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
     <li>目标网络需要哪两条指令，Update 与 Capture 的顺序是什么？</li>
     <li>驱动 1、0 时，接收端各应捕获什么？</li>
     <li>哪两种异常仍无法仅凭 TDO 位流区分？</li>
-    <li>如果板卡换成交流耦合差分链路，哪项证据会失效？</li>
+    <li>如果板卡换成交流耦合差分链路，哪项观察会失效？</li>
   </ol>
 </div>
 
@@ -713,13 +713,13 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 34 -->
-# 工单 2：板级直流检查通过，高速链路却表现异常
+# 案例 2：板级直流检查通过，高速链路却表现异常
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 02 · First-Silicon Link Lab</span>
-    <blockquote>“交流耦合差分链路在低速率下看似正常，边沿压力下却出现间歇错误。端点 SoC 内还有 SerDes、CPU 和存储器核，现有测试台不知道该在哪一层取证。”</blockquote>
-    <p class="stakes">交付物不是“换一颗芯片”，而是把问题拆成：链路边沿是否真实存在、SoC 核是否能被隔离访问、核内测试内容由谁提供。</p>
+    <span class="scene">首硅链路测试</span>
+    <blockquote>“交流耦合差分链路在低速率下看似正常，边沿压力下却出现间歇错误。端点 SoC 内还有 SerDes、CPU 和存储器核，现有测试台不知道该在哪一层检查。”</blockquote>
+    <p class="stakes">要回答的问题不是“换一颗芯片”，而是：链路边沿是否真实存在、SoC 核能否被隔离访问、核内测试内容由谁提供。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>已知</strong><span>链路为交流耦合差分网络。</span></div>
@@ -728,24 +728,24 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   </div>
 </div>
 
-<span class="source">教学工单将 [1] §10.3 的链路问题与 §10.4 的核级问题连成一个取证现场，印刷页 579–606</span>
+<span class="source">本案例将 [1] §10.3 的链路问题与 §10.4 的核级问题连成同一测试场景，印刷页 579–606</span>
 
 ---
 
 <!-- slide: 35 -->
-# 这一工单有三本不同账：链路、访问、测试内容
+# 这一案例涉及三个不同层面：链路、访问、测试内容
 
 <div class="grid-3">
   <div class="concept">
-    <h3>链路账</h3>
+    <h3>链路层</h3>
     <p>差分边沿是否真正跨过耦合电容到达接收端？单端开路是否被差分容错掩盖？</p>
   </div>
   <div class="concept">
-    <h3>访问账</h3>
+    <h3>访问层</h3>
     <p>核外是否有 TAM，核边界是否有测试壳，模式与时钟由谁控制？</p>
   </div>
   <div class="concept">
-    <h3>内容账</h3>
+    <h3>测试内容</h3>
     <p>核内 ATPG、BIST、故障模型和期望响应由核供应方提供什么？</p>
   </div>
 </div>
@@ -757,7 +757,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 36 -->
-# 本课路线：先证明边沿，再证明核边界
+# 本节分析步骤：先证明边沿，再证明核边界
 
 <div class="lecture-roadmap">
   <div>交流耦合失效</div>
@@ -768,16 +768,16 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 </div>
 
 <div class="exercise">
-  <h3>离堂能力</h3>
+  <h3>练习目标</h3>
   <p>针对一条差分链路和两个嵌入式核，分别选择 1149.6、1500 串行口或 1500 并行口，并写出可观察量、时间假设与标准版本边界。</p>
 </div>
 
-<span class="source">教学路线按第 5 章六段模板；技术范围见 [1] 印刷页 579–611</span>
+<span class="source">分析步骤为问题、概念、机制、手算、限制和课堂练习；技术范围见 [1] 印刷页 579–611</span>
 
 ---
 
 <!-- slide: 37 -->
-# 耦合电容让“稳态直流电平”不再是有意义的长期证据
+# 耦合电容让“稳态直流电平”不再是有意义的长期判据
 
 <div class="compare">
   <div class="compare-panel">
@@ -890,7 +890,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   <div class="compare-panel highlight">
     <h3>先初始化</h3>
     <p>Capture 前把迟滞记忆置于已知状态，只让当前向量的有效边沿改变它。</p>
-    <p>捕获位才对应本向量的边沿证据。</p>
+    <p>捕获位才对应本向量的边沿检测结果。</p>
   </div>
 </div>
 
@@ -901,12 +901,12 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 42 -->
-# 如何读图：边沿测试是“驱动波形、记忆状态、捕获位”三段时间
+# 图示说明：边沿测试是“驱动波形、记忆状态、捕获位”三段时间
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/ac-coupled-edge.svg" alt="交流耦合差分链路、自参考接收器和边沿捕获位"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>初始化为迟滞记忆建立已知起点。</li>
       <li>PULSE/TRAIN 在交流耦合链路上产生跃迁。</li>
@@ -966,7 +966,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 # 从链路层转到核层：外部边沿正常，仍不能证明 SoC 内部可测
 
 <div class="flow">
-  <div class="flow-step">板级链路边沿有证据</div>
+  <div class="flow-step">板级链路边沿已验证</div>
   <div class="flow-step">但核间互连仍不可见</div>
   <div class="flow-step">核被功能逻辑包围</div>
   <div class="flow-step">需要 TAM 与测试壳</div>
@@ -1029,7 +1029,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/core-wrapper.svg" alt="IEEE 1500 TAM 外部运输和含 WSP、WPP、WIR、WBY、WBR 与 Core 的测试壳"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>TAM 是把测试源/汇连接到壳端口的外部运输网络。</li>
       <li>WSP 是必需串行壳端口，WPP 是可选并行壳端口。</li>
@@ -1227,7 +1227,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   </div>
 </div>
 
-<div class="callout warning">本课只把跨版本相对稳定的对象关系当作概念骨架。任何实现或签核结论都必须落到项目采用的精确标准版本。</div>
+<div class="callout warning">本节只采用跨版本相对稳定的标准关系。任何实现或签核结论都必须落到项目采用的精确标准版本。</div>
 
 <span class="source">[1] §10.4，印刷页 587–603；版本边界见 [4]</span>
 
@@ -1280,7 +1280,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 60 -->
-# 离堂题 2：为一条差分链路和两个核写三层取证计划
+# 课堂练习 2：为一条差分链路和两个核写三层验证计划
 
 <div class="exit-card">
   <h2>限定条件：板级边沿可用 1149.6，SoC 提供 1500 WSP 与 16+16 位 WPP</h2>
@@ -1305,7 +1305,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 # 第三节课 · 45 分钟
 
-## ADC 终测：把连续信号转换成可复核的参数证据
+## ADC 终测：把连续信号转换成可检查的参数结果
 
 <p>模拟特性 · 故障分类 · DC/AC 参数 · ADC/DAC 指标 · 1057/1241 · 1149.4</p>
 
@@ -1314,13 +1314,13 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 62 -->
-# 工单 3：同一颗 ADC，静态曲线与动态频谱给出不同警告
+# 案例 3：同一颗 ADC，静态曲线与动态频谱给出不同警告
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 03 · Mixed-Signal Final Test</span>
+    <span class="scene">混合信号终测</span>
     <blockquote>“一颗 12 位 ADC 的静态码宽检查接近上限，频谱测试的 SNDR 又低于预期。板上的模拟节点没有探针，供应方声称器件仍在规格内。”</blockquote>
-    <p class="stakes">任务是重建完整证据链：参考电压与 LSB、静态误差、动态噪声与失真、采样与激励条件，以及 1149.4 能提供的板级访问边界。</p>
+    <p class="stakes">任务是重建完整验证流程：参考电压与 LSB、静态误差、动态噪声与失真、采样与激励条件，以及 1149.4 能提供的板级访问边界。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>已知</strong><span>满量程范围、分辨率、测试频率和板级网络表。</span></div>
@@ -1329,7 +1329,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   </div>
 </div>
 
-<span class="source">教学工单基于 [1] §11.2–11.4 的参数测试范围构造，印刷页 627–673；不代表实测数据</span>
+<span class="source">教学案例基于 [1] §11.2–11.4 的参数测试范围构造，印刷页 627–673；不代表实测数据</span>
 
 ---
 
@@ -1358,7 +1358,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 64 -->
-# 本课路线：从连续信号特性走到可签字指标
+# 本节分析步骤：从连续信号特性走到可签字指标
 
 <div class="lecture-roadmap">
   <div>连续信号难点</div>
@@ -1369,11 +1369,11 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 </div>
 
 <div class="exercise">
-  <h3>离堂能力</h3>
+  <h3>练习目标</h3>
   <p>给定 V<sub>PP</sub>、位数、SNDR 和一组码宽，计算 LSB、理想 SNR、ENOB 与 DNL，并写出仍不能从这些数字推出的物理根因。</p>
 </div>
 
-<span class="source">教学路线按第 5 章六段模板；技术范围见 [1] 印刷页 619–673</span>
+<span class="source">分析步骤为问题、概念、机制、手算、限制和课堂练习；技术范围见 [1] 印刷页 619–673</span>
 
 ---
 
@@ -1408,7 +1408,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   <div class="concept"><h3>连续信号</h3><p>规格覆盖波形形状与参数，不只覆盖逻辑值。</p></div>
   <div class="concept"><h3>电路种类多</h3><p>放大器、滤波器、稳压器、混频器和 RF 模块目标各异。</p></div>
   <div class="concept"><h3>全局非线性</h3><p>大信号模型非线性，只在小工作范围可近似线性。</p></div>
-  <div class="concept"><h3>反馈歧义</h3><p>闭环异常可能来自前向增益、反馈网络或负载。</p></div>
+  <div class="concept"><h3>反馈歧义</h3><p>反馈环路异常可能来自前向增益、反馈网络或负载。</p></div>
   <div class="concept"><h3>因果复杂</h3><p>一个器件偏差影响多个规格，一个规格又可由多种偏差导致。</p></div>
   <div class="concept"><h3>模型与仪器</h3><p>缺少通用故障模型，且时域、频域测量需要不同精密仪器。</p></div>
 </div>
@@ -1496,7 +1496,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 <div class="formula">
   <span class="formula-label">核心要求</span>
-  每个波形测试点至少与一个明确规格相关，并说明相关是模型、仿真还是芯片相关性证据
+  每个波形测试点至少与一个明确规格相关，并说明相关是模型、仿真还是芯片相关性依据
 </div>
 
 <span class="source">[1] §11.2.1，印刷页 627–629</span>
@@ -1523,13 +1523,13 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 # 如何读时域响应图：先标激励，再把采样点映射到规格
 
 <div class="timeline">
-  <div><strong>DC 偏置 / 失调</strong><span>稳定平台或初始电平可提供偏置和输入失调证据。</span></div>
+  <div><strong>DC 偏置 / 失调</strong><span>稳定平台或初始电平可提供偏置和输入失调信息。</span></div>
   <div><strong>斜率 / 阻尼</strong><span>上升段与振铃形状关联摆率和阻尼因子。</span></div>
   <div><strong>过冲 / 带宽</strong><span>峰值和上升时间关联过冲与频率响应。</span></div>
   <div><strong>建立 / 增益</strong><span>后段收敛时间和最终幅度关联建立时间与直流增益。</span></div>
 </div>
 
-<div class="callout warning">若图中只标“看起来正常”，没有采样点、时间窗、阈值或对应规格，这张波形就不能作为可复核测试证据。</div>
+<div class="callout warning">若图中只标“看起来正常”，没有采样点、时间窗、阈值或对应规格，这张波形就不能作为可检查的测试结果。</div>
 
 <span class="source">[1] §11.2.1 与图 11.8、表 11.1，印刷页 627–629</span>
 
@@ -1606,7 +1606,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/mixed-signal-chain.svg" alt="增益、滤波、多路选择、采样保持、ADC 和数字处理组成的混合信号链"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>每一级都可能贡献增益、噪声、非线性或时序误差。</li>
       <li>S/H 的孔径抖动和 droop 会进入最终频谱。</li>
@@ -1693,7 +1693,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/adc-metrics.svg" alt="ADC 静态转移曲线与动态频谱指标"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>Offset 与 Gain 描述整体平移和斜率。</li>
       <li>DNL 看局部码宽，INL 看相对参考线的累计弯曲。</li>
@@ -1768,7 +1768,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   </div>
   <div class="compare-panel highlight">
     <h3>边界</h3>
-    <p>这些术语适合建立 ADC 测试框架，但不能把 1994 版条款当成当前规范。</p>
+    <p>这些术语适合建立 ADC 术语体系，但不能把 1994 版条款当成当前规范。</p>
     <p>记录长度、噪声和激励纯度会改变估计不确定度。</p>
   </div>
 </div>
@@ -1828,7 +1828,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 <div class="figure-explainer compact">
   <figure><img src="assets/ch07/mixed-signal-bus.svg" alt="源 ABM 驱动、被测互连和目标 ABM 比较的 IEEE 1149.4 开短路流程"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>源 ABM 在源引脚驱动 VH、VL、VH。</li>
       <li>目标 ABM 对目标引脚与 VTH 比较并捕获结果。</li>
@@ -1891,7 +1891,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 89 -->
-# 离堂题 3：为 ADC 终测建立证据矩阵
+# 课堂练习 3：为 ADC 终测建立测试记录表
 
 <div class="exit-card">
   <h2>已知 V<sub>PP</sub>=2.048 V、n=12、SNDR=68.2 dB</h2>
@@ -1899,7 +1899,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
     <li>计算 LSB、理想 SNR 与 ENOB，并写出各自假设。</li>
     <li>给出两个转换电平，计算对应 DNL；说明 INL 为何不能由这两个数直接替代。</li>
     <li>分别写出静态直方图与动态频谱所需激励、条件和判据。</li>
-    <li>如果板级只能使用 1149.4，列出一条可获得的证据和一条仍不可获得的证据。</li>
+    <li>如果板级只能使用 1149.4，列出一项可获得的测量和一项仍不可获得的信息。</li>
     <li>为 1057、1241 与 1149.4 各写一个精确版本号，并标出未核验项。</li>
   </ol>
 </div>

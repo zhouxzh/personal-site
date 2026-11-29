@@ -13,7 +13,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 # 存储器测试、诊断与内建自修复
 
-## 从一颗异常 SRAM，到算法、MBIST 与冗余修复闭环
+## 从一颗异常 SRAM，到算法、MBIST 与冗余修复
 
 <div class="tag-row">
   <span class="tag">RAM 故障模型</span>
@@ -23,40 +23,40 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
   <span class="tag">BIRA / BISR</span>
 </div>
 
-<p class="small">3 × 45 分钟纯理论课堂 · 3 个独立工程故事 · [1] 第 8、9 章</p>
+<p class="small">3 × 45 分钟纯理论课堂 · 3 个工程案例 · [1] 第 8、9 章</p>
 
 <span class="source">理论依据：[1] 第 8、9 章，印刷页 461–556</span>
 
 ---
 
-# 三节课从三张工程工单开始
+# 三个存储器测试问题
 
 <div class="three-questions">
   <div><span class="number">01</span><h3>SRAM 良率异常</h3><p>为什么同一条“全 0/全 1”测试通过，棋盘背景却出现大量失败？</p></div>
   <div><span class="number">02</span><h3>SoC 中的 32 个 RAM</h3><p>怎样选择测试算法，并把算法变成受面积、时序和诊断能力约束的 MBIST？</p></div>
-  <div><span class="number">03</span><h3>冗余修复决策</h3><p>已有故障位图和少量备用行列，能否修复这颗芯片，最终成品率是否真的提高？</p></div>
+  <div><span class="number">03</span><h3>冗余修复判断</h3><p>已有故障位图和少量备用行列，能否修复这颗芯片，最终成品率是否真的提高？</p></div>
 </div>
 
 <div class="callout">测试判断阵列是否失败；诊断说明失败发生在哪里、属于什么类型；修复决定是否值得消耗备用资源。</div>
 
 ---
 
-# 每节课使用同一张教学模板
+# 三节课的共同分析步骤
 
 <div class="lesson-template">
-  <div><strong>1 · 工单 0–5′</strong><span>从良率、面积或修复决策进入问题。</span></div>
+  <div><strong>1 · 工程问题 0–5′</strong><span>从良率、面积或修复约束进入问题。</span></div>
   <div><strong>2 · 概念 5–15′</strong><span>定义阵列、故障、操作和响应对象。</span></div>
   <div><strong>3 · 机制 15–24′</strong><span>把算法或硬件拆成可复述的流程。</span></div>
   <div><strong>4 · 手算 24–34′</strong><span>计算地址操作、覆盖率或良率。</span></div>
-  <div><strong>5 · 边界 34–40′</strong><span>说明模型遗漏、复杂度和资源限制。</span></div>
-  <div><strong>6 · 离堂 40–45′</strong><span>完成一道可迁移的理论任务。</span></div>
+  <div><strong>5 · 限制 34–40′</strong><span>说明模型遗漏、复杂度和资源限制。</span></div>
+  <div><strong>6 · 课堂练习 40–45′</strong><span>完成一道理论练习。</span></div>
 </div>
 
-<div class="formula"><span class="formula-label">课堂主线</span>故障条件 → 测试序列 → 失败证据 → 诊断/修复决策</div>
+<div class="formula"><span class="formula-label">分析过程</span>故障条件 → 测试序列 → 失败响应 → 诊断与修复</div>
 
 ---
 
-# 三节课各自交付什么
+# 三节课的学习重点
 
 <div class="grid-3">
   <div class="concept">
@@ -88,11 +88,11 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 工单 1：全 0/全 1 通过，棋盘背景却大量失败
+# 案例 1：全 0/全 1 通过，棋盘背景却大量失败
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 01 · Memory Yield Review</span>
+    <span class="scene">存储器良率评审</span>
     <blockquote>“Solid pattern 良率 98%，checkerboard 掉到 82%。同一批晶圆、同一套地址，为什么只是换了数据背景？”</blockquote>
     <p class="stakes">问题不在“RAM 坏了”这么简单。某种邻接、跳变或地址译码条件只在特定顺序下被激活。</p>
   </div>
@@ -105,7 +105,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 本课路线：先构造故障，再把故障变成操作
+# 本节分析步骤：先构造故障，再把故障变成操作
 
 <div class="lecture-roadmap">
   <div>理解阵列结构</div>
@@ -116,7 +116,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 </div>
 
 <div class="exercise">
-  <h3>本课核心问题</h3>
+  <h3>需要回答的问题</h3>
   <p>一条算法“测到了 RAM”，究竟测到了哪类故障？它的地址顺序、数据背景和时间条件为什么能够激活这类故障？</p>
 </div>
 
@@ -129,7 +129,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/ram-architecture.svg" alt="RAM 地址译码、存储阵列、读写外围和控制时序">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>地址经行列译码选择存储位置。</li>
       <li>数据通过读写外围进入或离开单元。</li>
@@ -341,7 +341,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/ram-fault-map.svg" alt="RAM 地址、单元、跳变、保持、耦合、动态与端口故障地图">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>上半部分是静态与半动态故障类别。</li>
       <li>下半部分引入地址关系、访问历史和物理版图。</li>
@@ -479,7 +479,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/march-timeline.svg" alt="March C- 的初始化、升序、降序和最终读操作">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>第一段建立全 0 背景。</li>
       <li>中间四段交替覆盖上升与下降跳变。</li>
@@ -572,7 +572,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 <div class="grid-3">
   <div class="concept"><h3>需要目标集合</h3><p>SAF、TF、CF、地址故障、保持故障分别有不同覆盖结论。</p></div>
   <div class="concept"><h3>需要前提</h3><p>故障是链接还是非链接、单端口还是多端口、静态还是动态。</p></div>
-  <div class="concept"><h3>需要证据</h3><p>覆盖结论应来自定理、故障仿真或实验，不来自名字熟悉。</p></div>
+  <div class="concept"><h3>验证依据</h3><p>覆盖结论应来自定理、故障仿真或实验，不来自算法名称。</p></div>
 </div>
 
 ---
@@ -589,7 +589,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 离堂题 1：为异常批次选择算法
+# 课堂练习 1：为异常批次选择算法
 
 <div class="exit-card">
   <h2>Checkerboard 失败、Solid pattern 通过</h2>
@@ -615,24 +615,24 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 工单 2：算法选完了，怎么放进 SoC？
+# 案例 2：算法选完了，怎么放进 SoC？
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 02 · SoC DFT Review</span>
+    <span class="scene">SoC DFT 评审</span>
     <blockquote>“有 32 个 SRAM、6 种架构、两条时钟域。每个 RAM 独立配一套 MBIST 会超面积，共享控制器又怕测试时间失控。”</blockquote>
-    <p class="stakes">从“算法对”推进到“算法可执行、响应可判断、面积与时间可接受”。</p>
+    <p class="stakes">从“算法对”推进到“算法可实现、响应可判断、面积与时间可接受”。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>对象</strong><span>不同容量、字长、端口、电源域与访问延迟的 SRAM。</span></div>
     <div class="scene-fact"><strong>约束</strong><span>共享控制器、测试时间、峰值功耗和诊断数据量。</span></div>
-    <div class="scene-fact"><strong>交付</strong><span>MBIST 架构、算法表、时序预算和故障响应路径。</span></div>
+    <div class="scene-fact"><strong>需要说明</strong><span>MBIST 架构、算法表、时序预算和故障响应路径。</span></div>
   </div>
 </div>
 
 ---
 
-# 本课路线：评价、生成、实现
+# 本节分析步骤：评价、生成、实现
 
 <div class="lecture-roadmap">
   <div>定义测试目标</div>
@@ -643,7 +643,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 </div>
 
 <div class="exercise">
-  <h3>本课核心问题</h3>
+  <h3>需要回答的问题</h3>
   <p>怎样证明一个 March 序列不仅“看起来合理”，而且覆盖目标模型、满足长度预算并能被片内硬件正确执行？</p>
 </div>
 
@@ -739,7 +739,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# RAMSES 能给出可解释覆盖，但不会替你做算法选择
+# RAMSES 能给出覆盖率结果，但不会替你做算法选择
 
 <div class="grid-2">
   <div class="concept">
@@ -765,7 +765,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/ramses-tags.svg" alt="RAMSES 评价已有测试、TAGS 扩展模板并筛选算法">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>TAGS 生成候选 March 模板。</li>
       <li>模板必须补充地址顺序、数据背景和时序。</li>
@@ -810,12 +810,12 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 算法选择是多目标决策
+# 算法选择是多约束取舍
 
 <div class="grid-3">
   <div class="metric"><h3>覆盖率</h3><strong>目标</strong><p>是否覆盖产品关心的故障模型。</p></div>
   <div class="metric"><h3>时间</h3><strong>成本</strong><p>操作数 × 访问周期 + 刷新/等待。</p></div>
-  <div class="metric"><h3>诊断</h3><strong>证据</strong><p>是否保留失败地址、操作序号和响应。</p></div>
+  <div class="metric"><h3>诊断</h3><strong>记录</strong><p>是否保留失败地址、操作序号和响应。</p></div>
 </div>
 
 <div class="callout warning">不应用某一个“经典 March 名字”替代算法选择记录；必须写出目标故障、序列、背景、复杂度和限制。</div>
@@ -854,7 +854,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/mbist-architecture.svg" alt="MBIST 控制器、序列器、测试图形生成器、RAM、比较器和诊断修复接口">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>Controller 选择模式并启动测试。</li>
       <li>Sequencer 生成地址和操作顺序。</li>
@@ -993,7 +993,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
   </div>
 </div>
 
-<div class="callout">模式越多，控制器和测试时间越复杂；必须明确每种模式的目标故障和输出证据。</div>
+<div class="callout">模式越多，控制器和测试时间越复杂；必须明确每种模式的目标故障和输出失败状态。</div>
 
 <span class="source">[1] 8.4 节，印刷页 488–508</span>
 
@@ -1017,7 +1017,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 <div class="grid-3">
   <div class="metric"><h3>面积</h3><strong>资源</strong><p>共享控制省门数，但接口适配和诊断存储仍会增长。</p></div>
   <div class="metric"><h3>时间</h3><strong>操作</strong><p>更长算法、更多背景和并发端口覆盖增加周期。</p></div>
-  <div class="metric"><h3>诊断</h3><strong>证据</strong><p>保存更多失败记录与操作上下文提高分辨率，也增加存储/引脚。</p></div>
+  <div class="metric"><h3>诊断</h3><strong>记录</strong><p>保存更多失败记录与操作上下文提高分辨率，也增加存储/引脚。</p></div>
 </div>
 
 <div class="callout question">为什么不能只看“MBIST 门数”评价一个方案？</div>
@@ -1049,7 +1049,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 离堂题 2：为 32 个 RAM 选择共享策略
+# 课堂练习 2：为 32 个 RAM 选择共享策略
 
 <div class="exit-card">
   <h2>从算法到 MBIST 数据通路</h2>
@@ -1087,13 +1087,13 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 工单 3：备用行只剩两行，这颗芯片还能救吗？
+# 案例 3：备用行只剩两行，这颗芯片还能救吗？
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 03 · Failure Analysis and Repair</span>
+    <span class="scene">失效分析与修复</span>
     <blockquote>“这颗 die 的 SRAM 有 9 个错误单元，备用行列只剩两行一列。修不修？修完能通过吗？真的值得增加 BISR 面积吗？”</blockquote>
-    <p class="stakes">交付物不只是修复算法，还要包括修复后容量、残余错误、硬件面积和最终成品率。</p>
+    <p class="stakes">除修复算法外，还要说明修复后容量、残余错误、硬件面积和最终成品率。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>输入</strong><span>失败地址、操作序号、读取值、备用资源结构。</span></div>
@@ -1104,10 +1104,10 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 本课路线：从错误位图到修复后成品率
+# 本节分析步骤：从错误位图到修复后成品率
 
 <div class="lecture-roadmap">
-  <div>记录诊断证据</div>
+  <div>记录失败地址与响应</div>
   <div>分析故障形状</div>
   <div>分配备用资源</div>
   <div>验证重映射</div>
@@ -1115,8 +1115,8 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 </div>
 
 <div class="exercise">
-  <h3>本课核心问题</h3>
-  <p>怎样把一个逻辑失败地址变成可执行的备用资源分配，并证明修复率、残余错误和面积代价之间的关系？</p>
+  <h3>需要回答的问题</h3>
+  <p>怎样把一个逻辑失败地址变成可实现的备用资源分配，并证明修复率、残余错误和面积代价之间的关系？</p>
 </div>
 
 ---
@@ -1156,7 +1156,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# FSI 让 BIST 在失败时留下位置证据
+# FSI 让 BIST 在失败时记录失败地址与响应
 
 <div class="flow">
   <div class="flow-step">March 序列</div>
@@ -1247,7 +1247,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/repair-bitmap.svg" alt="共享行、共享列、正交故障和备用行列修复位图">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>共享同一行的多个故障可能触发“必须行修复”。</li>
       <li>共享同一列的故障可能触发“必须列修复”。</li>
@@ -1393,7 +1393,7 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
     <img src="assets/ch06/bisr-flow.svg" alt="BISR 从备用资源测试、主阵列测试、BIRA、地址重映射到再验证">
   </figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>先确认备用资源自身可用。</li>
       <li>主阵列测试中发现故障即交给 BIRA。</li>
@@ -1515,13 +1515,13 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
   <div class="concept"><h3>资源故障验证</h3><p>备用行/列和 BISR 逻辑自身是否通过测试？</p></div>
 </div>
 
-<div class="callout">“修复算法返回成功”不是最终证据；修复后重测与容量/性能约束必须形成闭环。</div>
+<div class="callout">“修复算法返回成功”不能代替修复后重测；还必须确认容量、速度和功耗约束。</div>
 
 <span class="source">[1] 第 9 章，印刷页 537–551</span>
 
 ---
 
-# 冗余修复的工程结论
+# 本章小结：冗余修复
 
 <div class="takeaways">
   <li>故障位图必须包含地址、操作与类型信息，才能支持修复。</li>
@@ -1533,10 +1533,10 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 离堂题 3：两行一列是否足够？
+# 课堂练习 3：两行一列是否足够？
 
 <div class="exit-card">
-  <h2>从位图到可解释的修复决策</h2>
+  <h2>从故障位图到可检查的修复方案</h2>
   <ol>
     <li>三个故障共享一行、两个共享一列，应优先识别哪些 essential 关系？</li>
     <li>若剩余正交故障数量超过备用资源，最早可以停止搜索的条件是什么？</li>
@@ -1556,8 +1556,8 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 <div class="grid-3">
   <div class="concept"><h3>测试算法</h3><p>制造故障激活条件并观察错误值。</p></div>
-  <div class="concept"><h3>诊断记录</h3><p>保存地址、操作和 syndrome，把检测结果变成位置证据。</p></div>
-  <div class="concept"><h3>修复决策</h3><p>把故障关系映射为备用资源和最终良率。</p></div>
+  <div class="concept"><h3>诊断记录</h3><p>保存地址、操作和 syndrome，用于给出候选故障位置。</p></div>
+  <div class="concept"><h3>修复方案</h3><p>把故障关系映射为备用资源和最终良率。</p></div>
 </div>
 
 <span class="source">[1] 第 8、9 章，印刷页 461–556</span>

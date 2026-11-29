@@ -18,18 +18,18 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <div class="tag-row">
   <span class="tag">延迟与完整性</span>
   <span class="tag">异质对象</span>
-  <span class="tag">可观测证据</span>
+  <span class="tag">可观测响应</span>
   <span class="tag">2006 基线</span>
   <span class="tag">现代标准</span>
 </div>
 
-<p class="small">3 × 45 分钟纯理论课堂 · 三个独立工程故事 · [1] 第 12 章</p>
+<p class="small">3 × 45 分钟纯理论课堂 · 三个工程案例 · [1] 第 12 章</p>
 
 <span class="source">历史依据：[1] 第 12 章，印刷页 679–738</span>
 
 ---
 
-# 三个工单：同一个“失败”，三种完全不同的证据缺口
+# 三个工程问题：同一个“失败”，三种不同的信息缺口
 
 <div class="three-questions">
   <div>
@@ -45,28 +45,28 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   <div>
     <span class="number">03</span>
     <h3>堆叠封装</h3>
-    <p>供应方声称裸片“已知合格”，封装后仍失败；IJTAG、在役监视和 AI 诊断各能提供什么证据？</p>
+    <p>供应方声称裸片“已知合格”，封装后仍失败；IJTAG、在役监视和 AI 诊断各能提供哪些信息？</p>
   </div>
 </div>
 
-<div class="callout warning">三个工单都是用于课堂推理的构造情景，不是芯片实测、良率统计或产品结论。</div>
+<div class="callout warning">三个案例都是用于课堂推理的构造情景，不是芯片实测、良率统计或产品结论。</div>
 
 ---
 
-# 每节课都按同一张六段模板推进
+# 三节课采用相同的分析步骤
 
 <div class="lesson-template">
-  <div><strong>1 · 工单 0–5′</strong><span>先出现一个必须做的工程决定。</span></div>
+  <div><strong>1 · 工程问题 0–5′</strong><span>先提出一个必须回答的工程问题。</span></div>
   <div><strong>2 · 概念 5–15′</strong><span>定义对象、物理量和模型假设。</span></div>
   <div><strong>3 · 机制 15–24′</strong><span>把刺激、传播、观测和判据连成一条链。</span></div>
-  <div><strong>4 · 手算 24–34′</strong><span>用一组可复核数字走完一次推理。</span></div>
-  <div><strong>5 · 边界 34–40′</strong><span>说明模型外风险与证据等级。</span></div>
-  <div><strong>6 · 离堂 40–45′</strong><span>迁移到新对象并写下未知项。</span></div>
+  <div><strong>4 · 手算 24–34′</strong><span>用一组可检查数字走完一次推理。</span></div>
+  <div><strong>5 · 限制 34–40′</strong><span>说明模型外风险与结论适用范围。</span></div>
+  <div><strong>6 · 课堂练习 40–45′</strong><span>用于新的器件或接口并写下未知项。</span></div>
 </div>
 
 <div class="formula">
-  <span class="formula-label">证据分栏</span>
-  2006 教材事实 ≠ 通用公式推导 ≠ 当期标准状态 ≠ 研究声称 ≠ 本课实测
+  <span class="formula-label">结果分栏</span>
+  2006 教材事实 ≠ 通用公式推导 ≠ 当期标准状态 ≠ 研究声称 ≠ 课程实测
 </div>
 
 <p class="small">时间标注是内容容量评审估计，不是课堂实测时长。</p>
@@ -80,15 +80,15 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ## 速度窗口：低频通过、目标频率失败，先怀疑什么
 
-<p>从固定型模型之外出发，建立延迟、完整性、变异与软错误的证据边界。</p>
+<p>从固定型模型之外出发，建立延迟、完整性、变异与软错误的结论限制。</p>
 
 ---
 
-# 工单 1：目标频率失败，但报表说固定型覆盖很高
+# 案例 1：目标频率失败，但报表说固定型覆盖很高
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 01 · At-Speed Characterization</span>
+    <span class="scene">全速测试表征</span>
     <blockquote>“同一批教学样片在低速功能测试通过；升到目标时钟后出现间歇失败。供应商要求立刻归因于工艺变异，设计团队怀疑测试图形不够激进。”</blockquote>
     <p class="stakes">你只有有限的重跑次数，必须把相互竞争的假设变成可区分实验。</p>
   </div>
@@ -101,7 +101,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 交付物不是根因，而是一张可反驳的观测合同
+# 先写清楚测什么、在什么条件下测、凭什么判定
 
 <div class="grid-3">
   <div class="concept">
@@ -118,7 +118,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </div>
 </div>
 
-<div class="callout question">一份有效报告至少同时包含：现象、模型、测试条件、支持证据、未解释证据和下一步区分实验。</div>
+<div class="callout question">一份有效报告至少同时包含：现象、模型、测试条件、支持现象、未解释现象和下一步区分实验。</div>
 
 ---
 
@@ -160,7 +160,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
     </ul>
   </div>
   <div class="compare-panel highlight">
-    <h3>本课的使用边界</h3>
+    <h3>适用范围</h3>
     <ul>
       <li>用它解释问题为何从逻辑值扩展到物理量。</li>
       <li>不把节点预测当作今天的产品事实。</li>
@@ -200,12 +200,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D1：三个延迟故障模型与统计时序框架
+# 图示：三个延迟故障模型与统计时序框架
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/delay-model-scope.svg" alt="Transition、gate-delay、path-delay 三个故障模型，以及独立的统计时序分析框架"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>Transition 把缺陷近似成端点的大迟到。</li>
       <li>Gate-delay 引入局部延迟增量与裕量。</li>
@@ -301,12 +301,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D2：at-speed 测试必须同时安排“跳变”和“捕获”
+# 图示：at-speed 测试必须同时安排“跳变”和“捕获”
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/at-speed-waveform.svg" alt="两向量 at-speed 测试的初始化、发射和捕获窗口"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>v1 建立初值，v2 激活跳变并敏化路径。</li>
       <li>捕获沿到发射沿的间隔就是功能时钟周期。</li>
@@ -394,7 +394,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <div class="timeline">
   <div><strong>功能向量</strong><span>在系统速度附近执行，并单独评估其 transition fault 覆盖，而不是假定功能测试天然覆盖延迟。</span></div>
   <div><strong>Transition ATPG</strong><span>补齐尚未检测的端点跳变故障，成本较低，但必须管理短路径选择。</span></div>
-  <div><strong>长路径 / 统计路径</strong><span>针对分布式小延迟、临界裕量和实例相关关键路径增加证据。</span></div>
+  <div><strong>长路径 / 统计路径</strong><span>针对分布式小延迟、临界裕量和实例相关关键路径增加覆盖。</span></div>
   <div><strong>完整性条件</strong><span>检查最坏活动、供电噪声、串扰和时钟不确定度是否改变捕获结果。</span></div>
 </div>
 
@@ -421,18 +421,18 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </div>
 </div>
 
-<div class="callout warning">更快的捕获时钟不是“更严格所以更好”。没有屏蔽、分组和复测规则时，它可能把正常芯片判坏，也可能让报告失去可解释性。</div>
+<div class="callout warning">更快的捕获时钟不是“更严格所以更好”。没有屏蔽、分组和复测规则时，它可能把正常芯片判坏，也可能让报告难以复核。</div>
 
 <span class="source">[1] 12.2.2 节，印刷页 689–690</span>
 
 ---
 
-# 读图 D3：信号完整性是波形有没有留在安全带内
+# 图示：信号完整性是波形有没有留在安全带内
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/signal-integrity-window.svg" alt="信号完整性中的电压、时间和抖动安全带"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>幅度窗口约束过冲、欠冲和振铃。</li>
       <li>时间窗口约束建立、保持和抖动。</li>
@@ -502,7 +502,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   <div><strong>参数随机</strong><span>沟道长度、阈值、互连厚度和介质厚度等偏离名义值。</span></div>
   <div><strong>延迟相关</strong><span>邻近器件的偏差并非独立事件；需要用相关随机变量描述。</span></div>
   <div><strong>路径改变</strong><span>不同芯片实例上的关键路径集合可能不同。</span></div>
-  <div><strong>统计测试</strong><span>路径筛选、统计时序与统计约束 ATPG 共同选择证据。</span></div>
+  <div><strong>统计测试</strong><span>路径筛选、统计时序与统计约束 ATPG 共同确定测试对象。</span></div>
 </div>
 
 <div class="callout warning">统计模型需要概率分布、相关性与缺陷模型。只给一个“最坏角”或一个均值，不能冒充统计延迟测试。</div>
@@ -603,7 +603,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 | P-mid | 1.80 ns | +0.30 ns | 2.10 ns | 按时 |
 | P-short | 1.10 ns | +0.30 ns | 1.40 ns | 按时 |
 
-<div class="callout warning">若测试只把故障传播到 P-short，它仍可能“检测到逻辑跳变”却没有暴露同一缺陷的时序后果。应优先敏化长路径、接近临界裕量的路径，或按统计关键性选择证据。</div>
+<div class="callout warning">若测试只把故障传播到 P-short，它仍可能“检测到逻辑跳变”却没有暴露同一缺陷的时序后果。应优先敏化长路径、接近临界裕量的路径，或按统计关键性选择测试路径。</div>
 
 <p class="small">表格是构造算例。真实选择还受可测性、hazard、遮蔽、时钟不确定度和图形数量约束。</p>
 
@@ -621,7 +621,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 离堂题 1：把“目标频率失败”写成证据链
+# 课堂练习 1：把“目标频率失败”写成验证流程
 
 <div class="exit-card">
   <h2>用六行决定下一轮测试</h2>
@@ -631,7 +631,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
     <li>候选路径的名义延迟、有效裕量和缺陷阈值是多少？</li>
     <li>如果换成长路径，哪条竞争假设会被排除？</li>
     <li>供电噪声、串扰和统计变异中，哪一个还没有被观测？</li>
-    <li>你只能写“候选原因”，还是已有物理失效证据？</li>
+    <li>你只能写“候选原因”，还是已有物理失效位置？</li>
   </ol>
 </div>
 
@@ -650,11 +650,11 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 工单 2：首件板所有直流连通都正常，为何仍不能放行
+# 案例 2：首件板所有直流连通都正常，为何仍不能放行
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 02 · First-Article Qualification</span>
+    <span class="scene">首件板验证</span>
     <blockquote>“教学用传感器网关包含 FPGA 胶合逻辑、电容式 MEMS 加速度计、串行链路和 RF 前端。上电和直流连通测试通过，但系统验收只在特定流量与机械振动下失败。”</blockquote>
     <p class="stakes">如果直接把失败归咎于 RF，可能错过配置位、机械吸合、采样相位或协议层的真实风险。</p>
   </div>
@@ -667,7 +667,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 先交一张“对象—观察量”矩阵，而不是排一个模块嫌疑榜
+# 先列“测试对象—观察量”对应表，不先排模块嫌疑榜
 
 <div class="grid-2">
   <div class="concept">
@@ -688,16 +688,16 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </div>
 </div>
 
-<p class="small">矩阵的目标不是列仪器，而是说明“哪个物理量能反驳哪个候选原因”。四类对象仍共享“刺激—访问—响应—判据”骨架。</p>
+<p class="small">这张表的目的不是列仪器，而是说明“哪个物理量能反驳哪个候选原因”。四类对象仍采用“刺激—访问—响应—判据”这组共同步骤。</p>
 
 ---
 
-# 读图 D4：FPGA 的可编程性把“系统功能”变成配置位状态
+# 图示：FPGA 的可编程性把“系统功能”变成配置位状态
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/fpga-test.svg" alt="FPGA 配置存储、逻辑块、布线资源和应用相关路径"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>配置位控制 LUT、开关和 I/O 模式。</li>
       <li>逻辑与布线资源在执行应用时共同工作。</li>
@@ -736,12 +736,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D4：FPGA logic BIST 把部分逻辑块临时变为 TPG 与 ORA
+# 图示：FPGA logic BIST 把部分逻辑块临时变为 TPG 与 ORA
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/fpga-bist.svg" alt="FPGA logic BIST 的 TPG、同构 BUT、比较式 ORA 和角色翻转"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>部分逻辑块被配置为 TPG 或 ORA。</li>
       <li>同构 BUT 在不同配置下执行测试。</li>
@@ -790,11 +790,11 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
     <p>只测目标应用实际使用的资源，配置更少，但不能证明未使用资源健康。</p>
   </div>
   <div class="concept">
-    <h3>诊断证据</h3>
+    <h3>失败记录</h3>
     <p>若目标是资源规避或修复，比较区域、回读位置和角色翻转顺序都必须保留。</p>
   </div>
   <div class="concept">
-    <h3>证据边界</h3>
+    <h3>结论限制</h3>
     <p>通过用户设计只说明该配置下功能正常，不等于配置存储器、未用布线和专用核全部合格。</p>
   </div>
 </div>
@@ -803,12 +803,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D5：MEMS 的输出是机械位移经电容耦合后的电信号
+# 图示：MEMS 的输出是机械位移经电容耦合后的电信号
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/mems-bist.svg" alt="MEMS 可动质量、电容读出、灵敏度与对称性 BIST"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>激励产生位移，差分电容把位移转成电信号。</li>
       <li>Sensitivity BIST 用静电力替代外部机械刺激。</li>
@@ -836,7 +836,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   v<sub>M</sub> 的调制幅度 ∝ V<sub>0</sub> · x / d<sub>0</sub>
 </div>
 
-<p class="small">读图 D5：先确认激励来自真实加速度还是静电力，再确认读出的电压代表位移，而不是驱动源自身的幅度漂移。</p>
+<p class="small">图示：先确认激励来自真实加速度还是静电力，再确认读出的电压代表位移，而不是驱动源自身的幅度漂移。</p>
 
 <span class="source">[1] 12.5.1 节，印刷页 712–713</span>
 
@@ -888,7 +888,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 # MEMS 测试的硬边界：吸合、方向与模型外失效
 
 <div class="misconception"><strong>吸合边界：</strong>一维平行板近似中，位移接近 <code>d<sub>0</sub>/3</code> 时可能发生正反馈吸合；测试驱动不能把器件驱入不可逆接触。</div>
-<div class="misconception"><strong>单方向证据：</strong>只向上驱动可能漏掉向下驱动极板或反向刚度问题，完整测试需要考虑双向激励。</div>
+<div class="misconception"><strong>单向测试：</strong>只向上驱动可能漏掉向下驱动极板或反向刚度问题，完整测试需要考虑双向激励。</div>
 <div class="misconception"><strong>电信号等同机械合格：</strong>读出链、寄生和校准都可能掩盖局部机械异常，反之亦然。</div>
 <div class="misconception"><strong>模型覆盖全部 MEMS：</strong>[1] 的差分电容与梳齿加速度计例子不能直接套到压阻、压电、谐振或光学 MEMS。</div>
 
@@ -898,12 +898,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D6：公共时钟接口把整个时钟周期当作共享预算
+# 图示：公共时钟接口把整个时钟周期当作共享预算
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/io-signaling.svg" alt="公共时钟、源同步和嵌入式时钟接口的时序预算差异"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>公共时钟共享周期，偏斜与飞行时间进入预算。</li>
       <li>源同步把选通与数据一起发送。</li>
@@ -997,18 +997,18 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <div class="misconception"><strong>误解：</strong>只要链路能环回，BER 就得到证明。<em>事实：</em>直接环回可能绕过封装、连接器、长信道、均衡和真实噪声。</div>
 <div class="misconception"><strong>误解：</strong>零错误就是零误码率。<em>事实：</em>有限观测只能给出置信上限，不能证明概率严格为零。</div>
 <div class="misconception"><strong>误解：</strong>眼图张得开就覆盖所有抖动类型。<em>事实：</em>周期性、数据相关、占空比和随机抖动需要不同激发与分析。</div>
-<div class="misconception"><strong>误解：</strong>PHY 通过就能放行整条链路。<em>事实：</em>初始化、训练、流控、纠错和重传属于更高层证据。</div>
+<div class="misconception"><strong>误解：</strong>PHY 通过就能放行整条链路。<em>事实：</em>初始化、训练、流控、纠错和重传属于更高层检查。</div>
 
 <span class="source">方法边界：[1] 12.6.3–12.6.4 节，印刷页 725–728；其余为一般判据分层</span>
 
 ---
 
-# 读图 D7：RF 指标从模块规格汇聚到系统规格
+# 图示：RF 指标从模块规格汇聚到系统规格
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/rf-chain.svg" alt="共享本振的 RF 接收支路和发射支路，以及各自的指标"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>接收支路：RF → LNA → 下变频 → 基带/ADC。</li>
       <li>发射支路：基带/DAC → 上变频 → PA → RF。</li>
@@ -1167,7 +1167,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 离堂题 2：为异质首件选择一个“能反驳假设”的实验
+# 课堂练习 2：为异质首件选择一个“能反驳假设”的实验
 
 <div class="exit-card">
   <h2>任选两种对象，写出一组区分实验</h2>
@@ -1180,7 +1180,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </ol>
 </div>
 
-<div class="callout question">下一课：把数字核、存储器、FPGA、I/O、RF、MEMS 和堆叠封装放入同一张全课程证据矩阵。</div>
+<div class="callout question">下一课：把数字核、存储器、FPGA、I/O、RF、MEMS 和堆叠封装放入同一张全课程测试记录表。</div>
 
 ---
 
@@ -1189,35 +1189,35 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 # 第三节课 · 45 分钟
 
-## 堆叠与在役：2006 年之后，证据链怎样跨过封装边界
+## 堆叠与在役：2006 年之后，验证流程怎样跨过封装边界
 
-<p>用当期标准状态、工程矩阵与置信度计算限定现代补充。</p>
+<p>用当期标准状态、综合测试表与置信度计算限定现代补充。</p>
 
 ---
 
-# 工单 3：已知合格裸片封装后失败，供应商给出的证据能放行吗
+# 案例 3：已知合格裸片封装后失败，供应商给出的数据足以放行吗
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">Scene 03 · Stacked-Package Decision Board</span>
+    <span class="scene">堆叠封装评审</span>
     <blockquote>“四颗裸片通过各自的预键合测试，装配成 2.5D 教学样件后系统失败。供应方提供 1838 访问结构、1687 仪器日志和一份 AI 异常分类报告，要求批准下一批试产。”</blockquote>
     <p class="stakes">必须把行政标准状态、协议能力、测试覆盖、实际日志和模型性能分开，不能把“有标准”当成“已证明”。</p>
   </div>
   <div class="scene-facts">
     <div class="scene-fact"><strong>已知</strong><span>预键合、装配、封装后与在役观测处于不同阶段。</span></div>
     <div class="scene-fact"><strong>未知</strong><span>层间互连、裸片交互、测试逃逸、模型漂移和日志完整性。</span></div>
-    <div class="scene-fact"><strong>约束</strong><span>下一批试产决定必须在证据缺口、返工成本和逃逸风险之间做出。</span></div>
+    <div class="scene-fact"><strong>约束</strong><span>下一批试产决定必须在信息缺口、返工成本和逃逸风险之间做出。</span></div>
   </div>
 </div>
 
 ---
 
-# 交付物：条件放行、证据矩阵与显式未知项
+# 条件放行：测试记录表与残余风险
 
 <div class="grid-3">
   <div class="concept">
     <h3>已确认</h3>
-    <p>有明确来源、版本、条件和可复核结果的事实。</p>
+    <p>有明确来源、版本、条件和可检查结果的事实。</p>
   </div>
   <div class="concept">
     <h3>材料声称</h3>
@@ -1230,8 +1230,8 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 </div>
 
 <div class="formula">
-  <span class="formula-label">决策格式</span>
-  放行 / 条件放行 / 拒绝 = 结论 + 证据等级 + 剩余风险 + 下一道验证门
+  <span class="formula-label">结论格式</span>
+  放行 / 条件放行 / 拒绝 = 结论 + 判定依据 + 剩余风险 + 下一道验证门
 </div>
 
 ---
@@ -1249,12 +1249,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D10：现代补充必须放在证据阶梯上阅读
+# 图示：现代补充必须放在判定依据层次上阅读
 
 <div class="figure-explainer compact">
-  <figure><img src="assets/ch08/evidence-ladder.svg" alt="教材、公式、标准、研究工具与产品实测的证据阶梯"></figure>
+  <figure><img src="assets/ch08/evidence-ladder.svg" alt="教材、公式、标准、研究工具与产品实测的判定依据层次"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>教材历史、公式、标准、研究和产品数据属于不同层。</li>
       <li>下层存在不能自动证明上层有效。</li>
@@ -1280,10 +1280,10 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   <div class="compare-panel highlight">
     <h3>正确读法</h3>
     <ul>
-      <li>“预测”只能作为 2006 年路线图判断。</li>
+      <li>“预测”只能作为 2006 年的判断。</li>
       <li>不能把 2018 年预测改写成 2018 年实测普及率。</li>
       <li>当前产品采用率必须由当期产业数据或实验支持。</li>
-      <li>本课不把教材年代当作现代标准状态。</li>
+      <li>教材年代不能代表现代标准状态。</li>
     </ul>
   </div>
 </div>
@@ -1311,14 +1311,14 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D8：堆叠测试必须明确 pre-bond、inter-die 与 post-bond
+# 图示：堆叠测试必须明确 pre-bond、inter-die 与 post-bond
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/stack-test-stages.svg" alt="pre-bond、可选 mid-bond、post-bond 和 package 测试阶段，以及层间互连测试对象"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
-      <li>Pre-bond 只证明裸片或晶圆阶段证据。</li>
+      <li>Pre-bond 只证明裸片或晶圆阶段的结果。</li>
       <li>层间互连可在可选 mid-bond 或 post-bond 访问。</li>
       <li>Package/final test 再加入封装与系统风险。</li>
     </ul>
@@ -1328,7 +1328,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# “Known Good Die”只描述裸片证据，不自动等于 Known Good Stack
+# “Known Good Die”只描述裸片测试结果，不自动等于 Known Good Stack
 
 <div class="formula">
   <span class="formula-label">独立逃逸模型</span>
@@ -1396,12 +1396,12 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 读图 D9：IJTAG 把片内仪器组织成可寻址网络
+# 图示：IJTAG 把片内仪器组织成可寻址网络
 
 <div class="figure-explainer compact">
   <figure><img src="assets/ch08/ijtag-network.svg" alt="IJTAG 访问口和仪器网络，ICL 与 PDL 作为描述和操作输入，原始日志记录执行结果"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>ICL 描述可访问仪器网络的结构。</li>
       <li>PDL 描述操作，由工具或重定向器解释。</li>
@@ -1520,7 +1520,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 <p class="small">资料依据：可测性预测专著 [2]、机器学习与 VLSI 专著 [3]、数字测试机器学习综述 [4]。这里只采用方法分类。</p>
 
-<span class="source">研究资料：[2]–[4]；本课未复现任何 AI 测试性能数字</span>
+<span class="source">研究资料：[2]–[4]；课程未复现任何 AI 测试性能数字</span>
 
 ---
 
@@ -1578,13 +1578,13 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </div>
 </div>
 
-<div class="callout warning">不含建立、训练、均衡、突发错误相关性、测试仪开销和置信模型偏差。零错误只是上限证据，不是 BER=0。</div>
+<div class="callout warning">不含建立、训练、均衡、突发错误相关性、测试仪开销和置信模型偏差。零错误只是置信上限，不是 BER=0。</div>
 
 ---
 
 # 截至 2026-10-26 的课程标准状态必须逐项写清
 
-| 项目 | 发布版与日期 | 2026-10-26 行政状态 | 本课用法 |
+| 项目 | 发布版与日期 | 2026-10-26 行政状态 | 课程用途 |
 |---|---|---|---|
 | IEEE 1838 [5] | 1838-2019，2020-03-13 | Active Standard | 堆叠测试访问架构 |
 | P1838a [10] | 尚无修订发布版 | Active PAR，2024-02-15 | 外部互连 BSR 修订动态 |
@@ -1598,7 +1598,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 全课程综合矩阵把“对象”翻译成“可检查证据”
+# 全课程综合表把“测试对象”对应到“可检查结果”
 
 | 对象 | 主要风险 | 模型/判据 | 访问 | 观察 | 代价 |
 |---|---|---|---|---|---|
@@ -1610,20 +1610,20 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 | MEMS | 位移、吸合、对称 | 机电耦合、灵敏度/对称 | 驱动/传感极板 | 中心电压、相位、灵敏度 | 激励、校准、机械模型 |
 | 2.5D/3D | 层间互连、装配、访问 | 结构/互连故障、堆叠风险 | 1838、1500、1687 | 各阶段日志与隔离结果 | 封装良率、诊断分辨率 |
 
-<div class="callout warning">矩阵中的每格都必须有来源和条件；“有方法”不等于“已覆盖该对象全部缺陷”。</div>
+<div class="callout warning">表中每一格都必须有来源和条件；“有方法”不等于“已覆盖该对象全部缺陷”。</div>
 
 ---
 
-# 读图 D11：一个异质 SoC 的证据链需要多种访问机制并存
+# 图示：一个异质 SoC 的验证流程需要多种访问机制并存
 
 <div class="figure-explainer compact">
-  <figure><img src="assets/ch08/heterogeneous-evidence.svg" alt="数字、存储、核访问、IJTAG、堆叠与系统级证据矩阵"></figure>
+  <figure><img src="assets/ch08/heterogeneous-evidence.svg" alt="数字、存储、核访问、IJTAG、堆叠与系统级测试记录表"></figure>
   <div class="readout">
-    <h3>如何读图</h3>
+    <h3>图示说明</h3>
     <ul>
       <li>扫描/BIST、MBIST、1500、1687、1838 覆盖不同层。</li>
       <li>1450 描述数据交换，不定义被测对象。</li>
-      <li>系统证据还需互连、I/O、RF、可靠性和在役监测。</li>
+      <li>系统级结果还需互连、I/O、RF、可靠性和在役监测。</li>
     </ul>
     <p>最终签核是条件组合，不是单一标准编号。</p>
   </div>
@@ -1633,7 +1633,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 现代结论的证据边界：必须保留的限定语
+# 现代结论的结论限制：必须保留的限定语
 
 <div class="grid-2">
   <div class="concept">
@@ -1662,15 +1662,15 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </div>
 </div>
 
-<div class="callout warning">凡是没有当期标准日期、具体产品条件或复现实验的数字，都应标为材料声称或未解决，而不是本课事实。</div>
+<div class="callout warning">凡是没有当期标准日期、具体产品条件或复现实验的数字，都应标为材料声称或未解决，而不是课程实测事实。</div>
 
 ---
 
-# 回到工单 3：条件放行，而不是被“已知合格”四个字说服
+# 回到案例 3：条件放行，而不是被“已知合格”四个字说服
 
 <div class="compare">
   <div class="compare-panel">
-    <h3>现有证据只支持</h3>
+    <h3>现有数据只支持</h3>
     <ul>
       <li>部分裸片通过了所执行的预键合测试。</li>
       <li>仪器网络可访问并产生日志。</li>
@@ -1702,21 +1702,21 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 第三课结论：现代补充不是替换历史，而是增加证据层
+# 第三课结论：现代补充不是替换历史，而是增加验证层
 
 <div class="takeaways">
   <li>2006 教材解释延迟、完整性、变异、软错误、FPGA、MEMS、I/O 与 RF 的问题结构；具体工艺和预测必须历史化。</li>
-  <li>2.5D/3D 把测试拆成 pre-bond、inter-die、post-bond 与封装系统多个证据阶段。</li>
+  <li>2.5D/3D 把测试拆成 pre-bond、inter-die、post-bond 与封装系统多个测试阶段。</li>
   <li>1838、1500、1450 与 1687 系列承担不同的访问、核测试壳、数据交换和仪器网络角色；状态必须注明日期。</li>
   <li>低功耗测试、在役测试与机器学习增加新观测能力，也增加校准、泛化与数据治理成本。</li>
-  <li>综合矩阵的每一行都应回答：对象、风险、模型、访问、观察、代价、证据边界。</li>
+  <li>综合表的每一行都应回答：对象、风险、模型、访问、观察、代价、结论限制。</li>
 </div>
 
 <span class="source">历史基线：[1] 印刷页 679–738；现代标准与研究方向：[2]–[11]</span>
 
 ---
 
-# 离堂题 3：为一次条件放行写证据矩阵
+# 课堂练习 3：为一次条件放行写测试记录表
 
 <div class="exit-card">
   <h2>四颗裸片、一个日志、两种失败假设</h2>
@@ -1730,11 +1730,11 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
   </ol>
 </div>
 
-<div class="callout question">离堂检查：如果一份报告不能说明“证据来自哪一层、适用于哪个版本、还缺什么”，它就不能支撑放行决定。</div>
+<div class="callout question">课堂练习：如果一份报告不能说明“数据来自哪一层、适用于哪个版本、还缺什么”，它就不能支撑放行决定。</div>
 
 ---
 
-# 三节课共用一条结论：测试选择就是证据成本的选择
+# 三节课共用一条结论：测试选择就是验证成本的选择
 
 <div class="flow">
   <div class="flow-step">物理风险</div>
@@ -1747,7 +1747,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <div class="grid-3">
   <div class="concept"><h3>速度问题</h3><p>用路径裕量、完整性、变异与软错误边界替代单一固定型结论。</p></div>
   <div class="concept"><h3>异质对象</h3><p>用 FPGA 配置、MEMS 位移、I/O 时间和 RF 频域指标建立分层观测。</p></div>
-  <div class="concept"><h3>现代系统</h3><p>用 2.5D/3D 阶段、标准访问、在役监测与数据证据限定可放行范围。</p></div>
+  <div class="concept"><h3>现代系统</h3><p>用 2.5D/3D 阶段、标准访问、在役监测与测试数据限定可放行范围。</p></div>
 </div>
 
 <div class="callout">真正专业的结论不是“测过了”，而是“在这些对象、条件、假设和置信度下，哪些风险已被排除，哪些仍未知”。</div>
@@ -1770,7 +1770,7 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 参考文献（二）与证据说明
+# 参考文献（二）与引用说明
 
 [7] IEEE, *IEEE Standard for Access and Control of Instrumentation Embedded within a Semiconductor Device*, IEEE Std 1687-2014, 2014.
 
@@ -1782,4 +1782,4 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 [11] IEEE, *IEEE Standard Test Interface Language (STIL) for Digital Test Vector Data*, IEEE Std 1450-2023, 2023.
 
-<p class="small">标准状态核对日：2026-10-26。出版日期、行政状态与在线状态可能变化；讲授或发布前应重新核对 IEEE SA 页面。历史内容只按 [1] 印刷页引用，现代研究只支持方法分类，不把其报告结果当作本课程实测。</p>
+<p class="small">标准状态核对日：2026-10-26。出版日期、行政状态与在线状态可能变化；讲授或发布前应重新核对 IEEE SA 页面。历史内容只按 [1] 印刷页引用，现代研究只支持方法分类，不把其报告结果当作课程实测。</p>
