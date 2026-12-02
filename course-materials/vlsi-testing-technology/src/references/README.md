@@ -186,8 +186,17 @@ toc: true
 - 仓库：[ranaumarnadeem/autoMBIST](https://github.com/ranaumarnadeem/autoMBIST)。
 - 软件归档：[DOI 10.5281/zenodo.23453213](https://doi.org/10.5281/zenodo.23453213)，版本 v0.4.0。
 - 许可证与活跃度：Apache-2.0；最近推送为 2026-10-26。
-- 适用章节：第 6 章的 MBIST、BIRA 与 BISR 扩展。
-- 简评：为 OpenRAM 存储器生成 MBIST 控制器、BIRA/BISR 修复逻辑，文档列出 March C、March X/Y/B、MATS+ 等算法及 OpenRAM、sky130、LibreLane 流程。项目很新、维护者单一，适合作为研究型演示，不宜直接作为生产签核工具；本页未执行其 RTL-to-GDS 流程。
+- 适用章节：第 6 章的 SRAM/MBIST、BIRA 与 BISR 历史基线。
+- 简评：为 OpenRAM 存储器生成 MBIST 控制器、BIRA/BISR 修复逻辑，适合对照 [1] 的 SRAM 抽象；不应直接当作 Flash 高压 BIST 或生产签核工具。
+
+### Flash 测试公开补充
+
+- [OpenFlash](https://github.com/bobberdolle1/openflash)：MIT License；SPI NOR 识别、读取、擦除、编程和验证路径。仓库 README 同时说明部分微控制器固件尚未构建，NAND/eMMC/UFS 不是已验证的通用硬件路径。
+- [NORbert](https://github.com/ArthurHeymans/NORbert)：FPGA SPI NOR emulator；覆盖 JEDEC ID、SFDP、page program、sector/block/chip erase、状态寄存器和多线读取。它是协议/仿真案例，不是实际 NOR 阵列可靠性测试。
+- [Linux nandsim](https://github.com/torvalds/linux/blob/master/drivers/mtd/nand/raw/nandsim.c)：Linux MTD raw NAND simulator；适合测试 page/OOB/ECC/错误状态的软件路径，不证明 NAND cell、保持或扰动。
+- [AMD/Xilinx nandpsu example](https://xilinx.github.io/embeddedsw.github.io/nandpsu/doc/html/api/xnandpsu__example_8c.html)：控制器 erase、write、read-back compare 的功能例程；不等于 ECC、坏块、耐久或 NAND 物理测试。
+- [Cosmos+ OpenSSD](https://github.com/Cosmos-OpenSSD/Cosmos-plus-OpenSSD)：开放 SSD 控制器、FTL、固件和 RTL 平台；适合讲 NAND 控制器与 FTL 分层，不直接证明任一 NAND die 的物理可靠性。
+- [ONFI specifications](https://onfi.org/specs.html)：raw NAND 接口和参数页的公开标准入口；器件实现和具体 ECC/坏块策略仍需按型号核对。
 
 ## 标准状态
 
@@ -223,7 +232,7 @@ IEEE 1149.1 和 1149.6 的旧版仍在课程中承担概念与架构教学作用
 | 第 3 章 逻辑与故障仿真、测试生成 | Wang、Wu、Wen 第 3–4 章；Agrawal Auburn/IIT Delhi 课程相关讲次 | FAN ATPG；I99T 基准网表 | 逻辑仿真、故障仿真和 ATPG 互为计算与评价工具 |
 | 第 4 章 逻辑内建自测试与测试压缩 | Wang、Wu、Wen 第 5–6 章；Huhn、Drechsler 的压缩与重定向章节 | 机器学习测试综述作为覆盖增强扩展 | TPG、ORA、BIST 架构、at-speed 控制和压缩必须连续讲授 |
 | 第 5 章 逻辑诊断 | Wang、Wu、Wen 第 7 章；Pradhan、Bhattacharya 的机器学习测试综述 | FAN ATPG 的诊断输出可作格式参考 | 从故障字典、因果反演到扫描链和 BIST 诊断构成独立主线 |
-| 第 6 章 存储器测试、诊断与内建自修复 | Wang、Wu、Wen 第 8–9 章 | autoMBIST 的算法与 BIRA/BISR 文档 | March、RAMSES/TAGS、诊断、冗余分析与修复率需要统一量化 |
+| 第 6 章 Flash、存储器诊断与内建自修复 | Wang、Wu、Wen 第 8–9 章为历史基线；ONFI 与公开 Flash 项目为当前补充 | OpenFlash、NORbert、Linux nandsim、AMD/Xilinx nandpsu、Cosmos+ OpenSSD；autoMBIST 仅作 SRAM/BISR 对照 | 区分 SPI NOR、raw NAND、嵌入式 Flash；分别处理 program/erase verify、OOB/ECC/坏块、BIST/修复与寿命判据 |
 | 第 7 章 边界扫描、核级与模拟/混合信号测试 | Wang、Wu、Wen 第 10–11 章；IEEE 1149.1/1149.6/1149.4/1500/1057/1241 官方页面 | jtag-boundary-scanner | 区分板级访问、核测试壳、层次化控制、ADC 参数和混合信号总线 |
 | 第 8 章 纳米测试议题与现代补充 | Wang、Wu、Wen 第 12 章；IEEE 1687/1838/1450 官方页；机器学习测试章节 | Huhn、Drechsler；近年综述与开放电子书 | 把延迟/可靠性议题延伸到高速 I/O、RF、3D、IJTAG、低功耗和 AI 辅助测试 |
 

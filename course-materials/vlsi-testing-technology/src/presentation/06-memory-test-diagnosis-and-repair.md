@@ -13,67 +13,64 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 # 存储器测试、诊断与内建自修复
 
-## 从一颗异常 SRAM，到算法、MBIST 与冗余修复
+## 从 SPI NOR 到 raw NAND 与嵌入式 Flash
 
 <div class="tag-row">
-  <span class="tag">RAM 故障模型</span>
-  <span class="tag">March</span>
-  <span class="tag">RAMSES / TAGS</span>
-  <span class="tag">MBIST</span>
-  <span class="tag">BIRA / BISR</span>
+  <span class="tag">NOR / NAND</span>
+  <span class="tag">Program / Erase Verify</span>
+  <span class="tag">ECC / Bad Block</span>
+  <span class="tag">Flash BIST / Repair</span>
 </div>
 
-<p class="small">3 × 45 分钟纯理论课堂 · 3 个工程案例 · [1] 第 8、9 章</p>
+<p class="small">3 × 45 分钟理论课堂 · [1] 第 8、9 章为历史基线 · 公开项目作为当前补充</p>
 
-<span class="source">理论依据：[1] 第 8、9 章，印刷页 461–556</span>
+<span class="source">历史依据：[1] 第 8、9 章，印刷页 461–556；当前补充见第 90 页</span>
 
 ---
 
-# 三个存储器测试问题
+# 三个 Flash 测试问题
 
 <div class="three-questions">
-  <div><span class="number">01</span><h3>SRAM 良率异常</h3><p>为什么同一条“全 0/全 1”测试通过，棋盘背景却出现大量失败？</p></div>
-  <div><span class="number">02</span><h3>SoC 中的 32 个 RAM</h3><p>怎样选择测试算法，并把算法变成受面积、时序和诊断能力约束的 MBIST？</p></div>
-  <div><span class="number">03</span><h3>冗余修复判断</h3><p>已有故障位图和少量备用行列，能否修复这颗芯片，最终成品率是否真的提高？</p></div>
+  <div><span class="number">01</span><h3>SPI NOR 固件写入</h3><p>擦除、编程和回读失败时，怎样区分命令状态、地址边界和介质失效？</p></div>
+  <div><span class="number">02</span><h3>raw NAND 页读写</h3><p>数据可读但 ECC corrected 增长、OOB 或坏块标记异常时，怎样记录可判定结果？</p></div>
+  <div><span class="number">03</span><h3>嵌入式 Flash 修复</h3><p>BIST 报告失败时，怎样把高压操作、验证窗口、备用资源和寿命指标连起来？</p></div>
 </div>
 
-<div class="callout">测试判断阵列是否失败；诊断说明失败发生在哪里、属于什么类型；修复决定是否值得消耗备用资源。</div>
+<div class="callout">Flash 测试不能只重复 SRAM 的 March 操作：它必须同时处理非易失状态、擦除/编程粒度、busy 状态、ECC、坏块、扰动和保持时间。</div>
+
+---
+
+# 本章采用两层来源
+
+<div class="grid-2">
+  <div class="concept">
+    <h3>[1] 历史基线</h3>
+    <p>第 8、9 章提供 RAM 故障模型、March、诊断、冗余分析、BIRA/BISR 和成品率抽象。</p>
+    <p>这些内容用于解释“测试—诊断—修复”的共同结构，不自动等同于 Flash 操作语义。</p>
+  </div>
+  <div class="concept">
+    <h3>当前/公开补充</h3>
+    <p>SPI NOR 命令生命周期、raw NAND 的 page/OOB/ECC/bad-block、公开模拟器和控制器案例。</p>
+    <p>开源项目能证明软件或协议路径，不能单独证明某颗 Flash 的工艺可靠性。</p>
+  </div>
+</div>
+
+<div class="formula"><span class="formula-label">共同分析顺序</span>物理对象 → 操作/状态 → 观测结果 → 诊断 → 修复或再验证</div>
 
 ---
 
 # 三节课的共同分析步骤
 
 <div class="lesson-template">
-  <div><strong>1 · 工程问题 0–5′</strong><span>从良率、面积或修复约束进入问题。</span></div>
-  <div><strong>2 · 概念 5–15′</strong><span>定义阵列、故障、操作和响应对象。</span></div>
-  <div><strong>3 · 机制 15–24′</strong><span>把算法或硬件拆成可复述的流程。</span></div>
-  <div><strong>4 · 手算 24–34′</strong><span>计算地址操作、覆盖率或良率。</span></div>
-  <div><strong>5 · 限制 34–40′</strong><span>说明模型遗漏、复杂度和资源限制。</span></div>
-  <div><strong>6 · 课堂练习 40–45′</strong><span>完成一道理论练习。</span></div>
+  <div><strong>1 · 工程问题 0–5′</strong><span>明确器件类型、操作和失败现象。</span></div>
+  <div><strong>2 · 概念 5–15′</strong><span>定义状态、地址粒度、响应字段和故障边界。</span></div>
+  <div><strong>3 · 机制 15–24′</strong><span>把命令、介质、控制器和判定串起来。</span></div>
+  <div><strong>4 · 手算 24–34′</strong><span>计算页数、时间、ECC margin 或修复分配。</span></div>
+  <div><strong>5 · 限制 34–40′</strong><span>说明模型、器件手册、样本和开源实现的边界。</span></div>
+  <div><strong>6 · 课堂练习 40–45′</strong><span>完成一张 Flash 测试记录表。</span></div>
 </div>
 
-<div class="formula"><span class="formula-label">分析过程</span>故障条件 → 测试序列 → 失败响应 → 诊断与修复</div>
-
----
-
-# 三节课的学习重点
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>第一课 · 模型与算法</h3>
-    <p>根据故障地图选择算法，能解释地址顺序、读写序列、复杂度和覆盖边界。</p>
-  </div>
-  <div class="concept">
-    <h3>第二课 · 仿真与 MBIST</h3>
-    <p>用 RAMSES/TAGS 评价和生成算法，再把算法映射为片内控制器与数据通路。</p>
-  </div>
-  <div class="concept">
-    <h3>第三课 · 诊断与修复</h3>
-    <p>从失败位图到 BIRA/BISR，用修复率、面积和成品率共同评价收益。</p>
-  </div>
-</div>
-
-<span class="source">[1] 8.1–8.5 节、9.1–9.6 节，印刷页 461–551</span>
+<div class="callout warning">本章所有数值算例都标为教学假设；没有器件型号、温度、电压、样本量和判据时，不写成产品保证。</div>
 
 ---
 
@@ -82,525 +79,264 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 # 第一节课 · 45 分钟
 
-## 良率异常的 SRAM 为什么只在某些背景失败？
+## SPI NOR：验证通过，究竟证明了什么？
 
-<p>从存储器物理结构、故障模型到 March 测试算法。</p>
+<p>对象、命令、擦除/编程粒度、回读验证和公开协议案例。</p>
+
+<span class="source">当前补充：[2]–[4]；历史基线：[1] 第 8、9 章</span>
 
 ---
 
-# 案例 1：全 0/全 1 通过，棋盘背景却大量失败
+# 案例 1：固件回读不一致，先查什么？
 
 <div class="storyboard">
   <div class="story-card">
-    <span class="scene">存储器良率评审</span>
-    <blockquote>“Solid pattern 良率 98%，checkerboard 掉到 82%。同一批晶圆、同一套地址，为什么只是换了数据背景？”</blockquote>
-    <p class="stakes">问题不在“RAM 坏了”这么简单。某种邻接、跳变或地址译码条件只在特定顺序下被激活。</p>
+    <span class="scene">SPI NOR 固件验证</span>
+    <blockquote>“固件写入后大部分地址读回正确，少数区域出现 0xFF 或局部位差异。应先归因于命令状态、地址边界、保护位还是 Flash 阵列？”</blockquote>
+    <p class="stakes">测试记录必须把命令、状态、地址、期望数据、实际数据和重试次数分开。</p>
   </div>
   <div class="scene-facts">
-    <div class="scene-fact"><strong>已知</strong><span>RAM 尺寸、端口、地址映射、读写时序和失败地址分布。</span></div>
-    <div class="scene-fact"><strong>未知</strong><span>失败是单元、译码器、耦合还是动态访问造成。</span></div>
-    <div class="scene-fact"><strong>决定</strong><span>选择哪一条测试序列，才能用可承受时间覆盖关键故障。</span></div>
+    <div class="scene-fact"><strong>已知</strong><span>器件支持 JEDEC ID、状态寄存器、页编程和扇区擦除。</span></div>
+    <div class="scene-fact"><strong>未知</strong><span>错误发生在主机传输、保护状态、命令忙状态还是介质。</span></div>
+    <div class="scene-fact"><strong>限制</strong><span>没有型号和数据手册时，不假定页大小、擦除值或错误位位置。</span></div>
   </div>
 </div>
 
 ---
 
-# 本节分析步骤：先构造故障，再把故障变成操作
+# Flash 类型决定测试单位
 
-<div class="lecture-roadmap">
-  <div>理解阵列结构</div>
-  <div>分类故障</div>
-  <div>定义激活条件</div>
-  <div>构造算法</div>
-  <div>计算复杂度</div>
-</div>
+<table>
+<tr><th>类型</th><th>常见操作单位</th><th>必须记录的状态</th><th>本章关注</th></tr>
+<tr><td>SPI/并行 NOR</td><td>page program、sector/block erase</td><td>WEL、WIP、保护位、错误位</td><td>命令序列、边界、回读验证</td></tr>
+<tr><td>raw NAND</td><td>page read/program、block erase</td><td>ECC、OOB、坏块标记、R/B</td><td>页/OOB、坏块、扰动</td></tr>
+<tr><td>嵌入式 Flash</td><td>宏特定的高压编程/擦除</td><td>busy、verify、fail address</td><td>片内 BIST、修复、寿命</td></tr>
+</table>
 
-<div class="exercise">
-  <h3>需要回答的问题</h3>
-  <p>一条算法“测到了 RAM”，究竟测到了哪类故障？它的地址顺序、数据背景和时间条件为什么能够激活这类故障？</p>
-</div>
+<div class="callout warning">SPI NOR 的 page program buffer 与 NAND 的 page（data+OOB）不是同一单位；raw NAND 也不等于 eMMC、UFS 或 SSD 的逻辑块。</div>
 
 ---
 
-# RAM 的功能路径不止存储阵列
+# Flash 单元不是 SRAM：先改变阈值，再读出状态
 
-<div class="figure-explainer">
-  <figure>
-    <img src="assets/ch06/ram-architecture.svg" alt="RAM 地址译码、存储阵列、读写外围和控制时序">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>地址经行列译码选择存储位置。</li>
-      <li>数据通过读写外围进入或离开单元。</li>
-      <li>控制与时钟决定访问是否有效。</li>
-    </ul>
-    <p>测试对象包括 cell、decoder、sense amplifier、write driver、bus 和时序。</p>
-  </div>
+<div class="figure-explainer compact">
+  <figure><img src="assets/ch06/flash-cell-states.svg" alt="Flash 擦除、编程和读取对应不同阈值状态"></figure>
+  <div class="readout"><h3>图示说明</h3><ul><li>擦除和编程改变电荷与阈值窗口。</li><li>读取通过感测电流和参考窗口判断状态。</li><li>读回正确只说明当前条件下的响应。</li></ul><p>具体电荷机制、极性和多级状态必须按器件手册确认。</p></div>
 </div>
 
-<span class="source">[1] 8.2.1 节，印刷页 463–465</span>
+<span class="source">[1] 的 RAM 单元模型只作对照；Flash 状态语义属于当前器件补充。</span>
 
 ---
 
-# 先定义一次存储操作包含什么
+# 一次 Flash 操作的四元组
 
-<div class="definition-box">
-  <span class="term">存储操作</span>
-  <strong>OP = (类型, 地址, 数据, 时间)</strong>
-  <p>类型可为 read、write、refresh、wait；地址决定访问哪个字；数据给出写入值或读期望；时间决定何时采样。</p>
-</div>
+<div class="formula"><span class="formula-label">操作定义</span>OP = (mode, address, data, time/status)</div>
 
 <div class="grid-3">
-  <div class="concept"><h3>地址</h3><p>不是抽象索引，最终映射到行、列和 bank。</p></div>
-  <div class="concept"><h3>数据</h3><p>包含字级背景与每个位的位置关系。</p></div>
-  <div class="concept"><h3>时间</h3><p>包含访问周期、等待、刷新和保持窗口。</p></div>
+  <div class="concept"><h3>mode</h3><p>read、program、erase、status、verify。</p></div>
+  <div class="concept"><h3>address/data</h3><p>地址粒度和数据长度由 NOR/NAND/宏接口决定。</p></div>
+  <div class="concept"><h3>time/status</h3><p>busy、完成、超时、错误位、重试和验证窗口。</p></div>
 </div>
 
-<span class="source">[1] 8.1–8.2 节，印刷页 461–466</span>
+<div class="callout">只记录“发了写命令”不能证明编程完成；只记录“读回相同”也不能证明保持、耐久或物理根因。</div>
 
 ---
 
-# 地址译码故障表现为“访问错位”
+# 擦除和编程的粒度不同
+
+<div class="figure-explainer compact">
+  <figure><img src="assets/ch06/flash-command-lifecycle.svg" alt="SPI NOR 写使能、编程或擦除、忙状态、状态读取和验证生命周期"></figure>
+  <div class="readout"><h3>图示说明</h3><ul><li>WREN 设置 WEL，后续操作才可能被接受。</li><li>PP/SE 启动后进入 WIP busy。</li><li>RDSR 和 read verify 共同构成通过判据。</li></ul><p>具体 opcode、状态位和超时按器件手册核对。</p></div>
+</div>
+
+---
+
+# WEL、WIP 和错误位是协议证据
+
+<table>
+<tr><th>字段</th><th>含义</th><th>错误解释</th></tr>
+<tr><td>WEL</td><td>Write Enable Latch</td><td>未置位时 program/erase 可能被拒绝</td></tr>
+<tr><td>WIP</td><td>Write In Progress</td><td>仍忙时读取或下一命令可能不合法</td></tr>
+<tr><td>E_ERR/P_ERR</td><td>擦除/编程错误位（若器件提供）</td><td>比单纯回读差异更接近控制器状态</td></tr>
+<tr><td>保护位</td><td>块保护、锁定或安全状态</td><td>可能表现为“写失败”而非阵列故障</td></tr>
+</table>
+
+<span class="source">状态位名称和位置必须按具体 SPI NOR 数据手册核对。</span>
+
+---
+
+# JEDEC ID 和 SFDP 识别器件，但不等于测试通过
 
 <div class="grid-2">
-  <div class="concept">
-    <h3>地址不可访问</h3>
-    <ul>
-      <li>某个地址无法选中任何单元。</li>
-      <li>某个单元无法由任何地址访问。</li>
-    </ul>
-  </div>
-  <div class="concept">
-    <h3>地址多访问与别名</h3>
-    <ul>
-      <li>一个地址同时选中多个单元。</li>
-      <li>多个地址访问同一个单元。</li>
-      <li>表现依赖数据背景与其他端口活动。</li>
-    </ul>
-  </div>
+  <div class="concept"><h3>识别</h3><p>JEDEC ID、容量、擦除类型和 SFDP 参数帮助主机选择命令与边界。</p></div>
+  <div class="concept"><h3>验证</h3><p>还要执行擦除、编程、状态轮询、回读和错误处理。</p></div>
 </div>
 
-<div class="callout">地址译码故障不能通过“每个地址读一次”自动排除；必须比较写入值与读回值，并覆盖不同地址位和邻接状态。</div>
-
-<span class="source">[1] 8.2.1 节，印刷页 463–465</span>
+<div class="callout warning">读到正确 ID 只能说明识别事务成功；它不能证明数据阵列、保护位、页边界或长期可靠性。</div>
 
 ---
 
-# 周边电路故障常被抽象为阵列故障，但物理位置不同
+# Page Program 的边界必须显式检查
+
+<div class="grid-3">
+  <div class="concept"><h3>页内范围</h3><p>一次 program 的数据不得无条件跨 page buffer；跨页行为依器件定义。</p></div>
+  <div class="concept"><h3>写入极性</h3><p>典型 NOR 只能把 1 编程为 0；0→1 需要先擦除。</p></div>
+  <div class="concept"><h3>验证记录</h3><p>记录起始地址、长度、页边界、状态和失败偏移。</p></div>
+</div>
+
+<div class="callout">不要把“写命令接受”当成“所有字节已写入”。必须等 WIP 清零并执行回读比较。</div>
+
+---
+
+# 擦除单位通常大于编程单位
+
+<table>
+<tr><th>动作</th><th>典型粒度</th><th>测试问题</th></tr>
+<tr><td>page program</td><td>页内缓冲区</td><td>页边界、写入长度、0→1限制</td></tr>
+<tr><td>sector erase</td><td>小擦除扇区</td><td>地址对齐、保护位、blank verify</td></tr>
+<tr><td>block/chip erase</td><td>更大区域或整片</td><td>时间、功耗、误擦风险</td></tr>
+</table>
+
+<div class="callout warning">“擦除页”不是通用 Flash 术语；应写具体 erase sector/block，并给出器件型号或数据手册依据。</div>
+
+---
+
+# 数据背景要覆盖操作和地址风险
+
+<div class="grid-3">
+  <div class="concept"><h3>全 0 / 全 1</h3><p>检查固定值、擦除值和基本回读。</p></div>
+  <div class="concept"><h3>地址编码</h3><p>把地址位映射到数据，暴露地址线、端序和页边界错误。</p></div>
+  <div class="concept"><h3>伪随机/交错</h3><p>增加数据转换和局部模式，但不能自动证明物理覆盖。</p></div>
+</div>
+
+<div class="callout">数据背景是激励选择，不是 Flash 介质故障模型本身；测试记录应绑定背景、地址和验证方式。</div>
+
+---
+
+# Program Verify：逐字节/逐位比较并保留失败位置
+
+<div class="formula"><span class="formula-label">比较定义</span>m<sub>i</sub> = 1[d<sub>i</sub> ≠ r<sub>i</sub>]；FAIL = ∨<sub>i</sub>m<sub>i</sub></div>
+
+<div class="grid-3">
+  <div class="metric"><strong>expected</strong><p>待写入或待验证数据。</p></div>
+  <div class="metric"><strong>readback</strong><p>WIP 清零后的实际读回数据。</p></div>
+  <div class="metric"><strong>diagnosis</strong><p>失败地址、字节偏移、位掩码和状态位。</p></div>
+</div>
+
+<div class="callout">CRC/hash 可以压缩比较，但不能替代失败位置记录，也不能把碰撞概率写成物理覆盖率。</div>
+
+---
+
+# Erase Verify：blank check 只是当前窗口的检查
 
 <div class="compare">
-  <div class="compare-panel">
-    <h3>物理对象</h3>
-    <p>cell、row decoder、column mux、sense amplifier、write driver、bitline、wordline、control timing。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>功能模型</h3>
-    <p>把周边异常投影成固定型、跳变、保持、耦合或地址故障，便于构造统一测试算法。</p>
-  </div>
+  <div class="compare-panel"><h3>可检查</h3><p>目标区域是否读回擦除状态，是否有保护拒绝或错误位。</p></div>
+  <div class="compare-panel highlight"><h3>不能推出</h3><p>没有推出长期保持、耐久次数、邻近扰动或所有高压失效机理。</p></div>
 </div>
 
-<div class="callout warning">逻辑诊断得到“某 cell 故障”时，不必然意味着硅片上的 cell 本身损坏；可能来自译码器、sense amplifier 或时序。</div>
+<div class="callout warning">擦除验证、编程验证和读取错误必须分开记录；一次 blank check 不能代替可靠性试验。</div>
 
 ---
 
-# 故障记号把“允许状态”和“错误结果”写在一起
+# 地址、数据和协议错误会伪装成介质错误
 
-<div class="formula">
-  <span class="formula-label">一般记号</span>
-  &lt;S / F&gt;：满足激活条件 S 时，输出呈现错误值 F
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>S</h3><p>可以是任意状态、0、1、上升跳变 ↑、下降跳变 ↓，或访问顺序。</p></div>
-  <div class="concept"><h3>F</h3><p>一般记号中只表示故障后的 0 或 1；反相行为使用 CFin 等专用故障记号。</p></div>
-  <div class="concept"><h3>上下文</h3><p>还需给出地址方向、攻击者位置、保持时间和操作历史。</p></div>
-</div>
-
-<span class="source">[1] 8.2.1 节，印刷页 465</span>
+<table>
+<tr><th>现象</th><th>优先检查</th></tr>
+<tr><td>跨页后数据错位</td><td>page boundary、CS、地址长度、端序</td></tr>
+<tr><td>全区域仍为 0xFF</td><td>WEL/WIP、保护位、命令 opcode、片选时序</td></tr>
+<tr><td>固定 bit 反复错误</td><td>数据线、lane 配置、供电和介质状态</td></tr>
+<tr><td>读回偶发错误</td><td>时钟模式、dummy cycles、温度、电压和重试</td></tr>
+</table>
 
 ---
 
-# 固定型和开路故障
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>Stuck-at-0</h3>
-    <p><code>&lt;∀ / 0&gt;</code>：无论写 0 还是写 1，读回都是 0。</p>
-  </div>
-  <div class="concept">
-    <h3>Stuck-at-1</h3>
-    <p><code>&lt;∀ / 1&gt;</code>：无论写入值如何，读回都是 1。</p>
-  </div>
-  <div class="concept">
-    <h3>Stuck-open</h3>
-    <p>单元或路径无法正常访问；读出可能保留或暴露上一次读取的数据。只有 SAF 与读写历史无关。</p>
-  </div>
-</div>
-
-<div class="callout">全 0 与全 1 背景可检测稳定固定型；SOF 还要检查访问是否发生，以及读回是否来自旧数据。</div>
-
-<span class="source">[1] 8.2.1 节，印刷页 465</span>
-
----
-
-# 跳变故障依赖写入历史
-
-<div class="grid-2">
-  <div class="concept">
-    <h3>上升跳变故障</h3>
-    <p><code>&lt;↑ / 0&gt;</code>：先写 0，再写 1，读回仍为 0。</p>
-  </div>
-  <div class="concept">
-    <h3>下降跳变故障</h3>
-    <p><code>&lt;↓ / 1&gt;</code>：先写 1，再写 0，读回仍为 1。</p>
-  </div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">必要操作</span>
-  初始化 → 反向写 → 立即读回
-</div>
-
-<p>只写一次 0 和一次 1 不代表覆盖两种跳变；必须控制操作顺序并检查跳变后的状态。</p>
-
-<span class="source">[1] 8.2.1 节，印刷页 465–466</span>
-
----
-
-# 读出历史与保持时间形成动态故障
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>Read disturb</h3>
-    <p>重复读取会使单元状态发生翻转；随后读回时返回错误值。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>Data retention / recovery</h3>
-    <p>保持窗口、刷新、sense amplifier 饱和或地址译码恢复时间参与故障激活。</p>
-  </div>
-</div>
-
-<div class="callout warning">无等待的 March 序列通常不能证明保持与恢复条件已覆盖；动态故障需要显式引入 pause、refresh 或操作间隔。</div>
-
-<span class="source">[1] 8.2.2 节，印刷页 465–466</span>
-
----
-
-# 耦合故障由一个单元影响另一个单元
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>CFin · 反相耦合</h3>
-    <p>攻击者发生指定跳变时，受害者值反相。</p>
-  </div>
-  <div class="concept">
-    <h3>CFid · 幂等耦合</h3>
-    <p>攻击者跳变把受害者强制为确定值。</p>
-  </div>
-  <div class="concept">
-    <h3>CFst · 状态耦合</h3>
-    <p>攻击者只要处于指定状态，就能强制受害者。</p>
-  </div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">多单元形式</span>
-  &lt;S₁, S₂, …, Sₘ₋₁, Sₘ / F&gt;
-</div>
-
-<span class="source">[1] 8.2.1 节，印刷页 465；第 9 章表 9.1，印刷页 519–520</span>
-
----
-
-# 耦合故障必须记录攻击者与受害者的空间关系
-
-<div class="workflow">
-  <div class="flow">
-    <div class="flow-step">先访问攻击者</div>
-    <div class="flow-step">满足状态或跳变</div>
-    <div class="flow-step">访问受害者</div>
-    <div class="flow-step">比较错误值</div>
-  </div>
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>顺序</h3><p>攻击者先于受害者，还是相反？</p></div>
-  <div class="concept"><h3>位置</h3><p>地址更大、更小、同行或同列？</p></div>
-  <div class="concept"><h3>值</h3><p>攻击状态、跳变方向和受害者原值分别是什么？</p></div>
-</div>
-
-<span class="source">[1] 8.2.1 节，印刷页 465；9.2 节，印刷页 519–520</span>
-
----
-
-# 一张故障地图把模型翻译成测试条件
-
-<div class="figure-explainer">
-  <figure>
-    <img src="assets/ch06/ram-fault-map.svg" alt="RAM 地址、单元、跳变、保持、耦合、动态与端口故障地图">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>上半部分是静态与半动态故障类别。</li>
-      <li>下半部分引入地址关系、访问历史和物理版图。</li>
-      <li>每个类别都需要不同的数据背景或时间条件。</li>
-    </ul>
-  </div>
-</div>
-
----
-
-# 算法评价至少同时看三件事
-
-<div class="grid-3">
-  <div class="metric"><h3>检测</h3><strong>覆盖</strong><p>目标故障集合是否都被激励并观察到？</p></div>
-  <div class="metric"><h3>诊断</h3><strong>分辨</strong><p>失败地址、操作和响应能否区分故障类型与位置？</p></div>
-  <div class="metric"><h3>成本</h3><strong>操作数</strong><p>测试时间、数据背景、地址方向和外部开销是否可承受？</p></div>
-</div>
-
-<div class="callout question">“覆盖率高”与“可诊断”不是同义词；算法可能检测到一个故障，却只留下无法区分位置的单一失败位。</div>
-
-<span class="source">[1] 8.2.3 节，印刷页 466–469</span>
-
----
-
-# MSCAN 用最少的背景检查固定型
-
-<div class="bitstream">
-  <span class="label">sequence</span>w0 → r0 → w1 → r1<br>
-  <span class="label">operations</span>N + N + N + N = 4N<br>
-  <span class="label">target</span>稳定 stuck-at 0/1
-</div>
-
-<div class="grid-2">
-  <div class="concept"><h3>优势</h3><p>结构简单、线性复杂度，适合作为基础检查。</p></div>
-  <div class="concept"><h3>不足</h3><p>无法覆盖全部跳变、邻接、耦合和动态故障。</p></div>
-</div>
-
-<span class="source">[1] 8.2.3 节，表 8.1，印刷页 466–468</span>
-
----
-
-# Checkerboard 用交错的 0/1 制造邻接背景
-
-<div class="bitstream">
-  <span class="label">background A</span>0 1 0 1 0 1<br>
-  <span class="label">background B</span>1 0 1 0 1 0<br>
-  <span class="label">after write</span>暂停 / 等待 → 全阵列读回
-</div>
-
-<div class="callout">Checkerboard 的效果取决于物理行列映射；逻辑地址相邻不保证版图上相邻。</div>
-
-<span class="source">[1] 8.2.3 节，图 8.1–8.3，印刷页 467–469</span>
-
----
-
-# 物理邻接必须从版图得到
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>逻辑地址视图</h3>
-    <p>地址 0、1、2、3 看起来连续，但可被 address scrambling 映射到不同 bank、行或列。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>物理版图视图</h3>
-    <p>位线、字线、折叠阵列和 mux 结构决定真正的邻接关系。</p>
-  </div>
-</div>
-
-<div class="callout warning">没有版图或地址映射时，只能把邻接故障当成保守模型，不能断言某个背景已覆盖物理最坏情况。</div>
-
----
-
-# GALPAT 逐一把一个“基元单元”与全阵列比较
+# SPI NOR 失败分类
 
 <div class="flow">
-  <div class="flow-step">全阵列写背景</div>
-  <div class="flow-step">翻转基元单元</div>
-  <div class="flow-step">遍历其他单元</div>
-  <div class="flow-step">读回基元单元</div>
-  <div class="flow-step">对所有基元重复</div>
+  <div class="flow-step">传输/CRC</div>
+  <div class="flow-step">命令/保护</div>
+  <div class="flow-step">busy/timeout</div>
+  <div class="flow-step">program/erase fail</div>
+  <div class="flow-step">verify mismatch</div>
+  <div class="flow-step">可靠性待测</div>
 </div>
 
-<div class="formula">
-  <span class="formula-label">复杂度</span>
-  O(N²)
-</div>
-
-<p>覆盖和定位能力强，但大容量量产测试时间不可接受；更适合小阵列分析或算法参照。</p>
-
-<span class="source">[1] 8.2.3 节，印刷页 468–469</span>
+<p>分类的目的不是立即给出物理根因，而是决定下一项可区分的检查。</p>
 
 ---
 
-# Butterfly 与 MOVI 在覆盖、时间和额外观察之间取舍
-
-<div class="grid-2">
-  <div class="concept">
-    <h3>Butterfly</h3>
-    <p>约 O(N log N)，从 GALPAT 简化，重点覆盖地址与固定型问题。</p>
-  </div>
-  <div class="concept">
-    <h3>MOVI</h3>
-    <p>约 O(N log N)，可用于功能测试，也可观察最佳/最差访问时间。</p>
-  </div>
-</div>
-
-<div class="callout question">若生产测试只要求固定型和跳变，为什么要为 GALPAT 的更强覆盖付出平方级时间？</div>
-
-<span class="source">[1] 表 8.1，印刷页 466–468</span>
-
----
-
-# March 记号把算法写成紧凑操作语言
-
-<div class="definition-box">
-  <span class="term">March element</span>
-  <strong>方向 + 每地址连续读写序列</strong>
-  <p>⇑ 表示地址递增，⇓ 表示递减，&amp; 表示方向无关；r0/r1 为期望读值，w0/w1 为写入值。单元跳变仍用 ↑/↓ 表示。</p>
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>元素</h3><p>例如 ⇑(r0,w1)：地址升序时先读 0，再写 1。</p></div>
-  <div class="concept"><h3>序列</h3><p>多个元素按顺序组成完整 March 测试。</p></div>
-  <div class="concept"><h3>长度</h3><p>每地址的操作数乘 N，得到算法操作量。</p></div>
-</div>
-
-<span class="source">[1] 8.2.4 节，表 8.2，印刷页 469–471</span>
-
----
-
-# March C- 由六段组成
-
-<div class="figure-explainer">
-  <figure>
-    <img src="assets/ch06/march-timeline.svg" alt="March C- 的初始化、升序、降序和最终读操作">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>第一段建立全 0 背景。</li>
-      <li>中间四段交替覆盖上升与下降跳变。</li>
-      <li>最后一段确认恢复后的值。</li>
-    </ul>
-    <p>每地址共 10 次操作，因此复杂度是 10N。</p>
-  </div>
-</div>
-
-<span class="source">[1] 8.2.4 节，表 8.2，印刷页 469–471</span>
-
----
-
-# 手算：1K×8 SRAM 的 March C- 操作数
+# 手算 1：SPI NOR 的页数、擦除数和时间
 
 <div class="worked-box">
-  <div class="worked-step"><b>1</b><p><strong>地址数</strong> 1K = 2¹⁰ = 1024 个地址。</p></div>
-  <div class="worked-step"><b>2</b><p><strong>每地址</strong> March C- 为 10 次 read/write 操作。</p></div>
-  <div class="worked-step"><b>3</b><p><strong>总操作</strong> 1024 × 10 = 10,240 次存储操作。</p></div>
-  <div class="worked-step"><b>4</b><p><strong>时间估算</strong> 若每次访问平均 2 个时钟周期，约需 20,480 个测试时钟；刷新与等待另计。</p></div>
+  <div class="worked-step"><b>1</b><p>教学假设：B=1 MiB，page program P=256 B，sector erase E=4 KiB。</p></div>
+  <div class="worked-step"><b>2</b><p>N<sub>P</sub>=ceil(B/P)=4096 页；N<sub>E</sub>=ceil(B/E)=256 扇区。</p></div>
+  <div class="worked-step"><b>3</b><p>假设每次擦除45 ms、每次编程0.7 ms，忽略总线传输和并行。</p></div>
+  <div class="worked-step"><b>4</b><p>T≈256×45 ms+4096×0.7 ms≈11.02 s，再加状态轮询和验证读。</p></div>
 </div>
 
-<div class="callout warning">“10N”统计存储操作，不等同于 ATE 时间；端口宽度、总线、page mode、刷新和比较开销都会改变实际时间。</div>
+<div class="callout warning">这是序列估算，不是器件性能承诺；挂起/恢复、并行 die、传输带宽和轮询策略会改变实际时间。</div>
 
 ---
 
-# 字导向 RAM 还需要字内数据背景
+# OpenFlash：公开的 SPI NOR 命令级案例
 
-<div class="compare">
-  <div class="compare-panel">
-    <h3>字内耦合</h3>
-    <p>同一个 word 内不同 bit 之间可能互相影响；写整字操作可能掩盖或激活不同耦合方向。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>背景字</h3>
-    <p>0000、1111、0101、0011 等背景改变位间邻接关系；背景越多，覆盖潜力与测试时间同时增加。</p>
-  </div>
-</div>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/flash-open-source-cases.svg" alt="OpenFlash、NORbert、Linux nandsim 和 Cosmos OpenSSD 的开源 Flash 案例层次"></figure><div class="readout"><h3>可观察内容</h3><ul><li>OpenFlash README 描述 identify、read、erase、program、verify 路径。</li><li>其公开状态明确区分可用路径和未构建的微控制器固件。</li><li>它适合讲命令生命周期和回读验证。</li></ul><p>不能把仓库状态写成生产测试器或 Flash 寿命结果。</p></div></div>
 
-<div class="formula">
-  <span class="formula-label">Cocktail-March 例子</span>
-  [12 + 5 log₂B]N，B 为字长
-</div>
-
-<span class="source">[1] 8.2.5–8.2.6 节，表 8.10，印刷页 471–475、485–488</span>
+<span class="source">公开补充：[2] OpenFlash，MIT License；访问地址见第90页。</span>
 
 ---
 
-# 多端口 RAM 增加并发访问故障
+# NORbert：用 FPGA 模拟 SPI NOR 协议状态
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>端口间字线短路 WSF</h3>
-    <p>两个端口同时访问时，读出可能表现为 AND/OR 或访问干扰。</p>
-  </div>
-  <div class="concept">
-    <h3>端口间位线短路 BSF</h3>
-    <p>一个端口可能返回多个单元的组合值，形成地址别名或数据污染。</p>
-  </div>
-</div>
+<div class="grid-2"><div class="concept"><h3>可演示</h3><p>JEDEC ID、SFDP、page program、sector/block/chip erase、status 和多线读取。</p></div><div class="concept"><h3>边界</h3><p>FPGA+SDRAM 仿真不是实际 NOR 阵列；协议通过不能证明硅片耐久、保持或工艺缺陷。</p></div></div>
 
-<div class="callout warning">重复单端口 March 只能覆盖端口内部行为；多端口故障必须安排并发、同列或相邻地址访问。</div>
+<div class="callout">NORbert 适合测试“主机如何处理 busy、状态和错误路径”，不适合替代器件级可靠性试验。</div>
 
-<span class="source">[1] 8.2.7 节，图 8.6–8.8，印刷页 473–475</span>
+<span class="source">公开补充：[3] NORbert，FPGA SPI NOR emulator；访问地址见第90页。</span>
 
 ---
 
-# 多端口故障规模为什么迅速膨胀
+# 两个 SPI NOR 开源案例能证明什么？
 
-<div class="formula">
-  <span class="formula-label">无版图信息时的枚举</span>
-  WSF 可到 O(N³)，BSF 可到 O(N²)
-</div>
+<table>
+<tr><th>项目</th><th>能证明</th><th>不能证明</th></tr>
+<tr><td>OpenFlash</td><td>命令识别、擦除、编程、回读验证的软件/主机路径</td><td>所有硬件后端、介质物理覆盖、寿命</td></tr>
+<tr><td>NORbert</td><td>协议状态、命令边界、仿真器错误注入思路</td><td>真实 NOR 单元、温度、电压和耐久</td></tr>
+</table>
 
-<div class="grid-2">
-  <div class="concept"><h3>攻击组合</h3><p>端口数、地址对、数据背景和并发时序共同相乘。</p></div>
-  <div class="concept"><h3>版图约束</h3><p>地址扰乱与物理行列知识可剪掉不可能相邻的组合。</p></div>
-</div>
-
-<span class="source">[1] 8.2.7 节，印刷页 473–475</span>
+<div class="callout warning">公开仓库的 README、仿真通过和设备回读都属于有限层级证据，不能越级写成产品签核结论。</div>
 
 ---
 
-# 覆盖解释：算法名称不是故障证明
+# SPI NOR 诊断矩阵
 
-<div class="misconception">
-  <strong>常见误解：</strong>“跑了 March C-，所以 RAM 的所有故障都测到了。”
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>需要目标集合</h3><p>SAF、TF、CF、地址故障、保持故障分别有不同覆盖结论。</p></div>
-  <div class="concept"><h3>需要前提</h3><p>故障是链接还是非链接、单端口还是多端口、静态还是动态。</p></div>
-  <div class="concept"><h3>验证依据</h3><p>覆盖结论应来自定理、故障仿真或实验，不来自算法名称。</p></div>
-</div>
+<table>
+<tr><th>症状</th><th>候选</th><th>下一项检查</th></tr>
+<tr><td>WIP 长时间不清零</td><td>命令、保护、供电、介质</td><td>RDSR、错误位、复位和超时记录</td></tr>
+<tr><td>全区仍为擦除值</td><td>WEL、保护、地址、命令</td><td>状态寄存器和最小页编程复测</td></tr>
+<tr><td>固定偏移失配</td><td>页边界、端序、lane</td><td>边界前后小块回读对照</td></tr>
+<tr><td>局部位差异</td><td>传输、介质、时序</td><td>原始数据、温度、电压、重复读</td></tr>
+</table>
 
 ---
 
-# 第一课小结
+# 擦写耐久、保持和扰动不是同一测试
 
-<div class="takeaways">
-  <li>RAM 的功能模型包括阵列、译码器、读写外围和时序。</li>
-  <li>固定型、跳变、保持、读干扰、耦合、端口和动态故障要求不同条件。</li>
-  <li>MSCAN、Checkerboard、GALPAT、March 在覆盖、复杂度和诊断能力上取舍不同。</li>
-  <li>March 元素必须按地址顺序连续执行；操作数不等于实际测试时间。</li>
-  <li>字导向和多端口 RAM 不能只重复单端口测试。</li>
-</div>
+<div class="grid-3"><div class="concept"><h3>Endurance</h3><p>按物理 sector/block 统计 P/E cycles，观察错误增长或失败。</p></div><div class="concept"><h3>Retention</h3><p>在规定温度和时间后读取状态，检查阈值漂移或数据错误。</p></div><div class="concept"><h3>Disturb</h3><p>重复读或编程邻近对象，观察受害对象变化。</p></div></div>
+
+<div class="callout warning">一次 program/erase/read-back 通过不能推出 retention 或 endurance 通过。</div>
 
 ---
 
-# 课堂练习 1：为异常批次选择算法
+# 第一节小结
 
-<div class="exit-card">
-  <h2>Checkerboard 失败、Solid pattern 通过</h2>
-  <ol>
-    <li>这组结果优先提示哪些故障类别？</li>
-    <li>为什么不能直接断言是某一个 cell 的固定型故障？</li>
-    <li>选择 March C- 还是增加邻接背景？依据是什么？</li>
-    <li>为一个 1K×8 RAM 计算 March C- 的存储操作数。</li>
-    <li>还需要什么版图或时序信息才能证明物理最坏邻接？</li>
-  </ol>
-</div>
+<ul class="takeaways"><li>SPI NOR 的 page program 和 sector/block erase 是不同粒度。</li><li>WEL、WIP、保护位、错误位和验证读共同构成操作记录。</li><li>回读失配先分协议、地址、保护和介质候选。</li><li>OpenFlash/NORbert 可用于命令和协议层验证，不替代芯片可靠性测试。</li></ul>
+
+---
+
+# 课堂练习 1：写一份 SPI NOR 测试记录
+
+<div class="exit-card"><h2>给定 1 MiB 镜像和符号化器件参数</h2><ol><li>计算 page program 和 sector erase 次数。</li><li>写出 WREN→PP/SE→WIP→RDSR→verify 序列。</li><li>分别记录命令拒绝、超时、回读失配和错误位。</li><li>说明哪一项仍不能证明 retention/endurance。</li></ol></div>
 
 ---
 
@@ -609,470 +345,162 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 # 第二节课 · 45 分钟
 
-## 32 个嵌入式 SRAM 如何在面积与时序内完成测试？
+## raw NAND：ECC 纠正了，是否就算通过？
 
-<p>从故障仿真、算法生成到 MBIST 硬件实现。</p>
-
----
-
-# 案例 2：算法选完了，怎么放进 SoC？
-
-<div class="storyboard">
-  <div class="story-card">
-    <span class="scene">SoC DFT 评审</span>
-    <blockquote>“有 32 个 SRAM、6 种架构、两条时钟域。每个 RAM 独立配一套 MBIST 会超面积，共享控制器又怕测试时间失控。”</blockquote>
-    <p class="stakes">从“算法对”推进到“算法可实现、响应可判断、面积与时间可接受”。</p>
-  </div>
-  <div class="scene-facts">
-    <div class="scene-fact"><strong>对象</strong><span>不同容量、字长、端口、电源域与访问延迟的 SRAM。</span></div>
-    <div class="scene-fact"><strong>约束</strong><span>共享控制器、测试时间、峰值功耗和诊断数据量。</span></div>
-    <div class="scene-fact"><strong>需要说明</strong><span>MBIST 架构、算法表、时序预算和故障响应路径。</span></div>
-  </div>
-</div>
+<p>页/OOB、坏块、ECC、扰动和公开软件/控制器案例。</p>
 
 ---
 
-# 本节分析步骤：评价、生成、实现
+# 案例 2：数据可读，但 ECC corrected 一直上升
 
-<div class="lecture-roadmap">
-  <div>定义测试目标</div>
-  <div>仿真复杂性</div>
-  <div>RAMSES 评价</div>
-  <div>TAGS 生成</div>
-  <div>MBIST 实现</div>
-</div>
-
-<div class="exercise">
-  <h3>需要回答的问题</h3>
-  <p>怎样证明一个 March 序列不仅“看起来合理”，而且覆盖目标模型、满足长度预算并能被片内硬件正确执行？</p>
-</div>
+<div class="storyboard"><div class="story-card"><span class="scene">raw NAND 介质检查</span><blockquote>“页数据还能读出，但 ECC corrected 计数增加，某些 OOB 字节与坏块标记异常。应把它当作软件问题、坏块还是介质退化？”</blockquote><p class="stakes">必须同时记录 data、OOB、ECC 状态、坏块表和访问历史。</p></div><div class="scene-facts"><div class="scene-fact"><strong>已知</strong><span>页大小、OOB 大小、ECC 步长、块结构和控制器日志。</span></div><div class="scene-fact"><strong>未知</strong><span>错误是否可纠正、标记是否被覆盖、是否来自读扰动或耐久退化。</span></div><div class="scene-fact"><strong>限制</strong><span>raw NAND、managed NAND、eMMC/UFS 的可见层级不同。</span></div></div></div>
 
 ---
 
-# 存储器测试的四个约束同时存在
+# NAND 的几何单位
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>质量约束</h3>
-    <p>目标故障集合、必要故障覆盖率、诊断分辨率和保持/老化要求。</p>
-  </div>
-  <div class="concept">
-    <h3>生产约束</h3>
-    <p>测试时间、测试数据量、并发功耗、ATE 通道和失效记录带宽。</p>
-  </div>
-  <div class="concept">
-    <h3>设计约束</h3>
-    <p>MBIST 面积、时序收敛、时钟域、电源域和存储器接口适配。</p>
-  </div>
-  <div class="concept">
-    <h3>维护约束</h3>
-    <p>诊断能力、修复流程、现场在役测试和后续工艺切换。</p>
-  </div>
-</div>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/nand-page-oob.svg" alt="NAND block、page、data、OOB 和坏块标记关系"></figure><div class="readout"><h3>图示说明</h3><ul><li>page 是读写常见单位。</li><li>data 旁有 OOB/spare。</li><li>block 是擦除常见单位。</li></ul><p>ECC、坏块标记和元数据位置依器件/控制器定义。</p></div></div>
 
 ---
 
-# 顺序故障仿真直观但代价很高
+# NAND 一次事务包含页地址和内部忙状态
 
-<div class="flow">
-  <div class="flow-step">注入一个故障</div>
-  <div class="flow-step">重放全部操作</div>
-  <div class="flow-step">比较响应</div>
-  <div class="flow-step">记录检测状态</div>
-  <div class="flow-step">下一个故障</div>
-</div>
+<div class="flow"><div class="flow-step">READ PAGE</div><div class="flow-step">tR 内部读取</div><div class="flow-step">输出 data/OOB</div><div class="flow-step">PROGRAM PAGE</div><div class="flow-step">R/B busy</div><div class="flow-step">ERASE BLOCK</div></div>
 
-<div class="formula">
-  <span class="formula-label">顺序仿真量级</span>
-  T = k × s
-</div>
-
-<p>k 是故障数，s 是测试序列操作数。N 个单元的静态故障与 10N March 组合，已经达到 O(N²)。</p>
-
-<span class="source">[1] 8.3.1 节，印刷页 476–477</span>
+<div class="callout">NAND 的命令序列、R/B、页地址、列地址和 OOB 访问必须与控制器日志一起解释。</div>
 
 ---
 
-# RAMSES 用故障描述符与状态标志代替逐个真仿真
+# Page Program 与 Block Erase 的约束
 
-<div class="definition-box">
-  <span class="term">四个描述符要素</span>
-  <strong>AGR · VTM · SPT · RCV</strong>
-  <p>AGR 定义激活条件，VTM 定义可观察操作，SPT 定义空间关系，RCV 定义恢复/清除条件。</p>
-</div>
+<table><tr><th>约束</th><th>典型含义</th><th>测试记录</th></tr><tr><td>program 极性</td><td>常见模型为 1→0</td><td>是否先擦除，页是否重复编程</td></tr><tr><td>页顺序</td><td>同块页编程顺序可能受限</td><td>page index、命令状态、失败页</td></tr><tr><td>erase 粒度</td><td>block 级</td><td>block address、R/B、blank verify</td></tr></table>
 
-<div class="grid-3">
-  <div class="concept"><h3>优点</h3><p>新增模型常常只增加描述符，不重写通用仿真循环。</p></div>
-  <div class="concept"><h3>输出</h3><p>为每个故障模型给出是否被覆盖的统计。</p></div>
-  <div class="concept"><h3>边界</h3><p>描述符必须准确表达模型的激活、观察和恢复条件。</p></div>
-</div>
-
-<span class="source">[1] 8.3.2 节，表 8.6，印刷页 477–480</span>
+<div class="callout warning">具体 page program 次数、顺序和状态位不能从 SRAM 或另一颗 NAND 推断，必须查器件数据手册。</div>
 
 ---
 
-# RAMSES 的仿真状态是什么
+# OOB 不是“多出来的用户空间”
 
-<div class="grid-3">
-  <div class="concept"><h3>写后状态</h3><p>W0/W1 表示当前单元曾被写为 0/1。</p></div>
-  <div class="concept"><h3>跳变历史</h3><p>UTR/DTR 记录上升或下降跳变是否发生。</p></div>
-  <div class="concept"><h3>读出状态</h3><p>LRV/LWV 等标志记录最近读过、写过的值。</p></div>
-</div>
-
-<div class="callout">故障效果由标志匹配推导，不需要真的把受害者单元改坏；这让大量故障模型可以共享一次算法遍历。</div>
-
-<span class="source">[1] 8.3.2 节，印刷页 477–480</span>
+<div class="grid-3"><div class="concept"><h3>ECC 字节</h3><p>保存校验信息，可能由控制器重排或隐藏。</p></div><div class="concept"><h3>坏块标记</h3><p>区分 factory bad block 和 grown bad block，不能被普通擦写覆盖。</p></div><div class="concept"><h3>元数据</h3><p>FTL、页状态或应用标志的位置依系统定义。</p></div></div>
 
 ---
 
-# 手算 2：RAMSES 如何识别 CFin 的上升攻击
+# raw NAND 与 managed NAND 不是同一层
 
-<div class="worked-box">
-  <div class="worked-step"><b>1</b><p><strong>初始化</strong> 单元 0–3 全为 0。</p></div>
-  <div class="worked-step"><b>2</b><p><strong>攻击</strong> 单元 0 执行 R0 后 W1，记录一个上升跳变。</p></div>
-  <div class="worked-step"><b>3</b><p><strong>标记</strong> CFin 描述符匹配第一个条件，写 1 后单元 0 成为候选攻击者。</p></div>
-  <div class="worked-step"><b>4</b><p><strong>观察</strong> 如果之后单元 2 的读值出现 1，则“单元 0 → 单元 2”的候选被标记可见。</p></div>
-  <div class="worked-step"><b>5</b><p><strong>结论</strong> 只证明该算法覆盖了“单元 0 攻击其他单元”这一类实例，不是物理良率结论。</p></div>
-</div>
+<table><tr><th>层</th><th>可见对象</th><th>典型测试</th></tr><tr><td>raw NAND</td><td>page、OOB、ECC、坏块、R/B</td><td>介质接口与控制器策略</td></tr><tr><td>eMMC/UFS</td><td>逻辑块、协议、内部管理</td><td>协议和设备级数据一致性</td></tr><tr><td>SSD</td><td>主机 LBA、FTL、NAND 后端</td><td>系统策略与寿命指标</td></tr></table>
 
-<span class="source">[1] 8.3.2 节，图 8.10–8.12，印刷页 477–480</span>
+<div class="callout">不能把读到一个逻辑块正确写成“raw NAND 页和 OOB 都已通过”。</div>
 
 ---
 
-# RAMSES 能给出覆盖率结果，但不会替你做算法选择
+# ECC 链路改变“通过”的含义
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>能回答</h3>
-    <p>某个测试是否覆盖目标故障类型？在哪个操作/位置关系下检测？</p>
-  </div>
-  <div class="concept">
-    <h3>不能回答</h3>
-    <p>该算法是否最省时间、是否适合特定 MBIST 时序、是否能修复、是否能定位到唯一 cell。</p>
-  </div>
-</div>
-
-<div class="callout warning">覆盖模型正确不等于实际测试有效；模型漏掉的缺陷类型不会出现在覆盖率分母中。</div>
-
-<span class="source">[1] 8.3.2 节，印刷页 477–482</span>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/flash-ecc-bbt.svg" alt="NAND 页读、ECC、策略和坏块表路径"></figure><div class="readout"><h3>图示说明</h3><ul><li>原始错误可能被 ECC 纠正。</li><li>corrected、uncorrectable 和 syndrome 是不同状态。</li><li>策略可能重试、迁移、标坏块或继续使用。</li></ul><p>corrected 不等于 raw 位完全无错误。</p></div></div>
 
 ---
 
-# TAGS 用“扩展模板 → 评价 → 过滤”生成测试
+# ECC margin 的条件性计算
 
-<div class="figure-explainer">
-  <figure>
-    <img src="assets/ch06/ramses-tags.svg" alt="RAMSES 评价已有测试、TAGS 扩展模板并筛选算法">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>TAGS 生成候选 March 模板。</li>
-      <li>模板必须补充地址顺序、数据背景和时序。</li>
-      <li>RAMSES 评估候选的目标故障覆盖。</li>
-    </ul>
-    <p>搜索空间大，关键是过滤器而不是盲目枚举。</p>
-  </div>
-</div>
+<div class="formula"><span class="formula-label">条件性 margin</span>M = t − e</div>
 
-<span class="source">[1] 8.3.3 节，印刷页 480–482</span>
+<div class="worked-box"><div class="worked-step"><b>1</b><p>假设某 ECC 每个 codeword 最多纠正 t=8 位。</p></div><div class="worked-step"><b>2</b><p>某次页读报告 e=3 个可纠正位。</p></div><div class="worked-step"><b>3</b><p>M=5，只表示这次观测到的纠错余量。</p></div><div class="worked-step"><b>4</b><p>若 e&gt;t 并由控制器报告 uncorrectable，才记为该次不可纠正。</p></div></div>
+
+<div class="callout warning">t、e、ECC 步长、控制器计数和判定阈值必须有来源；不能从一次 corrected 读推断寿命。</div>
 
 ---
 
-# TAGS 的搜索需要剪枝，否则模板空间爆炸
+# Data、OOB、ECC 和坏块表的记录表
 
-<div class="grid-3">
-  <div class="concept"><h3>扩展</h3><p>在已有模板中加入读、写、跳变或不同地址方向。</p></div>
-  <div class="concept"><h3>评价</h3><p>用 RAMSES 得到目标故障覆盖率和可诊断信息。</p></div>
-  <div class="concept"><h3>淘汰</h3><p>删除被更强模板支配、没有新增覆盖或代价过高的候选。</p></div>
-</div>
-
-<div class="callout">TAGS 不是“自动找到唯一最优算法”；它是在目标函数、故障模型和搜索预算下寻找可接受候选。</div>
-
-<span class="source">[1] 8.3.3 节，印刷页 480–482</span>
+<table><tr><th>字段</th><th>例</th><th>不能省略</th></tr><tr><td>data</td><td>页数据 CRC/compare</td><td>期望/实际、页号</td></tr><tr><td>OOB</td><td>ECC、标记、元数据</td><td>布局和控制器是否重排</td></tr><tr><td>ECC</td><td>corrected/failed、bit count</td><td>统计分母和 ECC 配置</td></tr><tr><td>BBT</td><td>factory/grown</td><td>原始标记、跳过策略、映射版本</td></tr></table>
 
 ---
 
-# 长度越长不等于所有覆盖按比例上升
+# Factory bad block 与 grown bad block
 
-<div class="compare">
-  <div class="compare-panel">
-    <h3>阈值效应</h3>
-    <p>某类故障可能一直未覆盖，直到出现一个特定的读、写和地址方向组合。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>平台效应</h3>
-    <p>在目标故障已经覆盖之后继续增加操作，可能只增加测试时间而没有质量收益。</p>
-  </div>
-</div>
+<div class="compare"><div class="compare-panel"><h3>Factory</h3><p>出厂时已标记；测试不得擦除或覆盖标记位置。</p></div><div class="compare-panel highlight"><h3>Grown</h3><p>运行中因不可纠正错误、耐久或其他策略加入坏块表。</p></div></div>
 
-<div class="callout question">若 8N 与 12N 算法都覆盖当前关键故障，还应比较什么？</div>
+<div class="callout">坏块表是管理数据，不等于物理故障定位；必须保留原始标记和发现原因。</div>
 
 ---
 
-# 算法选择是多约束取舍
+# Read disturb：攻击页与受害页必须分开
 
-<div class="grid-3">
-  <div class="metric"><h3>覆盖率</h3><strong>目标</strong><p>是否覆盖产品关心的故障模型。</p></div>
-  <div class="metric"><h3>时间</h3><strong>成本</strong><p>操作数 × 访问周期 + 刷新/等待。</p></div>
-  <div class="metric"><h3>诊断</h3><strong>记录</strong><p>是否保留失败地址、操作序号和响应。</p></div>
-</div>
-
-<div class="callout warning">不应用某一个“经典 March 名字”替代算法选择记录；必须写出目标故障、序列、背景、复杂度和限制。</div>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/nand-disturb.svg" alt="NAND endurance、retention、read disturb 和 program disturb 风险"></figure><div class="readout"><h3>图示说明</h3><ul><li>重复读 aggressor 页。</li><li>观察同块或邻近 victim 页。</li><li>比较前后 raw bit error、ECC count 和数据。</li></ul><p>扰动测试必须给出操作次数和温度/电压。</p></div></div>
 
 ---
 
-# MBIST 规格必须适配存储宏，不是适配一个抽象数组
+# Program disturb 与 Pass disturb
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>接口规格</h3>
-    <ul>
-      <li>地址位宽、字长、端口数量、bank 结构。</li>
-      <li>时钟、建立保持、read latency、write mask。</li>
-      <li>低功耗、刷新、保持和测试模式。</li>
-    </ul>
-  </div>
-  <div class="concept">
-    <h3>测试规格</h3>
-    <ul>
-      <li>SAF/TF/CF/动态故障集合。</li>
-      <li>March 序列、数据背景与地址方向。</li>
-      <li>终止策略、错误记录、修复接口。</li>
-    </ul>
-  </div>
-</div>
+<div class="grid-2"><div class="concept"><h3>Program disturb</h3><p>编程攻击页时，未选中页或邻近字线可能因电压耦合受影响。</p></div><div class="concept"><h3>Pass disturb</h3><p>通过电压和未选中单元的累积应力可能改变阈值窗口。</p></div></div>
 
-<span class="source">[1] 8.4 节，印刷页 488–495</span>
+<div class="callout warning">这些是介质和高压结构的应力机制，不能直接套用 SRAM 的耦合故障记号。</div>
 
 ---
 
-# MBIST 的基本数据通路
+# Disturb 测试矩阵
 
-<div class="figure-explainer">
-  <figure>
-    <img src="assets/ch06/mbist-architecture.svg" alt="MBIST 控制器、序列器、测试图形生成器、RAM、比较器和诊断修复接口">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>Controller 选择模式并启动测试。</li>
-      <li>Sequencer 生成地址和操作顺序。</li>
-      <li>TPG/Timing 生成数据、控制波形和等待。</li>
-      <li>Compare 记录 pass/fail 与诊断数据。</li>
-    </ul>
-  </div>
-</div>
-
-<span class="source">[1] 8.4 节，图 8.23 一带，印刷页 488–495</span>
+<table><tr><th>维度</th><th>必须固定</th></tr><tr><td>aggressor</td><td>页、块、读/编程命令、次数</td></tr><tr><td>victim</td><td>同页、同块、邻页、邻块</td></tr><tr><td>状态</td><td>前后 data/OOB/ECC/BBT</td></tr><tr><td>环境</td><td>温度、电压、读取策略、重试策略</td></tr></table>
 
 ---
 
-# 一个 March 元素如何变成多周期存储波形？
+# NAND 可靠性指标
 
-<div class="grid-2">
-  <div class="compare-panel">
-    <h3>算法层</h3>
-    <p><code>r0w1</code> 看起来只有“读一次、写一次”。</p>
-    <p>但每个动作都需要地址、控制、数据与观察窗口。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>物理层</h3>
-    <p>读周期包含地址建立、使能、访问延迟和比较；写周期包含数据建立、write pulse 与恢复。</p>
-  </div>
-</div>
+<div class="formula"><span class="formula-label">错误率</span>RBER = raw error bits / observed data bits</div>
+<div class="formula"><span class="formula-label">不可纠正页率</span>UER = uncorrectable pages / tested pages</div>
 
-<div class="flow">
-  <div class="flow-step">地址有效</div>
-  <div class="flow-step">读使能</div>
-  <div class="flow-step">等待访问延迟</div>
-  <div class="flow-step">比较</div>
-  <div class="flow-step">写使能与恢复</div>
-</div>
-
-<span class="source">[1] 8.4.1–8.4.3 节，印刷页 489–500</span>
+<div class="callout">corrected-page ratio 只有在控制器暴露真实 corrected count、统计分母固定时才有意义。</div>
 
 ---
 
-# Controller 与 Sequencer 不是同一件事
+# 手算 2：NAND data+OOB 传输量
 
-<div class="compare">
-  <div class="compare-panel">
-    <h3>Controller</h3>
-    <p>处理测试模式、启动/停止、时钟切换、错误处理和诊断/修复入口。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>Sequencer</h3>
-    <p>按 March 元素产生地址方向、读写命令与操作顺序，不负责全局测试策略。</p>
-  </div>
-</div>
+<div class="worked-box"><div class="worked-step"><b>1</b><p>教学假设：1024 个 block，每 block 64 页，每页 data=2048 B，OOB=64 B。</p></div><div class="worked-step"><b>2</b><p>总页数=1024×64=65,536 页。</p></div><div class="worked-step"><b>3</b><p>data-only=65,536×2048≈128 MiB；data+OOB=65,536×2112≈132 MiB。</p></div><div class="worked-step"><b>4</b><p>差额约4 MiB，不属于用户 data 容量，但影响原始读取和 ECC/OOB 流量。</p></div></div>
 
-<div class="callout">将两层混在一起会让共享控制器、诊断模式和多个存储宏的适配变得困难。</div>
-
-<span class="source">[1] 8.4.1–8.4.3 节，印刷页 489–500</span>
+<div class="callout warning">这是几何算例，不是某颗 NAND 的容量规格。</div>
 
 ---
 
-# TPG 需要同时生成地址、数据与控制
+# Linux nandsim：raw NAND 软件层案例
 
-<div class="grid-3">
-  <div class="concept"><h3>地址生成</h3><p>升序、降序、行/列遍历、page mode 和 bank 选择。</p></div>
-  <div class="concept"><h3>数据生成</h3><p>全 0/1、棋盘、交替位和字内数据背景。</p></div>
-  <div class="concept"><h3>控制与时序</h3><p>读/写、使能、write mask、等待和刷新。</p></div>
-</div>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/flash-open-source-cases.svg" alt="OpenFlash、NORbert、Linux nandsim 和 Cosmos OpenSSD 的开源 Flash 案例层次"></figure><div class="readout"><h3>可演示内容</h3><ul><li>nandsim 模拟几何、命令、延迟和 MTD 访问。</li><li>可承托 MTD/UBI/UBIFS 软件路径测试。</li><li>可讨论 bit flip、ECC 和错误注入的接口层。</li></ul><p>它不是真实 NAND cell、工艺保持或扰动试验。</p></div></div>
 
-<div class="formula">
-  <span class="formula-label">测试时间近似</span>
-  T<sub>test</sub> ≈ 操作数 × 每操作周期 × 时钟周期 + 刷新/等待
-</div>
-
-<span class="source">[1] 8.4.1–8.4.3 节，印刷页 489–499</span>
+<span class="source">公开补充：[4] Linux nandsim，源码地址见第90页。</span>
 
 ---
 
-# 接口时序错误会把“算法正确”变成“片上执行失败”
+# nandsim 的证据边界
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>同步接口</h3>
-    <p>地址、数据、使能和 compare enable 必须在正确的时钟边沿有效。</p>
-  </div>
-  <div class="concept">
-    <h3>异步/特殊宏</h3>
-    <p>可能要求固定恢复时间、write pulse、read latency 或特殊刷新顺序。</p>
-  </div>
-</div>
-
-<div class="callout warning">正常模式必须让 BIST 输出进入非驱动/高阻状态；测试模式必须避免与存储器或功能逻辑发生驱动冲突。</div>
-
-<span class="source">[1] 8.4.1–8.4.3 节，印刷页 489–499</span>
+<table><tr><th>可证明</th><th>不可证明</th></tr><tr><td>软件如何处理 page/OOB/ECC/错误状态</td><td>真实 cell 阈值、retention、disturb、工艺坏块分布</td></tr><tr><td>MTD/UBI/UBIFS 的接口行为</td><td>某颗 NAND 的 P/E 寿命和高压可靠性</td></tr></table>
 
 ---
 
-# 比较器与错误记录点决定“检测”还是“诊断”
+# Xilinx/AMD nandpsu：控制器功能路径案例
 
-<div class="compare">
-  <div class="compare-panel">
-    <h3>只做检测</h3>
-    <p>read data 与 expected data 比较，任何差异令 pass/fail 失败，可立即停止或完成全测试。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>支持诊断</h3>
-    <p>保存失败地址、操作序号、期望值、实际值；多个失败需要继续测试。</p>
-  </div>
-</div>
+<div class="grid-2"><div class="concept"><h3>示例覆盖</h3><p>初始化控制器、erase、write、read-back compare，采用 polled 路径。</p></div><div class="concept"><h3>缺少什么</h3><p>ECC 强度、OOB 布局、坏块管理、disturb 和 endurance 不能由该例程自动证明。</p></div></div>
 
-<div class="callout question">如果第一个错误就停止，你能否完成冗余修复？多数情况下不能。</div>
+<div class="callout">仓库例程适合讲“驱动路径如何建立”，不应称为 NAND cell tester。</div>
 
-<span class="source">[1] 8.4 节、第 9 章 9.1 节，印刷页 488–495、517–525</span>
+<span class="source">公开补充：[5] AMD/Xilinx nandpsu 官方 API 例程，地址见第90页。</span>
 
 ---
 
-# 多个 RAM 共享控制器能省面积，但不能省接口适配
+# Cosmos OpenSSD：从 NAND 控制器到 FTL
 
-<div class="grid-3">
-  <div class="metric"><h3>共享</h3><strong>Controller</strong><p>测试模式、状态机和全局错误处理可共用。</p></div>
-  <div class="metric"><h3>可按需共享</h3><strong>Sequencer</strong><p>同族算法与相近时序可复用，调度需要协调。</p></div>
-  <div class="metric"><h3>通常独立</h3><strong>TPG/Compare</strong><p>数据宽度、地址空间和诊断记录与每个存储宏相关。</p></div>
-</div>
+<div class="grid-3"><div class="concept"><h3>host</h3><p>主机 LBA、协议和队列。</p></div><div class="concept"><h3>controller/FTL</h3><p>映射、磨损均衡、坏块、ECC 和调度。</p></div><div class="concept"><h3>media</h3><p>NAND page/block、OOB、R/B 和物理状态。</p></div></div>
 
-<span class="source">[1] 8.4.3–8.4.4 节，印刷页 493–508</span>
+<div class="callout warning">OpenSSD 平台可用于控制器、FTL、固件和 RTL 讨论，但平台日志不能自动证明任一 NAND die 的物理可靠性。</div>
 
 ---
 
-# BIST 模式不只一种
+# 第二节小结
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>功能与算法模式</h3>
-    <p>March、checkerboard、solid、保持、刷新和保持时间测试。</p>
-  </div>
-  <div class="concept">
-    <h3>制造与维护模式</h3>
-    <p>诊断模式、修复模式、老化/压力模式、低功耗模式和现场自检。</p>
-  </div>
-</div>
-
-<div class="callout">模式越多，控制器和测试时间越复杂；必须明确每种模式的目标故障和输出失败状态。</div>
-
-<span class="source">[1] 8.4 节，印刷页 488–508</span>
+<ul class="takeaways"><li>NAND 测试必须区分 page、OOB、block、ECC、坏块和逻辑映射。</li><li>corrected、uncorrectable 和 raw data mismatch 是不同判定。</li><li>read disturb、program disturb、pass disturb、retention 和 endurance 是不同应力。</li><li>nandsim、nandpsu、Cosmos OpenSSD 分别处在模拟器、控制器和系统平台层。</li></ul>
 
 ---
 
-# 手算 3：MBIST 时间预算
+# 课堂练习 2：写一张 raw NAND 测试记录表
 
-<div class="worked-box">
-  <div class="worked-step"><b>1</b><p><strong>对象</strong> 1K×8 RAM，March C- 为 10,240 次存储操作。</p></div>
-  <div class="worked-step"><b>2</b><p><strong>每操作</strong> 同步接口 2 个测试时钟，共 20,480 个时钟。</p></div>
-  <div class="worked-step"><b>3</b><p><strong>刷新</strong> 每 64 个操作插入 1 个等待，增加约 160 个等待。</p></div>
-  <div class="worked-step"><b>4</b><p><strong>结论</strong> 理论时间约为 20,640 个测试时钟；实际还需加模式切换、诊断卸载和时钟域同步。</p></div>
-</div>
-
-<div class="callout warning">这个计算只说明预算方法，不代表任何工艺或存储宏的实测时间。</div>
-
----
-
-# 面积、测试时间与诊断能力互相制约
-
-<div class="grid-3">
-  <div class="metric"><h3>面积</h3><strong>资源</strong><p>共享控制省门数，但接口适配和诊断存储仍会增长。</p></div>
-  <div class="metric"><h3>时间</h3><strong>操作</strong><p>更长算法、更多背景和并发端口覆盖增加周期。</p></div>
-  <div class="metric"><h3>诊断</h3><strong>记录</strong><p>保存更多失败记录与操作上下文提高分辨率，也增加存储/引脚。</p></div>
-</div>
-
-<div class="callout question">为什么不能只看“MBIST 门数”评价一个方案？</div>
-
----
-
-# 常见误区：BIST 会自动解决测试与诊断
-
-<div class="misconception">
-  <strong>常见误解：</strong>“逻辑和存储器都插入 BIST，所以测试问题已经解决。”
-</div>
-
-<div class="grid-2">
-  <div class="concept"><h3>BIST 负责</h3><p>片内生成激励、执行算法、比较响应并输出摘要。</p></div>
-  <div class="concept"><h3>仍需定义</h3><p>测试目标、故障模型、复位、时钟、诊断记录、修复策略和质量判据。</p></div>
-</div>
-
----
-
-# 第二课小结
-
-<div class="takeaways">
-  <li>顺序故障仿真用重放全部操作评价算法，但可达到 O(N²) 或更高。</li>
-  <li>RAMSES 把故障模型写成可共享的描述符和状态匹配。</li>
-  <li>TAGS 用模板扩展、仿真评价和剪枝生成候选测试。</li>
-  <li>MBIST 必须适配具体存储宏接口，并明确控制、序列、TPG、比较和诊断路径。</li>
-  <li>面积、测试时间和诊断能力必须共同优化。</li>
-</div>
-
----
-
-# 课堂练习 2：为 32 个 RAM 选择共享策略
-
-<div class="exit-card">
-  <h2>从算法到 MBIST 数据通路</h2>
-  <ol>
-    <li>哪些逻辑可以共享，哪些必须按 RAM 独立？</li>
-    <li>两个 RAM 的地址数和字长不同，如何比较测试时间？</li>
-    <li>若只保存第一个失败，是否足够支持 BIRA？</li>
-    <li>给出一种需要新增诊断模式的原因。</li>
-    <li>为一个小 RAM 计算某 March 算法的操作数和时钟预算。</li>
-  </ol>
-</div>
-
----
-
-# 从 BIST 失败到“能否修复”的问题
-
-<div class="callout question">MBIST 报了 FAIL，只说明至少一个读操作与期望不一致。要修复芯片，还缺少什么？</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>位置</h3><p>哪个地址、哪个 bit、哪个端口发生错误？</p></div>
-  <div class="concept"><h3>类型</h3><p>SAF、TF、耦合、保持或读破坏？</p></div>
-  <div class="concept"><h3>资源</h3><p>备用行、备用列或屏蔽是否足以覆盖整个故障集合？</p></div>
-</div>
+<div class="exit-card"><h2>给定一页 data、OOB、ECC 状态和坏块表变化</h2><ol><li>判断这次是 corrected、uncorrectable、标记异常还是协议错误。</li><li>计算 data-only 和 data+OOB 传输量。</li><li>为 read disturb 设计 aggressor/victim 测试矩阵。</li><li>说明 nandsim 或 nandpsu 能验证哪一层，不能验证哪一层。</li></ol></div>
 
 ---
 
@@ -1081,491 +509,291 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 # 第三节课 · 45 分钟
 
-## 一张故障位图能否换来一颗可出货的芯片？
+## 嵌入式 Flash：如何把高压、验证、修复和寿命放入 BIST？
 
-<p>从故障位置指示、冗余分析到 BIRA/BISR 与成品率。</p>
-
----
-
-# 案例 3：备用行只剩两行，这颗芯片还能救吗？
-
-<div class="storyboard">
-  <div class="story-card">
-    <span class="scene">失效分析与修复</span>
-    <blockquote>“这颗 die 的 SRAM 有 9 个错误单元，备用行列只剩两行一列。修不修？修完能通过吗？真的值得增加 BISR 面积吗？”</blockquote>
-    <p class="stakes">除修复算法外，还要说明修复后容量、残余错误、硬件面积和最终成品率。</p>
-  </div>
-  <div class="scene-facts">
-    <div class="scene-fact"><strong>输入</strong><span>失败地址、操作序号、读取值、备用资源结构。</span></div>
-    <div class="scene-fact"><strong>约束</strong><span>备用资源有限，BISR 自身也占面积并可能有缺陷。</span></div>
-    <div class="scene-fact"><strong>验证</strong><span>修复后仍需重测，确认映射正确且剩余故障可接受。</span></div>
-  </div>
-</div>
+<p>嵌入式 Flash 宏、片内 BIST、修复映射、耐久和保持。</p>
 
 ---
 
-# 本节分析步骤：从错误位图到修复后成品率
+# 案例 3：eFlash BIST 报告 FAIL，能否直接修复？
 
-<div class="lecture-roadmap">
-  <div>记录失败地址与响应</div>
-  <div>分析故障形状</div>
-  <div>分配备用资源</div>
-  <div>验证重映射</div>
-  <div>计算净收益</div>
-</div>
-
-<div class="exercise">
-  <h3>需要回答的问题</h3>
-  <p>怎样把一个逻辑失败地址变成可实现的备用资源分配，并证明修复率、残余错误和面积代价之间的关系？</p>
-</div>
+<div class="storyboard"><div class="story-card"><span class="scene">嵌入式 Flash BIST</span><blockquote>“BIST 在某个地址报告编程验证失败。故障可能来自单元、sense path、charge pump、测试时序、修复资源或耐久退化。”</blockquote><p class="stakes">必须把高压操作、busy/timeout、verify、失败地址、修复映射和重测分开记录。</p></div><div class="scene-facts"><div class="scene-fact"><strong>已知</strong><span>宏接口、地址范围、状态机、备用行/sector 和测试温度条件。</span></div><div class="scene-fact"><strong>未知</strong><span>失败是阵列、外围高压、比较器、控制器还是寿命退化。</span></div><div class="scene-fact"><strong>限制</strong><span>eFlash 的 BIST、margin read、repair fuse 和高压参数通常是宏/厂商特定。</span></div></div></div>
 
 ---
 
-# 故障位图比“有一个失败”更有信息
+# [1] 的 SRAM 基线与 Flash 的差异
 
-<table>
-<tr><th>地址</th><th>故障类型</th><th>空间关系</th><th>候选修复方向</th></tr>
-<tr><td>A</td><td>SAF</td><td>row 3</td><td>备用行 / 该列</td></tr>
-<tr><td>B</td><td>TF</td><td>row 3</td><td>与 A 共享行</td></tr>
-<tr><td>C</td><td>CFin</td><td>row 7, col 4</td><td>行或列</td></tr>
-<tr><td>D</td><td>DRF</td><td>整行</td><td>通常必须行修复</td></tr>
-</table>
+<table><tr><th>[1] 历史基线</th><th>Flash 新增条件</th></tr><tr><td>cell、decoder、read/write、March、诊断、BIRA/BISR</td><td>erase/program 高压、busy、verify、状态窗口、P/E 寿命</td></tr><tr><td>读写操作可直接组合</td><td>擦除和编程会改变介质状态，不能任意回退</td></tr><tr><td>行列备用资源</td><td>宏特定 spare row/sector、repair map 或 fuse/OTP</td></tr></table>
 
-<div class="callout">地址、类型与空间关系的组合决定资源是否“够用”，而不只是故障单元数量。</div>
-
-<span class="source">[1] 第 9 章，9.1–9.3 节，印刷页 517–525</span>
+<div class="callout">[1] 的 March 和 BISR 仍可作为抽象基线，但不能把 March C- 当成所有 Flash 的通用测试算法。</div>
 
 ---
 
-# 检测、诊断和修复回答不同问题
+# eFlash 的物理路径不止阵列
 
-<div class="compare">
-  <div class="compare-panel">
-    <h3>检测</h3>
-    <p>是否存在至少一个错误？</p>
-    <p>只需要 pass/fail。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>诊断</h3>
-    <p>错误发生在哪个地址、哪个操作、属于什么类型？</p>
-    <p>需要位置与响应模式。</p>
-  </div>
-</div>
-
-<div class="callout">修复必须同时满足：资源足够、映射可实现、修复后重测通过、最终产品符合容量/性能要求。</div>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/eflash-bist.svg" alt="嵌入式 Flash BIST 控制器、高压/时序、eFlash 阵列和修复映射"></figure><div class="readout"><h3>图示说明</h3><ul><li>控制器生成命令、地址和验证条件。</li><li>高压/时序模块产生 program/erase 脉冲。</li><li>阵列、sense amp、修复资源和状态寄存器共同决定结果。</li></ul><p>普通 SRAM MBIST 控制器不能直接接到 Flash 高压阵列。</p></div></div>
 
 ---
 
-# FSI 让 BIST 在失败时记录失败地址与响应
+# Flash BIST 的扩展操作四元组
 
-<div class="flow">
-  <div class="flow-step">March 序列</div>
-  <div class="flow-step">检测失配</div>
-  <div class="flow-step">暂停/记录地址</div>
-  <div class="flow-step">记录操作与期望值</div>
-  <div class="flow-step">继续或卸载</div>
-</div>
+<div class="formula"><span class="formula-label">Flash BIST 操作</span>OP = (mode, address, data, HV/time/status)</div>
 
-<div class="definition-box">
-  <span class="term">Fault Status Indicator</span>
-  <strong>把失败位置和错误 syndrome 串行输出</strong>
-  <p>FSI 记录失败地址、session 编号和输出 syndrome；期望响应由当前测试命令和算法推导。</p>
-</div>
-
-<span class="source">[1] 9.1–9.3 节，印刷页 517–525</span>
+<div class="grid-3"><div class="concept"><h3>mode</h3><p>erase、program、verify、margin read、read。</p></div><div class="concept"><h3>HV/time</h3><p>高压路径、脉冲、等待、稳定时间和超时。</p></div><div class="concept"><h3>status</h3><p>busy、pass/fail、失败地址、错误位和修复状态。</p></div></div>
 
 ---
 
-# March signature 用读操作编码故障行为
+# eFlash BIST 状态机
 
-<div class="bitstream">
-  <span class="label">operations</span>E0 E1 E2 E3 E4 E5 E6 E7 E8<br>
-  <span class="label">fault-free</span>0  0  0  0  0  0  0  0  0<br>
-  <span class="label">CFin3</span>0  0  0  <span class="fault-bit">1</span> 0  <span class="fault-bit">1</span> 0  0  0<br>
-  <span class="label">signature</span>000101000
-</div>
+<div class="flow"><div class="flow-step">init / reset</div><div class="flow-step">erase</div><div class="flow-step">erase verify</div><div class="flow-step">program pattern</div><div class="flow-step">program verify</div><div class="flow-step">log / repair</div><div class="flow-step">retest</div></div>
 
-<div class="callout">同一失败位流在不同 March 序列下含义不同，因此签名必须与算法和操作编号一起保存。</div>
-
-<span class="source">[1] 9.4 节，表 9.2，印刷页 524–528</span>
+<div class="callout warning">每个状态都要定义完成、失败、超时、复位和掉电路径；不能只画一条 pass/fail 箭头。</div>
 
 ---
 
-# 可诊断率描述“故障类型能否被区分”
+# Program Verify 与 Erase Verify
 
-<div class="formula">
-  <span class="formula-label">Diagnosability ratio</span>
-  DR = 可区分故障类型数 / 可检测故障类型总数
-</div>
+<div class="compare"><div class="compare-panel"><h3>Program verify</h3><p>在编程完成后读取目标状态，记录失败地址、期望状态、实际状态和错误位。</p></div><div class="compare-panel highlight"><h3>Erase verify</h3><p>擦除后执行 blank/状态窗口检查；具体擦除值、参考窗口和错误位按宏规格。</p></div></div>
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>[1] 的说明性例子</h3>
-    <p>某算法可区分 10 类、可检测 27 类，则 DR≈37%。</p>
-  </div>
-  <div class="concept">
-    <h3>解释边界</h3>
-    <p>DR 提高不等于每个失败 cell 都能唯一定位；多个实例仍可能共享同一 signature。</p>
-  </div>
-</div>
-
-<span class="source">[1] 9.4 节，图 9.10，印刷页 526–528</span>
+<div class="callout">读回正确不能替代高压脉冲、busy 完成、温度条件和后续保持/耐久。</div>
 
 ---
 
-# 精确耦合诊断需要地址方向
+# Margin Read 是宏特定的扩展
 
-<div class="grid-3">
-  <div class="concept"><h3>攻击者地址 A</h3><p>触发错误的单元位置。</p></div>
-  <div class="concept"><h3>受害者地址 V</h3><p>被影响的单元位置。</p></div>
-  <div class="concept"><h3>关系</h3><p>A&lt;V、A&gt;V、同行、同列或特定距离，改变故障类型和修复策略。</p></div>
-</div>
+<div class="grid-2"><div class="concept"><h3>可能用途</h3><p>改变参考或感测窗口，观察弱编程/弱擦除单元的裕量。</p></div><div class="concept"><h3>必须核验</h3><p>接口是否公开、阈值如何定义、是否可重复、是否会影响介质状态。</p></div></div>
 
-<div class="callout warning">只知道“存在耦合”不足以决定备用资源；错误位图的空间关系必须参与。</div>
-
-<div class="callout question">若两个故障来自同一行，行修复通常比两个列修复更节省吗？不一定，仍取决于备用资源数量和故障分布。</div>
+<div class="callout warning">没有宏规格或厂商资料时，不能编造 margin read 电压、阈值或通过条件。</div>
 
 ---
 
-# 冗余资源有不同粒度
+# 数据背景和地址顺序仍然重要，但含义已改变
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>备用行</h3>
-    <p>可替换整行；适合整行失效或共享同行的多个故障，但会消耗较大的修复粒度。</p>
-  </div>
-  <div class="concept">
-    <h3>备用列与列组</h3>
-    <p>可替换一个列组或按行段分割的局部列；粒度细但地址存储和控制复杂度增加。</p>
-  </div>
-</div>
-
-<div class="callout">修复不是简单数坏点；资源形状和故障形状必须匹配。</div>
-
-<div class="figure-explainer compact">
-  <figure>
-    <img src="assets/ch06/repair-bitmap.svg" alt="共享行、共享列、正交故障和备用行列修复位图">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>共享同一行的多个故障可能触发“必须行修复”。</li>
-      <li>共享同一列的故障可能触发“必须列修复”。</li>
-      <li>没有共享关系的正交故障可灵活分配。</li>
-    </ul>
-  </div>
-</div>
+<div class="grid-3"><div class="concept"><h3>全状态</h3><p>检查擦除值、编程值和回读窗口。</p></div><div class="concept"><h3>地址相关</h3><p>暴露译码、字线/位线和 sector/page 边界。</p></div><div class="concept"><h3>历史相关</h3><p>把 P/E 次数、前一状态、等待时间和温度纳入条件。</p></div></div>
 
 ---
 
-# 冗余分析是一个资源分配问题
+# 失败记录字段
 
-<div class="formula">
-  <span class="formula-label">基本形式</span>
-  给定 M×N 阵列、r 个备用行、c 个备用列和故障集合 F，是否存在覆盖全部故障的分配？
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>行分配</h3><p>选择一行，覆盖该行所有故障。</p></div>
-  <div class="concept"><h3>列分配</h3><p>选择一列或列段，覆盖该列内故障。</p></div>
-  <div class="concept"><h3>资源限制</h3><p>每个备用资源通常只能使用一次。</p></div>
-</div>
+<table><tr><th>字段</th><th>示例</th></tr><tr><td>位置</td><td>宏、row/sector、地址、bit</td></tr><tr><td>操作</td><td>erase/program/verify/margin</td></tr><tr><td>状态</td><td>busy、timeout、pass/fail、错误位</td></tr><tr><td>条件</td><td>温度、电压、脉冲、等待、P/E cycle</td></tr><tr><td>后续</td><td>重试、修复、重映射、重测、拒绝</td></tr></table>
 
 ---
 
-# 先用上界与必要条件排除明显不可修复
+# ECC 和 BIST 比较的对象必须先写清
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>正交故障</h3>
-    <p>若大量故障彼此不共享行或列，每个至少消耗一个备用资源。</p>
-  </div>
-  <div class="concept">
-    <h3>资源饱和</h3>
-    <p>当备用列耗尽时，剩余故障只能由行覆盖；备用行耗尽同理。</p>
-  </div>
-</div>
+<div class="grid-3"><div class="concept"><h3>raw</h3><p>原始感测或未纠正数据，可能不可由系统直接访问。</p></div><div class="concept"><h3>corrected</h3><p>ECC 修正后的数据，仍需记录 corrected count/syndrome。</p></div><div class="concept"><h3>uncorrectable</h3><p>超出 ECC 能力或控制器判定失败的状态。</p></div></div>
 
-<div class="formula">
-  <span class="formula-label">概念性条件示例</span>
-  F<sub>⊥</sub> &gt; r<sub>a</sub> + c<sub>a</sub> ⇒ 当前剩余资源不足以覆盖全部正交故障
-</div>
-
-<p>这不等于修复算法完整，只提供一个保守的提前失败判据。</p>
-
-<span class="source">[1] 9.5.1 节，印刷页 529–531</span>
+<div class="callout">比较器比较 raw、corrected、syndrome 还是 uncorrectable，必须写进 BIST 规格。</div>
 
 ---
 
-# ESP 用行/列枢轴识别“必须修复”的共享关系
+# Flash 修复资源的粒度取决于宏
 
-<div class="flow">
-  <div class="flow-step">按地址收故障</div>
-  <div class="flow-step">匹配行/列枢轴</div>
-  <div class="flow-step">标记 essential</div>
-  <div class="flow-step">消耗备用资源</div>
-  <div class="flow-step">处理正交故障</div>
-</div>
-
-<div class="callout">“第二个同故障触发行/列 essential”是一种阈值思想；实际阈值和资源规则由设计约束决定。</div>
-
-<span class="source">[1] 9.5.2 节，印刷页 531–534</span>
+<table><tr><th>资源</th><th>可能作用</th><th>限制</th></tr><tr><td>spare row</td><td>替换一组行</td><td>大粒度、容量/地址映射变化</td></tr><tr><td>spare sector/block</td><td>屏蔽或替换坏区域</td><td>管理和重映射复杂</td></tr><tr><td>fuse/OTP map</td><td>保存永久修复映射</td><td>一次性、验证和安全边界</td></tr></table>
 
 ---
 
-# ESP 手算：从故障坐标到备用资源
+# BIRA/BISR 如何迁移到 Flash
 
-<div class="worked-box">
-  <div class="worked-step"><b>1</b><p><strong>输入</strong> (1,0)、(1,6)、(2,4)、(3,4)、(5,1)、(5,2)、(5,4)、(5,6)、(5,7)、(7,3)。</p></div>
-  <div class="worked-step"><b>2</b><p><strong>共享关系</strong> row 1、row 5、col 4 多次出现。</p></div>
-  <div class="worked-step"><b>3</b><p><strong>分配</strong> 行 1、行 5 与列 4 先用备用资源覆盖。</p></div>
-  <div class="worked-step"><b>4</b><p><strong>剩余</strong> 正交故障 (7,3) 再选择一行或一列资源。</p></div>
-</div>
+<div class="flow"><div class="flow-step">BIST 发现失败</div><div class="flow-step">记录地址/状态</div><div class="flow-step">BIRA 分配资源</div><div class="flow-step">BISR 保存/启用映射</div><div class="flow-step">修复后重测</div></div>
 
-<div class="callout warning">这是教材说明性例子，不是任何产品的故障位图。</div>
-
-<span class="source">[1] 9.5.2 节，例 9.1，印刷页 531–534</span>
+<div class="callout warning">BIRA 分配成功不是最终通过；正常模式地址重映射、备用资源和修复后完整流程都要验证。</div>
 
 ---
 
-# 修复流程要把 must-repair 与 final-repair 分开
+# Flash 故障分配可以表示为二部图
 
-<div class="compare">
-  <div class="compare-panel">
-    <h3>Must-repair</h3>
-    <p>某些故障形状迫使必须使用某一类备用资源；先处理，否则后续分配可能失败。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>Final-repair</h3>
-    <p>在剩余资源上处理正交或可灵活分配的故障，目标尽量覆盖更多故障。</p>
-  </div>
-</div>
+<div class="grid-2"><div class="concept"><h3>左侧</h3><p>失败实例：row、sector、page、bit 或宏区域。</p></div><div class="concept"><h3>右侧</h3><p>备用资源：row、sector、repair entry 或屏蔽位。</p></div></div>
 
-<div class="callout">最优修复问题具有组合复杂性，规模增大后常需启发式、分支限界或结构约束。</div>
+<div class="formula">存在边 = 该备用资源能覆盖该失败实例；求覆盖全部失败的资源匹配</div>
 
 ---
 
-# 备用资源本身也可能有缺陷
+# 手算 3：备用资源是否足够？
 
-<div class="grid-3">
-  <div class="concept"><h3>先测备用</h3><p>在分配前验证备用行、备用列和相关访问逻辑可用。</p></div>
-  <div class="concept"><h3>再测主阵列</h3><p>收集主阵列故障位图，避免把备用资源故障误当成主阵列故障。</p></div>
-  <div class="concept"><h3>最后再验证</h3><p>分配后重新访问映射地址，确认重定向、隔离和剩余容量符合预期。</p></div>
-</div>
-
-<div class="callout warning">“存在备用资源”不等于“备用资源可用”；修复率必须建立在备用资源和 BISR 控制逻辑也可测试的前提上。</div>
-
-<span class="source">[1] 9.6.1–9.6.2 节，印刷页 537–541</span>
+<div class="worked-box"><div class="worked-step"><b>1</b><p>故障实例：F1/F2 同一 row，F3 独立 sector，F4 与 F3 共享 sector。</p></div><div class="worked-step"><b>2</b><p>资源：2 个 spare row、1 个 spare sector。</p></div><div class="worked-step"><b>3</b><p>分配 row→F1/F2，sector→F3/F4，得到一组可行覆盖。</p></div><div class="worked-step"><b>4</b><p>如果 F3/F4 不能共享 sector，资源就不足；坏点数量本身不能决定答案。</p></div></div>
 
 ---
 
-# 列组和分段让备用资源更细，但不是免费
+# 映射与再验证
 
-<div class="grid-3">
-  <div class="concept"><h3>列组</h3><p>把若干列作为一个可替换单元，降低控制成本。</p></div>
-  <div class="concept"><h3>分段</h3><p>按行地址高位把列组拆成局部段，提高局部修复精度。</p></div>
-  <div class="concept"><h3>代价</h3><p>增加地址存储、比较逻辑、布线与验证复杂度。</p></div>
-</div>
-
-<span class="source">[1] 9.6.1–9.6.2 节，印刷页 537–541</span>
+<div class="grid-3"><div class="concept"><h3>地址访问</h3><p>访问原故障地址是否真正命中备用资源？</p></div><div class="concept"><h3>资源测试</h3><p>备用 row/sector、映射寄存器和控制逻辑自身是否可用？</p></div><div class="concept"><h3>完整重测</h3><p>program/erase/verify、ECC/状态和容量约束是否仍满足？</p></div></div>
 
 ---
 
-# BISR 是包含 BIST 与 BIRA 的自修复系统
+# 修复率不等于最终良率
 
-<div class="grid-3">
-  <div class="concept">
-    <h3>BIST</h3>
-    <p>测试备用资源与主阵列；发现失败时暂停当前 March 流程并输出失败信息。</p>
-  </div>
-  <div class="concept">
-    <h3>BIRA</h3>
-    <p>执行冗余分配、保存地址映射，并在正常模式下做地址比较与访问重映射。</p>
-  </div>
-  <div class="concept">
-    <h3>CNT</h3>
-    <p>分配完成后允许 BIST 继续当前测试，而不是等整颗主阵列测试结束才处理故障。</p>
-  </div>
-</div>
+<div class="formula"><span class="formula-label">历史基线定义</span>RR = 成功修复的坏存储块数 / 全部坏存储块数</div>
 
-<div class="figure-explainer compact">
-  <figure>
-    <img src="assets/ch06/bisr-flow.svg" alt="BISR 从备用资源测试、主阵列测试、BIRA、地址重映射到再验证">
-  </figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>先确认备用资源自身可用。</li>
-      <li>主阵列测试中发现故障即交给 BIRA。</li>
-      <li>BIRA 分配后用 CNT 恢复测试。</li>
-      <li>正常模式继续由 BIRA 比较地址并重映射。</li>
-    </ul>
-  </div>
-</div>
-
-<span class="source">[1] 9.6.1–9.6.2 节，图 9.17–9.19，印刷页 537–541</span>
+<div class="callout warning">RR 是修复能力指标，不等于 Flash 寿命、最终产品良率或系统可靠性。</div>
 
 ---
 
-# BISR 上电流程与硬修复流程不同
+# [1] 成品率公式只作历史抽象基线
 
-<div class="grid-2">
-  <div class="concept">
-    <h3>Soft repair</h3>
-    <p>每次上电执行测试、BIRA 与地址重映射，可适应老化或现场故障。</p>
-  </div>
-  <div class="concept">
-    <h3>Hard / laser repair</h3>
-    <p>在制造后一次性写入熔丝或永久配置，后续运行时只读取已有映射。</p>
-  </div>
-</div>
+<div class="formula">Y<sub>m</sub>=exp(−A<sub>m</sub>D<sub>m</sub>)</div><div class="formula">Y′<sub>m</sub>=Y<sub>m</sub>+(1−Y<sub>m</sub>)RR</div><div class="formula">Y<sub>mbisr</sub>=[Y<sub>m</sub>+(1−Y<sub>m</sub>)RR]Y<sub>bisr</sub></div>
 
-<div class="callout warning">软修复增加启动时间和片上测试逻辑，不能无条件视为比硬修复更好。</div>
+<p>这些公式依赖 Poisson 缺陷、独立模块和简化面积假设；不能由一次 Flash 试验反推。</p>
 
 ---
 
-# 修复率的分母是“坏存储块”
+# Endurance：按物理 block/sector 记录 P/E cycles
 
-<div class="formula">
-  <span class="formula-label">Repair rate</span>
-  RR = 成功修复的坏存储块数 / 全部坏存储块数
-</div>
+<table><tr><th>记录项</th><th>必须说明</th></tr><tr><td>粒度</td><td>哪个 physical block/sector</td></tr><tr><td>pattern</td><td>数据背景、顺序、verify</td></tr><tr><td>环境</td><td>温度、电压、频率、等待</td></tr><tr><td>失败判据</td><td>ECC、读回、timeout、margin、不可纠正</td></tr></table>
 
-<div class="grid-3">
-  <div class="concept"><h3>RR = 1</h3><p>所有坏块都能修复，但不表示芯片总成品率为 1。</p></div>
-  <div class="concept"><h3>RR = 0</h3><p>所有坏块都无法修复，成品率由基础良率决定。</p></div>
-  <div class="concept"><h3>边界</h3><p>修复后仍须满足容量、速度、功耗和可靠性约束。</p></div>
-</div>
-
-<span class="source">[1] 9.6.6 节，印刷页 548–551</span>
+<div class="callout">不要写“整颗芯片写了 N 次”而不说明物理擦除单位和循环策略。</div>
 
 ---
 
-# 基础存储良率与面积—缺陷模型
+# Endurance 循环
 
-<div class="formula">
-  <span class="formula-label">Poisson model</span>
-  Y<sub>m</sub> = exp(−A<sub>m</sub>D<sub>m</sub>)
-</div>
-
-<div class="grid-3">
-  <div class="metric"><h3>A<sub>m</sub></h3><strong>面积</strong><p>存储阵列面积。</p></div>
-  <div class="metric"><h3>D<sub>m</sub></h3><strong>缺陷密度</strong><p>单位面积平均致命缺陷数。</p></div>
-  <div class="metric"><h3>Y<sub>m</sub></h3><strong>良率</strong><p>无缺陷存储阵列比例。</p></div>
-</div>
-
-<div class="callout warning">Poisson 模型是简化；缺陷聚类和系统性缺陷会改变良率曲线。</div>
-
-<span class="source">[1] 9.6.6 节，印刷页 548–551</span>
+<div class="flow"><div class="flow-step">erase</div><div class="flow-step">erase verify</div><div class="flow-step">program pattern</div><div class="flow-step">program verify</div><div class="flow-step">read/ECC</div><div class="flow-step">记录 cycle 与错误</div></div>
 
 ---
 
-# 修复后存储良率
+# Retention、Endurance 与 Disturb 分开测试
 
-<div class="formula">
-  <span class="formula-label">Repaired memory yield</span>
-  Y′<sub>m</sub> = Y<sub>m</sub> + (1 − Y<sub>m</sub>) · RR
-</div>
-
-<div class="grid-2">
-  <div class="concept"><h3>第一项</h3><p>原本无缺陷、直接通过的存储块。</p></div>
-  <div class="concept"><h3>第二项</h3><p>原本有缺陷但被成功修复的存储块。</p></div>
-</div>
-
-<p>这个式子只描述“存储阵列部分”，还没有扣除 BISR 逻辑本身的面积极和缺陷。</p>
+<div class="grid-3"><div class="concept"><h3>Endurance</h3><p>P/E 循环增加后，错误和失败如何增长？</p></div><div class="concept"><h3>Retention</h3><p>停止操作后，在规定温度/时间读取是否保持？</p></div><div class="concept"><h3>Disturb</h3><p>读或编程邻近对象后，受害对象是否改变？</p></div></div>
 
 ---
 
-# 加入 BISR 后的总成品率
+# 可靠性统计
 
-<div class="formula">
-  <span class="formula-label">简化独立模块模型</span>
-  Y<sub>mbisr</sub> = [Y<sub>m</sub> + (1−Y<sub>m</sub>)RR] · Y<sub>bisr</sub>
-</div>
+<div class="formula">F(n)=failed population / tested population；S(n)=1−F(n)</div>
+<div class="formula">可选 Weibull：F(n)=1−exp[−(n/η)<sup>β</sup>]</div>
 
-<div class="formula">
-  <span class="formula-label">BISR 逻辑良率</span>
-  Y<sub>bisr</sub> = exp(−A<sub>l</sub>D<sub>l</sub>)
-</div>
-
-<div class="callout warning">修复带来收益，但 BISR 逻辑也有面积和缺陷代价；最终必须比较乘积后的净成品率。</div>
-
-<span class="source">[1] 9.6.6 节，印刷页 548–551</span>
+<div class="callout warning">Weibull 参数需要足够样本、固定失效判据和删失处理；不能凭一个失败样本声称寿命参数。</div>
 
 ---
 
-# 手算 4：收益何时超过 BISR 面积代价？
+# 手算 4：周期失败比例与删失
 
-<div class="worked-box">
-  <div class="worked-step"><b>1</b><p><strong>假设</strong> Y<sub>m</sub>=0.70，RR=0.80，Y<sub>bisr</sub>=0.99。</p></div>
-  <div class="worked-step"><b>2</b><p><strong>修复存储部分</strong> 0.70 + 0.30×0.80 = 0.94。</p></div>
-  <div class="worked-step"><b>3</b><p><strong>乘以 BISR 良率</strong> 0.94×0.99 = 0.9306。</p></div>
-  <div class="worked-step"><b>4</b><p><strong>比较</strong> 修复后约 93.1%，未修复约 70%×0.99 = 69.3%；在该假设下净收益明显为正。</p></div>
-</div>
-
-<div class="callout warning">0.70、0.80、0.99 是教学假设，不是教材或实际产品的固定参数。</div>
+<div class="worked-box"><div class="worked-step"><b>1</b><p>测试 100 个 physical blocks，到 10k cycles 有 2 个失败，F(10k)=2/100=2%。</p></div><div class="worked-step"><b>2</b><p>其余 98 个仍通过，是右删失样本，不是“已经证明寿命超过10k”。</p></div><div class="worked-step"><b>3</b><p>若判据改为 uncorrectable page，F(n) 会与 raw bit error 判据不同。</p></div><div class="worked-step"><b>4</b><p>报告必须同时给样本量、温度、pattern 和失败定义。</p></div></div>
 
 ---
 
-# 修复完成后仍要验证
+# Flash BIST 的硬件成本
 
-<div class="grid-3">
-  <div class="concept"><h3>地址映射验证</h3><p>访问被替换地址时，比较器是否真正选中备用资源？</p></div>
-  <div class="concept"><h3>剩余故障验证</h3><p>未覆盖故障是否被屏蔽、降级或误判为通过？</p></div>
-  <div class="concept"><h3>资源故障验证</h3><p>备用行/列和 BISR 逻辑自身是否通过测试？</p></div>
-</div>
+<div class="grid-3"><div class="metric"><strong>HV</strong><p>charge pump、开关、隔离和脉冲控制。</p></div><div class="metric"><strong>诊断</strong><p>失败地址、状态、ECC/syndrome 和日志存储。</p></div><div class="metric"><strong>安全</strong><p>busy、timeout、掉电、复位和测试模式锁定。</p></div></div>
 
-<div class="callout">“修复算法返回成功”不能代替修复后重测；还必须确认容量、速度和功耗约束。</div>
-
-<span class="source">[1] 第 9 章，印刷页 537–551</span>
+<div class="callout">共享控制器可以省面积，但接口适配、序列时间、诊断带宽和高压安全边界会增加。</div>
 
 ---
 
-# 本章小结：冗余修复
+# Vendor-specific 边界
 
-<div class="takeaways">
-  <li>故障位图必须包含地址、操作与类型信息，才能支持修复。</li>
-  <li>共享行/列故障与正交故障需要不同资源策略。</li>
-  <li>BIRA 执行分配，BISR 在正常模式重映射地址，二者职责不同。</li>
-  <li>修复率只统计坏块修复成功比例，不等于最终成品率。</li>
-  <li>BISR 自身面积、逻辑良率与备用资源故障都必须计入收益分析。</li>
-</div>
+<div class="grid-2"><div class="concept"><h3>必须查规格</h3><p>margin read、repair fuse、编程脉冲、错误位、地址映射和启动时序。</p></div><div class="concept"><h3>资料不足时</h3><p>写“待核验”，不编造电压、阈值、寄存器或修复算法。</p></div></div>
 
 ---
 
-# 课堂练习 3：两行一列是否足够？
+# 公开项目如何落位？
 
-<div class="exit-card">
-  <h2>从故障位图到可检查的修复方案</h2>
-  <ol>
-    <li>三个故障共享一行、两个共享一列，应优先识别哪些 essential 关系？</li>
-    <li>若剩余正交故障数量超过备用资源，最早可以停止搜索的条件是什么？</li>
-    <li>说明一个 BIRA 成功但重测失败的场景。</li>
-    <li>给定 Y<sub>m</sub>=0.6、RR=0.75、Y<sub>bisr</sub>=0.98，计算简化模型下的 Y<sub>mbisr</sub>。</li>
-    <li>为什么不能把修复率 RR 直接写成芯片最终良率？</li>
-  </ol>
-</div>
+<div class="figure-explainer compact"><figure><img src="assets/ch06/flash-open-source-cases.svg" alt="四个公开 Flash 项目处在协议、模拟器、控制器和 FTL 层"></figure><div class="readout"><h3>证据层级</h3><ul><li>OpenFlash/NORbert：SPI NOR 协议和主机路径。</li><li>nandsim/nandpsu：raw NAND 软件/控制器层。</li><li>Cosmos OpenSSD：NAND 控制器、FTL 和平台层。</li></ul><p>没有一个项目可直接证明厂商 eFlash BIST、物理耐久或量产良率。</p></div></div>
 
 ---
 
-# 全章综合：测试、诊断和修复必须共用同一套地址与故障语义
+# 常见误解
 
-<div class="figure-wide compact">
-  <img src="assets/ch06/ram-fault-map.svg" alt="RAM 故障模型、诊断和修复共用同一语义">
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>测试算法</h3><p>制造故障激活条件并观察错误值。</p></div>
-  <div class="concept"><h3>诊断记录</h3><p>保存地址、操作和 syndrome，用于给出候选故障位置。</p></div>
-  <div class="concept"><h3>修复方案</h3><p>把故障关系映射为备用资源和最终良率。</p></div>
-</div>
-
-<span class="source">[1] 第 8、9 章，印刷页 461–556</span>
+<div class="misconception"><strong>“March C- 是 Flash 通用算法。”</strong> Flash 需要擦除/编程/验证和寿命条件。</div><div class="misconception"><strong>“BIST PASS 就没有缺陷。”</strong> 只能在指定模型、条件和观察层级下通过。</div><div class="misconception"><strong>“ECC corrected 就没有错误。”</strong> corrected 说明发生过可纠正错误。</div><div class="misconception"><strong>“修复成功就是最终良率。”</strong> 还要检查映射、重测、BISR 自身和产品约束。</div>
 
 ---
 
-# 参考文献
+# 课堂练习 3：写一份 eFlash 纸面测试规格
 
-[1] L.-T. Wang, C.-W. Wu, and X. Wen, Eds., *VLSI Test Principles and Architectures: Design for Testability*. San Francisco, CA, USA: Morgan Kaufmann, 2006.
+<div class="exit-card"><h2>不填写未核验的宏参数</h2><ol><li>画出 erase/program/verify 状态机。</li><li>列出失败地址、状态、温度、脉冲和重试字段。</li><li>给出 spare row/sector 的匹配分配。</li><li>分别写 P/E、retention 和 disturb 的判据。</li><li>把“已知、假设、待核验”分栏。</li></ol></div>
 
-<p class="small">本章的 RAM 模型、March 算法、RAMSES/TAGS、MBIST、FSI、诊断签名、ESP、BIRA/BISR 与成品率公式均依据 [1] 第 8、9 章；章节中的教学数值均明确标为推导或假设。</p>
+---
+
+# 补充例题：SPI NOR 失败记录如何分层
+
+<table><tr><th>记录</th><th>现象</th><th>优先解释</th></tr><tr><td>WEL=0</td><td>program/erase 未改变数据</td><td>写使能、保护或命令路径</td></tr><tr><td>WIP 超时</td><td>忙状态长期不清零</td><td>供电、高压、介质或控制器超时</td></tr><tr><td>WIP=0 但回读失配</td><td>部分字节/位错误</td><td>地址边界、传输、介质或 verify 条件</td></tr><tr><td>多次读值变化</td><td>同一地址不稳定</td><td>时序、供电、温度或介质可靠性</td></tr></table>
+
+<div class="callout">状态寄存器把“命令没有被接受”和“介质已经接受但结果不对”分开，是 Flash 诊断的第一层。</div>
+
+---
+
+# 补充例题：SPI NOR 的页边界测试
+
+<div class="worked-box"><div class="worked-step"><b>1</b><p>选取页末地址 P−2、P−1、P、P+1 四个位置。</p></div><div class="worked-step"><b>2</b><p>分别做单页 program、跨边界 program 和分两页 program。</p></div><div class="worked-step"><b>3</b><p>比较期望数据、实际数据、状态寄存器和地址偏移。</p></div><div class="worked-step"><b>4</b><p>跨边界行为若未在手册中定义，只记录为待核验，不归因于 cell。</p></div></div>
+
+---
+
+# 补充例题：raw NAND 的一页完整记录
+
+<table><tr><th>字段</th><th>教学记录</th><th>解释</th></tr><tr><td>page</td><td>block 17, page 23</td><td>物理位置</td></tr><tr><td>data</td><td>CRC match</td><td>用户数据比较通过</td></tr><tr><td>OOB</td><td>ECC bytes / marker</td><td>必须按控制器布局解释</td></tr><tr><td>ECC</td><td>corrected=3</td><td>存在可纠正原始错误</td></tr><tr><td>BBT</td><td>unchanged</td><td>不能由一次 corrected 自动标坏块</td></tr></table>
+
+<div class="callout warning">这条记录不能写成“页面无错误”；更准确的结论是“在本次条件下数据可纠正并读回成功，原始错误数为控制器报告值”。</div>
+
+---
+
+# 补充例题：read disturb 如何设计对照组
+
+<div class="grid-2"><div class="concept"><h3>攻击组</h3><p>固定 aggressor 页和读取次数，重复读同一 block；周期性读取 victim 页的 data/OOB/ECC。</p></div><div class="concept"><h3>对照组</h3><p>相同温度、电压和时间，但不执行重复读取；比较 ΔRBER、corrected count 和 UER。</p></div></div>
+
+<div class="formula">ΔRBER = RBER<sub>attack</sub> − RBER<sub>control</sub></div>
+
+---
+
+# 补充例题：NAND 的错误分类不能只看 data compare
+
+<div class="flow"><div class="flow-step">data compare</div><div class="flow-step">OOB/marker</div><div class="flow-step">ECC corrected/failed</div><div class="flow-step">R/B/status</div><div class="flow-step">BBT policy</div></div>
+
+<p>例如 data compare 通过、ECC corrected 增长、OOB 标记未变：当前页可用，但需要进入可靠性趋势记录；data compare 失败且 ECC uncorrectable：需要重试、迁移或坏块策略。</p>
+
+---
+
+# 补充例题：eFlash BIST 失败的四个候选层
+
+<table><tr><th>层</th><th>可观察字段</th><th>下一项验证</th></tr><tr><td>命令/状态机</td><td>busy、timeout、abort</td><td>复位、重试、状态序列</td></tr><tr><td>高压路径</td><td>脉冲完成、pump ready</td><td>宏规格和电源条件</td></tr><tr><td>阵列/sense</td><td>失败地址、verify margin</td><td>重复验证和邻近地址</td></tr><tr><td>修复资源</td><td>map、备用行/sector</td><td>重映射后完整重测</td></tr></table>
+
+---
+
+# 补充例题：Flash 修复分配的必要条件
+
+<div class="formula"><span class="formula-label">二部图覆盖</span>每个失败实例至少连接一个可用 spare；每个 spare 的使用次数不超过宏限制。</div>
+
+<div class="callout">必要条件通过不等于完整分配存在。还要检查资源粒度、映射编码、备用资源自身故障和修复后访问路径。</div>
+
+---
+
+# 补充例题：P/E、保持和扰动的样本表
+
+<table><tr><th>样本组</th><th>应力</th><th>判据</th><th>报告字段</th></tr><tr><td>A</td><td>P/E cycles</td><td>verify/ECC/timeout</td><td>physical block、cycle</td></tr><tr><td>B</td><td>retention</td><td>规定时间后读回</td><td>温度、等待时间</td></tr><tr><td>C</td><td>read disturb</td><td>victim RBER/ECC</td><td>aggressor count</td></tr><tr><td>D</td><td>program disturb</td><td>邻页变化</td><td>wordline/页关系</td></tr></table>
+
+<div class="callout warning">四组试验不能合并成一个“可靠性通过”数字；每组的物理应力和失败判据不同。</div>
+
+---
+
+# 补充例题：公开项目的证据等级
+
+<div class="grid-3"><div class="concept"><h3>协议层</h3><p>OpenFlash、NORbert：命令、状态、读写和仿真边界。</p></div><div class="concept"><h3>软件/控制器层</h3><p>nandsim、nandpsu：几何、MTD、驱动、erase/write/read-back。</p></div><div class="concept"><h3>平台层</h3><p>Cosmos OpenSSD：NAND 控制器、FTL、固件和 RTL 分层。</p></div></div>
+
+<div class="callout">没有这些项目能直接证明某颗嵌入式 Flash 的高压参数、P/E 寿命、保持或量产良率。</div>
+
+---
+
+<!-- _class: dense -->
+
+# 三个 Flash 案例的对照
+
+<table><tr><th>案例</th><th>单位</th><th>主要状态</th><th>主要观测</th><th>不能直接推出</th></tr><tr><td>SPI NOR</td><td>page/sector/block</td><td>WEL/WIP/protection</td><td>命令、状态、回读</td><td>endurance/retention</td></tr><tr><td>raw NAND</td><td>page+OOB/block</td><td>ECC/BBT/R-B</td><td>raw/corrected/OOB/错误率</td><td>cell 根因/寿命</td></tr><tr><td>eFlash</td><td>宏/row/sector</td><td>HV/busy/verify/repair</td><td>失败地址、映射、重测</td><td>未公开宏接口行为</td></tr></table>
+
+---
+
+# 章末检查清单
+
+<ul class="takeaways"><li>program、erase、verify、read 和 ECC 状态是否分开记录？</li><li>page、OOB、block、坏块、spare 资源的粒度是否明确？</li><li>corrected、uncorrectable、timeout 和物理失败是否分开？</li><li>每个数字是否绑定器件、条件、样本和判据？</li><li>开源项目的层级和不能证明的内容是否写清？</li></ul>
+
+---
+
+# 综合纸面任务与参考
+
+<div class="exit-card"><h2>为一个未指定型号的 Flash 选择测试层级</h2><ol><li>选择 SPI NOR、raw NAND 或 eFlash，并说明依据。</li><li>列出操作状态、数据字段、失败分类和验证顺序。</li><li>给出一项可用的公开开源案例，并说明它不能证明什么。</li><li>分别写出 program/erase、ECC/坏块、repair/endurance 的待核验项。</li></ol></div>
+
+<div class="small two-column"><p>[1] L.-T. Wang, C.-W. Wu, and X. Wen, Eds., <em>VLSI Test Principles and Architectures: Design for Testability</em>. Morgan Kaufmann, 2006, Chapters 8–9. 历史基线。</p><p>[2] <a href="https://github.com/bobberdolle1/openflash">OpenFlash</a>，MIT License，SPI NOR 主机/模拟器路径。</p><p>[3] <a href="https://github.com/ArthurHeymans/NORbert">NORbert</a>，FPGA SPI NOR emulator。</p><p>[4] <a href="https://github.com/torvalds/linux/blob/master/drivers/mtd/nand/raw/nandsim.c">Linux nandsim</a>，raw NAND 软件模拟器。</p><p>[5] <a href="https://xilinx.github.io/embeddedsw.github.io/nandpsu/doc/html/api/xnandpsu__example_8c.html">AMD/Xilinx nandpsu</a>，erase/write/read-back compare 例程。</p><p>[6] <a href="https://github.com/Cosmos-OpenSSD/Cosmos-plus-OpenSSD">Cosmos+ OpenSSD</a>，NAND 控制器、FTL 和平台层。</p><p>[7] <a href="https://onfi.org/specs.html">ONFI specifications</a>，raw NAND 接口与参数页的公开标准入口。</p></div>
+
+<span class="source">[1] 为历史基线；[2]–[7] 为公开补充。开源项目通过不等于 Flash 芯片物理可靠性或量产签核。</span>
+
+---
+
+<span class="source">教材页码口径：[1] 第 8 章 461–509，第 9 章 517–551；当前补充访问日 2026-12-02。</span>
