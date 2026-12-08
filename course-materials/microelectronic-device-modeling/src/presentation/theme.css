@@ -44,6 +44,7 @@ th, td { padding: 9px 12px; border: 1px solid var(--line); text-align: left; }
 th { color: white; background: var(--accent-dark); }
 pre { padding: 16px 20px; background: var(--code); color: #eff7f8; font-size: 20px; }
 code { color: var(--accent-dark); background: var(--panel); }
+pre code { color: #eff7f8; background: transparent; }
 section.lead { justify-content: center; background: var(--accent-dark); color: #fff; }
 section.lead h1, section.lead h2 { color: #fff; }
 section.lead h1 { font-size: 58px; }
