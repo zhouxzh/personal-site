@@ -57,55 +57,6 @@ footer: '第 5 章 · 逻辑诊断'
 
 ---
 
-<!-- _class: dense -->
-
-# 三节课的共同分析步骤
-
-<div class="lesson-template">
-  <div><strong>1 · 工程问题 0–5′</strong><span>先提出生产或调试中的具体问题。</span></div>
-  <div><strong>2 · 概念 5–15′</strong><span>只引入解决该问题需要的对象、定义和图。</span></div>
-  <div><strong>3 · 机制 15–24′</strong><span>把一个算法拆成可以口头复述的状态转换。</span></div>
-  <div><strong>4 · 手算 24–34′</strong><span>用小型响应表、位流或候选表走完一次。</span></div>
-  <div><strong>5 · 边界 34–40′</strong><span>说明方法何时失效，以及报告不能证明什么。</span></div>
-  <div><strong>6 · 课堂练习 40–45′</strong><span>完成一道拓展练习，并留下下一节的问题。</span></div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">课堂节奏</span>
-  每节以一个工程问题、一张核心图、一次手算和一个可检查结论组织
-</div>
-
----
-
-# 一张图看懂本章三节课
-
-<div class="flow">
-  <div class="flow-step">失败响应</div>
-  <div class="flow-step">候选生成</div>
-  <div class="flow-step">候选排序</div>
-  <div class="flow-step">信息恢复</div>
-  <div class="flow-step">物理核验</div>
-</div>
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>第一课 · 原因到结果</h3>
-    <p>预先模拟故障，用故障字典把真实失败签名映射到候选故障。</p>
-  </div>
-  <div class="concept">
-    <h3>第二课 · 结果到原因</h3>
-    <p>从失配输出反推扇入锥，再通过注入、排序和分区解释多缺陷。</p>
-  </div>
-  <div class="concept">
-    <h3>第三课 · 恢复观测</h3>
-    <p>扫描链和 BIST 压缩了时间或空间信息，诊断要重新把这些信息找回来。</p>
-  </div>
-</div>
-
-<span class="source">[1] 7.1–7.5 节，印刷页 397–450</span>
-
----
-
 <!-- _class: divider -->
 <!-- _header: '' -->
 
@@ -114,6 +65,22 @@ footer: '第 5 章 · 逻辑诊断'
 ## 低良率批次中的首片定位
 
 <p>从诊断基本概念、失败签名到故障字典与诊断分辨率。</p>
+
+---
+
+# NASA 案例：激光响应怎样缩小失效位置？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch05/nasa-lsim-die.png" alt="NASA 激光信号注入案例的芯片局部显微照片及微探针曲线嵌图" style="display:block;width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://ntrs.nasa.gov/api/citations/20240006599/downloads/20240006599-Galloway_2024ETW.pdf#page=12">NASA GSFC，ETW 2024，案例 3，第 12 页</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p><strong>从异常引脚开始：</strong>电测发现供电到输出的泄漏。激光注入响应帮助圈出与该输出相连的区域。</p>
+<p><strong>定位后复核：</strong>看图 2 的微探针曲线，去层后失效仍在。再沿方框和箭头找受损晶体管。NASA 判为该晶体管受到电过应力损伤。</p>
+</div>
+</div>
+<div class="callout question">激光响应只提供候选位置。图中的哪一步把电气失效与实际受损器件对应起来？</div>
 
 ---
 

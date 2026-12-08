@@ -67,6 +67,37 @@ footer: '第 4 章 · 逻辑内建自测试与测试压缩'
 
 ---
 
+# Cell 处理器：一个控制器怎样管理片上的 LBIST？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch04/cell-be-die.png" alt="IBM Cell Broadband Engine 裸片照片，图中标有 Test and Debug Logic" style="width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">照片：<a href="https://sites.astro.caltech.edu/~george/aybi199/OldLectures/Lec2_Stalzer.pdf#page=4">IBM 技术资料，转引自 Caltech 讲义第 4 页</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>先找到图中的 Test &amp; Debug Logic。原设计资料记载，一颗 Cell 配置一个集中式 LBIST 控制器及 15 个分布式单元，可按功能速度进行扫描和捕获。</p>
+<p>若片上签名比对失败，可以先确定本次测了哪个分区，再决定是否需要导出更细的扫描响应。照片中的模块位置不能用来估算覆盖率。</p>
+</div>
+</div>
+
+<span class="source">架构来源：<a href="https://www.academia.edu/24210728/Cell_Broadband_Engine_processor_Design_and_implementation">Cell Broadband Engine processor: Design and implementation</a>。</span>
+
+---
+
+# 车规 MCU 案例：达到同一覆盖率需要多少图形？
+
+<table>
+<tr><th>公开资料</th><th>应怎样理解</th></tr>
+<tr><td>Infineon 的汽车 MCU 案例采用 Observation Scan，报告在系统内缩短了 LBIST 测试时间。</td><td>扫描移位过程中增加响应观测机会，有机会更早达到覆盖率目标。</td></tr>
+<tr><td>Siemens 方法白皮书另报告，在 90% 覆盖率目标下，图形数最多可缩减至原来的约十分之一。</td><td>这是白皮书比较中的最好结果。比较时应固定故障集、目标覆盖率与观察条件。</td></tr>
+</table>
+
+<div class="callout question">图形数降到十分之一时，如果每个图形仍需移位和捕获，另有初始化与签名读取，要哪些数据才能算出总时间？</div>
+
+<span class="source">来源：<a href="https://resources.sw.siemens.com/de-CH/technology-overview-reducing-lbist-test-time-to-meet-functional-safety-requirements-for/">Infineon 案例</a>；<a href="https://resources.sw.siemens.com/en-GB/white-paper-tessent-logicbist-with-observation-scan-technology/">Siemens OST 白皮书</a>。两份资料的结果分别列出。</span>
+
+---
+
 # BIST 是测试功能的片上或板级内嵌，不等于某一种生成器
 
 <div class="truth-table">

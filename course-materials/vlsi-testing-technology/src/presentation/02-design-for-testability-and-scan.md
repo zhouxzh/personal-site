@@ -60,6 +60,37 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 2 章（印
 
 ---
 
+# 伯克利 28 nm 测试芯片：扫描链怎样读出一个单元？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch02/berkeley-roic-die.png" alt="伯克利 28 nm 读出测试芯片裸片照片" style="display:block;width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://digicoll.lib.berkeley.edu/record/134787/files/EECS-2016-183.pdf#page=36">UC Berkeley，EECS-2016-183，图 3.15</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>行列选择电路指定单元，芯片级扫描输出经 OR 网络汇总。只选中一个单元时，汇总端可读出该单元的扫描响应。</p>
+<p>若同时选中多个单元，输出 <code>1</code> 只说明至少一路为 1。要定位到具体单元，要重新单选并读回。</p>
+</div>
+</div>
+<div class="callout">论文随后给出单元校准曲线和灵敏度的空间分布。那些是这颗芯片的表征结果，扫描读出架构说明了测量怎样定位到单元。</div>
+
+---
+
+# 读单元测量图：为什么要按位置校准？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch02/berkeley-cell-sensitivity.png" alt="伯克利测试芯片单元电流灵敏度的空间分布" style="display:block;width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://digicoll.lib.berkeley.edu/record/134787/files/EECS-2016-183.pdf#page=41">UC Berkeley，EECS-2016-183，图 4.5</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>把单元按其在裸片上的位置排回二维阵列，颜色代表测出的电流灵敏度。先看高值或低值是否聚在同一区域，再比较单个离群点。</p>
+<p>同样的内部电流在不同单元可能对应不同读出频率，因此要先用各单元的校准关系换算，再比较器件。</p>
+</div>
+</div>
+
+---
+
 <!-- _class: dense -->
 
 # 可控性与可观性是一对方向相反的成本

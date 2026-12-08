@@ -59,21 +59,6 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 
 ---
 
-# 三节课的共同分析步骤
-
-<div class="lesson-template">
-  <div><strong>1 · 工程问题 0–5′</strong><span>明确器件类型、操作和失败现象。</span></div>
-  <div><strong>2 · 概念 5–15′</strong><span>定义状态、地址粒度、响应字段和故障边界。</span></div>
-  <div><strong>3 · 机制 15–24′</strong><span>把命令、介质、控制器和判定串起来。</span></div>
-  <div><strong>4 · 手算 24–34′</strong><span>计算页数、时间、ECC margin 或修复分配。</span></div>
-  <div><strong>5 · 限制 34–40′</strong><span>说明模型、器件手册、样本和开源实现的边界。</span></div>
-  <div><strong>6 · 课堂练习 40–45′</strong><span>完成一张 Flash 测试记录表。</span></div>
-</div>
-
-<div class="callout warning">本章所有数值算例都标为教学假设；没有器件型号、温度、电压、样本量和判据时，不写成产品保证。</div>
-
----
-
 <!-- _class: divider -->
 <!-- _header: '' -->
 
@@ -84,6 +69,36 @@ footer: '第 6 章 · 存储器测试、诊断与内建自修复'
 <p>对象、命令、擦除/编程粒度、回读验证和公开协议案例。</p>
 
 <span class="source">当前补充：[2]–[4]；历史基线：[1] 第 8、9 章</span>
+
+---
+
+# 两颗 MLC NAND 的真实读回实验
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch06/fukami-flash-bench.jpg" alt="Fukami 等使用的 NAND 测试板与 FPGA 平台" style="display:block;width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://ghose.cs.illinois.edu/papers/17dfrwseu_flashforensics.pdf#page=6">Fukami 等，Digital Investigation 2017，图 6</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>照片中的 FPGA 控制两款不同厂商的 2y-nm MLC NAND。研究人员分组改变编程／擦除次数（P/E）和写入后等待时间，再读回并统计纠错前的比特错误。</p>
+<p>比较老化程度时固定等待时间。比较数据保持时固定 P/E 次数。下一页可用曲线分别读出两者的作用。</p>
+</div>
+</div>
+
+---
+
+# 读 NAND 实测曲线：平均错误率与 ECC 门槛
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch06/fukami-rber.png" alt="两颗 NAND 的原始比特错误率随编程擦除次数和数据保持时间变化" style="display:block;width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://ghose.cs.illinois.edu/papers/17dfrwseu_flashforensics.pdf#page=7">Fukami 等，Digital Investigation 2017，图 7</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>横轴是 P/E 次数，纵轴是纠错前的错误率，两轴均为对数刻度。横向看同一条线，纵向比较同一循环次数下的不同等待时间。</p>
+<p>红虚线是论文采用的 ECC 能力参考。芯片 B 的平均值低于该线，表 1 仍记录了个别不可纠正页。判定还要看每个 ECC 数据块的错误分布。</p>
+</div>
+</div>
 
 ---
 

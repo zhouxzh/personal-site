@@ -67,6 +67,38 @@ footer: '第 3 章 · 逻辑与故障仿真、测试生成'
 
 ---
 
+# Stanford 原型芯片：片上向量怎样送到被测电路？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch03/stanford-test-vector-die.jpg" alt="Stanford 原型芯片实拍，标有 SRAM、Crossbar 与 Test vectors" style="width:100%;height:310px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://vlsiweb.stanford.edu/people/alum/pdf/0506_Mai_Progammable_Memory.pdf#page=109">K. Mai，Stanford 博士论文，图 5.1</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>从图下方的两块向量存储器出发，沿交叉开关把请求送到存储器模块，再将响应记回。先按请求顺序找预计返回值，再逐次比较采集结果。</p>
+<p>论文报告此原型在室温、1.8 V 下运行到 1.1 GHz。这个结果属于该原型的运行条件。下一页的模式相关漏检数据来自另一颗实验芯片。</p>
+</div>
+</div>
+
+---
+
+# 实验芯片复测：为什么交换向量顺序会漏检？
+
+<table>
+<tr><th>实验范围</th><th>公开复测结果</th></tr>
+<tr><td>复测样品</td><td>309 颗裸片</td></tr>
+<tr><td>已出现模式相关失效的被测电路</td><td>其中 50 个用于比较</td></tr>
+<tr><td>改变测试顺序后的漏检</td><td>50 个中有 22 个至少在一种改排条件下出现漏检</td></tr>
+</table>
+
+<div class="callout">两个向量即使集合相同，前一向量留下的状态、后续跳变方向和等待时间也可能不同。复测时一次只改顺序或时序中的一项，再比较失败记录。</div>
+
+<div class="callout question">22 ÷ 50 能说明这组被测电路对顺序敏感。为什么不能用它估算整批芯片的漏检率？</div>
+
+<span class="source">数据来源：<a href="https://doi.org/10.1109/TEST.1998.743151">Chang 等，ITC 1998，实验芯片复测</a>。表格据论文重排。</span>
+
+---
+
 # 逻辑仿真同时服务设计验证与测试开发
 
 <div class="grid-2">

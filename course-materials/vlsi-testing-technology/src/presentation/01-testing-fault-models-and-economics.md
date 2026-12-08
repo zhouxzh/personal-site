@@ -60,6 +60,22 @@ source: '课程定位见 src/plan/README.md；理论依据为[1] 第 1 章（印
 
 ---
 
+# NASA 案例：输出异常怎样追到芯片内部？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch01/nasa-eos-die.png" alt="NASA 输出驱动器失效样品逐层去层的显微照片" style="display:block;width:100%;height:320px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://ntrs.nasa.gov/api/citations/20240006599/downloads/20240006599-Galloway_2024ETW.pdf#page=6">NASA GSFC，ETW 2024，案例 1，第 6 页</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p><strong>先看电测：</strong>异常出现在输出端。热像把检查范围缩到对应焊盘附近。</p>
+<p><strong>再看照片：</strong>编号 1–4 是去层后不同层次的视图。沿放大框和箭头找同一位置。NASA 最终将损伤定位在输出驱动电路，归因为电过应力。</p>
+</div>
+</div>
+<div class="callout question">只有输出读错时，能区分驱动器受损和外部负载异常吗？热像与去层各补了哪一条信息？</div>
+
+---
+
 # 测试发生在设计、制造与运行的全部阶段
 
 <div class="flow">
