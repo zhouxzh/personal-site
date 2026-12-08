@@ -9,7 +9,7 @@
   --panel-strong: #dfeae6;
   --accent: #0d766e;
   --accent-dark: #084e4a;
-  --warm: #d5632e;
+  --warm: #b34a1d;
   --gold: #b58a24;
   --line: #cfdcd7;
   --code: #17262c;
@@ -148,6 +148,11 @@ pre {
 code {
   color: var(--accent-dark);
   background: var(--panel);
+}
+
+pre code {
+  color: #eef7f5;
+  background: transparent;
 }
 
 section.lead {
