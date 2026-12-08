@@ -24,7 +24,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   <span class="tag">标准版本边界</span>
 </div>
 
-<p class="small">3 × 45 分钟纯理论课堂 · 90 页 · [1] 第 10、11 章</p>
+<p class="small">3 × 45 分钟纯理论课堂 · [1] 第 10、11 章</p>
 
 <span class="source">理论依据：[1] 第 10 章印刷页 557–611，第 11 章印刷页 619–673</span>
 
@@ -58,51 +58,6 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 ---
 
 <!-- slide: 03 -->
-# 三节课围绕三个工程问题展开
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>第一节课 · 板级互连检查</h3>
-    <p>一张四芯片板卡在 ICT 工位无法探测内部网络。需要定位一条可疑互连，并给出可检查的通过/失败记录。</p>
-  </div>
-  <div class="concept">
-    <h3>第二节课 · 高速差分链路</h3>
-    <p>一条交流耦合差分链路出现边沿异常，而其端点 SoC 内还有多个待测核。需要区分板级访问与核级访问。</p>
-  </div>
-  <div class="concept">
-    <h3>第三节课 · ADC 终测</h3>
-    <p>一颗精密 ADC 的静态与动态指标不一致。需要设计参数验证流程，并判断板级模拟访问能证明什么。</p>
-  </div>
-</div>
-
-<div class="callout warning">三个案例中的数据均为教学示例。</div>
-
-<span class="source">案例按统一的分析步骤组织；技术范围见 [1] 第 10–11 章，印刷页 557–673</span>
-
----
-
-<!-- slide: 04 -->
-# 三节课采用相同的分析步骤
-
-<div class="lesson-template">
-  <div><strong>1 · 问题</strong><span>先提出板级、首硅或终测中的具体问题。</span></div>
-  <div><strong>2 · 概念</strong><span>介绍被测对象、相关寄存器和判定条件。</span></div>
-  <div><strong>3 · 机制</strong><span>说明怎样施加测试值、捕获响应或计算参数。</span></div>
-  <div><strong>4 · 手算</strong><span>完成链长、周期、TAM 时间或 ADC 指标推导。</span></div>
-  <div><strong>5 · 限制</strong><span>说明哪些故障可能漏测，以及采用的是哪一版标准。</span></div>
-  <div><strong>6 · 课堂练习</strong><span>完成拓展练习，并留下下一节需要回答的问题。</span></div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">版本要求</span>
-  教材架构仍可用，但把教材版本、现行标准和课程未核验事项分开写
-</div>
-
-<span class="source">[1] 出版于 2006 年；标准状态按课程参考资料和 2026-11-29 官方页面复核</span>
-
----
-
-<!-- slide: 05 -->
 <!-- _class: divider -->
 <!-- _header: '' -->
 
@@ -116,7 +71,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 06 -->
+<!-- slide: 04 -->
 # 案例 1：探针接触不到四芯片板卡上的待测连线
 
 <div class="storyboard">
@@ -136,74 +91,19 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 07 -->
-# 先把“能访问”与“能判定”写成两个问题
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>访问问题</h3>
-    <ul>
-      <li>TDI 和 TDO 之间当前经过哪些器件？</li>
-      <li>哪颗器件加载 BSR 指令，哪颗器件旁路？</li>
-      <li>数据何时更新到驱动端，何时在接收端捕获？</li>
-    </ul>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>判定问题</h3>
-    <ul>
-      <li>驱动 1 和 0 时，接收端各应看到什么？</li>
-      <li>观测值与哪种互连假设一致？</li>
-      <li>拓扑、旁路状态或时序能否解释异常？</li>
-    </ul>
-  </div>
-</div>
-
-<div class="callout">边界扫描首先恢复芯片边界的可控性与可观察性；它不会自动回答芯片内部哪个门、哪条金属或哪种物理机制失效。</div>
-
-<span class="source">[1] §10.2.1，印刷页 561–562</span>
-
----
-
-<!-- slide: 08 -->
+<!-- slide: 05 -->
 # 生产线上的边界扫描测试工位
 
 <figure style="margin: 8px auto; text-align: center">
-  <img src="assets/ch07/6tl-test-station.jpg" alt="6TL 生产测试工位，正面可见显示器和测试夹具" style="display:block; width:100%; height:370px; object-fit:contain">
+  <img src="assets/ch07/6tl-test-station.jpg" alt="6TL 生产测试工位，正面可见显示器和测试夹具" style="display:block; width:100%; height:335px; object-fit:contain">
   <figcaption style="font-size:18px">6TL 生产测试工位。来源：<a href="https://6tlengineering.com/success-cases/boundary-scan-combined-with-functional-tester/">6TL Engineering 案例</a>。</figcaption>
 </figure>
 
-<div class="callout question">哪些连线可以用边界扫描检查？哪些信号还需要夹具探针或功能测试？</div>
+<div class="callout question">照片中部是装板的夹具。对能够由边界单元驱动和读取的数字连线，可用 EXTEST 检查。电源电压和整机功能仍要分别测量。</div>
 
 ---
 
-<!-- slide: 09 -->
-# 芯片焊到板上后，有些引脚无法用探针直接访问
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>独立芯片测试</h3>
-    <p>外部设备可以直接接触 I/O，施加输入并观察输出。</p>
-    <p>问题主要在芯片内部逻辑与引脚时序。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>PCB 与多芯片模块</h3>
-    <p>表面贴装、多层板和有限通孔使“钉床”探针难以为继。</p>
-    <p>芯片间内部网络可能完全不可达。</p>
-  </div>
-</div>
-
-<div class="flow">
-  <div class="flow-step">探针可达性下降</div>
-  <div class="flow-step">在每个数字 I/O 放边界单元</div>
-  <div class="flow-step">把边界单元串成 BSR</div>
-  <div class="flow-step">通过串行链控制与观察</div>
-</div>
-
-<span class="source">[1] §10.1–10.2.1，印刷页 558、561–562</span>
-
----
-
-<!-- slide: 10 -->
+<!-- slide: 06 -->
 # 板级互连、片内核和模拟总线各用什么标准？
 
 <table>
@@ -220,7 +120,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 11 -->
+<!-- slide: 07 -->
 # 一颗兼容器件至少包含 TAP、控制器、IR 与数据寄存器
 
 <div class="flow">
@@ -248,7 +148,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 12 -->
+<!-- slide: 08 -->
 # TAP 用四根必需信号建立独立串行协议
 
 <table>
@@ -266,7 +166,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 13 -->
+<!-- slide: 09 -->
 # 边界扫描单元用两个存储级把“移位”和“施加”分开
 
 <div class="flow">
@@ -293,7 +193,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 14 -->
+<!-- slide: 10 -->
 # 16 状态控制器把一条 TMS 序列解释成三类路径
 
 <div class="figure-explainer compact">
@@ -313,7 +213,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 15 -->
+<!-- slide: 11 -->
 # 先装载指令，再通过选中的数据寄存器移位
 
 <div class="compare">
@@ -341,7 +241,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 16 -->
+<!-- slide: 12 -->
 # 四条必需指令覆盖旁路、采样、预装与外部互连
 
 <table>
@@ -358,32 +258,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 17 -->
-# BYPASS 和 IDCODE 都减少无关数据，但用途不同
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>BYPASS</h3>
-    <p>未参与当前测试的器件把 TDI 到 TDO 的路径缩短为 1 位。</p>
-    <p>链上器件越多，旁路对长位流成本的改善越明显。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>IDCODE</h3>
-    <p>若实现 32 位器件标识寄存器，可读出厂商、器件号和版本信息。</p>
-    <p>它能确认链路对象，但不能证明板级网络连接正确。</p>
-  </div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">数据链长度示意</span>
-  L<sub>active</sub> = ΣL<sub>BSR</sub> + N<sub>bypass</sub>
-</div>
-
-<span class="source">[1] §10.2.4、§10.2.6，印刷页 566、569–574</span>
-
----
-
-<!-- slide: 18 -->
+<!-- slide: 13 -->
 # 可选指令扩展安全状态与诊断入口
 
 <div class="grid-3">
@@ -407,7 +282,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 19 -->
+<!-- slide: 14 -->
 # BSDL 描述设计相关属性，不替代板级拓扑文件
 
 <div class="compare">
@@ -435,24 +310,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 20 -->
-# 多板系统还要决定 TMS、TCK 与数据环如何组织
-
-<table>
-<tr><th>架构</th><th>控制能力</th><th>主要代价</th></tr>
-<tr><td>共享 TMS 单环</td><td>所有器件同步走相同控制器路径，但 IR 可不同</td><td>长链、单板移除会断环</td></tr>
-<tr><td>独立 TMS 单环</td><td>各器件可独立控制</td><td>TMS 走线增多</td></tr>
-<tr><td>星形多环</td><td>每板独立测试</td><td>背板走线多</td></tr>
-<tr><td>多分支</td><td>共享总线，经可寻址入口选板</td><td>每板增加选择逻辑</td></tr>
-</table>
-
-<div class="callout">“连成一条链”不是 1149.1 的唯一板级拓扑。控制架构会直接改变可并行性、故障隔离和走线成本。</div>
-
-<span class="source">[1] §10.2.9 与图 10.14，印刷页 576–579</span>
-
----
-
-<!-- slide: 21 -->
+<!-- slide: 15 -->
 # 在四芯片板上标出驱动端、接收端和旁路器件
 
 <div class="figure-explainer compact">
@@ -472,7 +330,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 22 -->
+<!-- slide: 16 -->
 # 一条互连测试要经过“选寄存器、装图形、施加、捕获、移出”
 
 <div class="flow">
@@ -490,7 +348,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 23 -->
+<!-- slide: 17 -->
 # 从 Update-DR 到 Capture-DR 需要几个时钟？
 
 <div class="timeline">
@@ -511,26 +369,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 24 -->
-# 比较 TDO 数据前，先核对位序和有效极性
-
-<div class="bitstream">
-  <span class="label">shift direction</span>TDI → cell 1 → cell 2 → ... → cell n → TDO<br>
-  <span class="label">capture order</span>接收端各引脚必须在板级网络表中逐一映射<br>
-  <span class="label">compare</span>实际移出向量必须按同一方向和单元索引对齐
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>链顺序</h3><p>不是按芯片编号自动排列，而是按 PCB 实际 TDI-TDO 路径。</p></div>
-  <div class="concept"><h3>单元索引</h3><p>BSDL 给出器件内 BSR 的位置和引脚映射。</p></div>
-  <div class="concept"><h3>比较口径</h3><p>ATE 期望向量、仿真和观测位流必须使用同一移位方向。</p></div>
-</div>
-
-<span class="source">[1] §10.2.4、§10.2.7，印刷页 565–575</span>
-
----
-
-<!-- slide: 25 -->
+<!-- slide: 18 -->
 # 驱动端分别送出 1 和 0，接收端应读到什么？
 
 <table>
@@ -546,45 +385,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 26 -->
-# 互连异常解释必须同时保留逻辑值和拓扑信息
-
-<div class="figure-explainer compact">
-  <figure><img src="assets/ch07/interconnect-evidence.svg" alt="驱动值、接收观测与开路短路等候选假设对照表"></figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>同一观测可以对应多个逻辑假设。</li>
-      <li>拓扑、驱动方向和多个向量共同缩小候选。</li>
-      <li>数字结果不能直接证明物理开路或短路。</li>
-    </ul>
-    <p>报告“与哪类假设一致”，不要伪称已经找到根因。</p>
-  </div>
-</div>
-
-<span class="source">[1] §10.2.1、§10.2.6，印刷页 561–562、569–574</span>
-
----
-
-<!-- slide: 27 -->
-# 常见误解：能读 TDO，不等于已经完成“内部逻辑测试”
-
-<div class="misconception">
-  <strong>误解：</strong>“芯片支持 JTAG，所以任何内部节点都能像扫描链一样读写。”
-  <br>
-  <strong>事实：</strong>1149.1 的基础是 I/O 边界。内部扫描、BIST 或调试寄存器必须由芯片另行实现，并通过设计专用指令或寄存器访问。
-</div>
-
-<div class="compare">
-  <div class="compare-panel"><h3>边界扫描能做</h3><p>控制数字 I/O、捕获边界值、搬运已接入的测试数据、访问器件专用测试能力。</p></div>
-  <div class="compare-panel highlight"><h3>仍取决于设计</h3><p>内部扫描链、BIST、时钟控制、模拟节点、调试存储器和测试图形质量。</p></div>
-</div>
-
-<span class="source">[1] §10.2.1、§10.2.8，印刷页 561、575–576</span>
-
----
-
-<!-- slide: 28 -->
+<!-- slide: 19 -->
 # 手算 1：旁路一颗中间器件后，数据链到底有多长
 
 <div class="compare">
@@ -610,7 +411,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 29 -->
+<!-- slide: 20 -->
 # 手算 2：两个驱动图形至少搬移多少位
 
 <div class="formula">
@@ -631,46 +432,22 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 30 -->
+<!-- slide: 21 -->
 # 手算 3：从 49 位响应中找出接收端的值
 
 <table>
 <tr><th>步骤</th><th>本案例记录</th><th>结论限制</th></tr>
 <tr><td>配置</td><td>DRV=EXTEST，MID_A=BSR，MID_B=BYPASS，RCV=EXTEST</td><td>必须有链顺序与器件实例</td></tr>
 <tr><td>激励</td><td>目标位先后驱动 1、0</td><td>需确认驱动单元与方向控制</td></tr>
-<tr><td>响应</td><td>按 49 位路径移出接收端边界值</td><td>需按单元索引和移位方向对齐</td></tr>
-<tr><td>结论</td><td>“网络在当前配置下对两图形均符合期望”，记录 147 个移位时钟与 196 个单向位</td><td>不等于物理根因或长期可靠性已证明</td></tr>
+<tr><td>响应</td><td>假设 RCV 的目标位是该器件第 4 个移出位。RCV 离 TDO 最近，因此取整帧第 4 位（从 1 数）。</td><td>实际位序须核对 BSDL 和链连接</td></tr>
+<tr><td>结论</td><td>两帧第 4 位应依次为 1、0。若两次都为 0，先核对发端输出使能，再结合网络表检查开路或短接。</td><td>不等于物理根因或长期可靠性已证明</td></tr>
 </table>
 
 <span class="source">[1] §10.2.6–10.2.7，印刷页 569–575；记录表为课程构造</span>
 
 ---
 
-<!-- slide: 31 -->
-# 方法边界：1149.1 解决板级数字互连，但有三类明显缺口
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>交流耦合</h3>
-    <p>串联电容阻断直流电平，传统 EXTEST 的稳态值不能保证到达接收端。</p>
-  </div>
-  <div class="concept">
-    <h3>高速差分</h3>
-    <p>差分接收容错与低负载要求，使单个接收边界单元可能漏掉单端开路。</p>
-  </div>
-  <div class="concept">
-    <h3>深埋核</h3>
-    <p>芯片内部 IP 与核间互连没有天然的“板级引脚边界”，需要核级标准。</p>
-  </div>
-</div>
-
-<div class="callout">第一节课结束时，应该同时写出“已观察到的逻辑响应”和“仍不能区分的物理或内部原因”。</div>
-
-<span class="source">[1] §10.3–10.4，印刷页 579–587</span>
-
----
-
-<!-- slide: 32 -->
+<!-- slide: 22 -->
 # 课堂练习 1：给返修台写一张四芯片测试记录
 
 <div class="exit-card">
@@ -690,7 +467,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 33 -->
+<!-- slide: 23 -->
 <!-- _class: divider -->
 <!-- _header: '' -->
 
@@ -704,7 +481,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 34 -->
+<!-- slide: 24 -->
 # 案例 2：板级直流检查通过，高速链路却表现异常
 
 <div class="storyboard">
@@ -724,7 +501,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 35 -->
+<!-- slide: 25 -->
 # 怎样确认 BSDL 文件与实物芯片一致？
 
 <div class="grid-2">
@@ -744,27 +521,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 36 -->
-# 先检查板上信号的边沿，再讨论怎样访问片内核
-
-<div class="lecture-roadmap">
-  <div>交流耦合失效</div>
-  <div>1149.6 边沿接收</div>
-  <div>SoC 核访问问题</div>
-  <div>1500 壳与 TAM</div>
-  <div>串并行时间计算</div>
-</div>
-
-<div class="exercise">
-  <h3>练习目标</h3>
-  <p>针对一条差分链路和两个嵌入式核，分别选择 1149.6、1500 串行口或 1500 并行口，并写出可观察量、时间假设与标准版本边界。</p>
-</div>
-
-<span class="source">分析步骤为问题、概念、机制、手算、限制和课堂练习；技术范围见 [1] 印刷页 579–611</span>
-
----
-
-<!-- slide: 37 -->
+<!-- slide: 26 -->
 # 耦合电容让“稳态直流电平”不再是有意义的长期判据
 
 <div class="compare">
@@ -786,7 +543,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 38 -->
+<!-- slide: 27 -->
 # 差分对断开一根线时，接收器仍可能读到正确逻辑值
 
 <div class="flow">
@@ -812,7 +569,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 39 -->
+<!-- slide: 28 -->
 # 1149.6 在 1149.1 边界上增加四类专用结构
 
 <div class="grid-2">
@@ -840,7 +597,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 40 -->
+<!-- slide: 29 -->
 # EXTEST_PULSE 产生反向脉冲，接收器重构上升或下降极性
 
 <div class="flow">
@@ -866,7 +623,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 41 -->
+<!-- slide: 30 -->
 # 为什么每个向量前都要清理迟滞记忆
 
 <div class="compare">
@@ -888,7 +645,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 42 -->
+<!-- slide: 31 -->
 # 沿时间轴读图：驱动波形、接收器状态和捕获位
 
 <div class="figure-explainer compact">
@@ -908,27 +665,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 43 -->
-# 捕获位能区分边沿极性，波形细节需另行测量
-
-<div class="bitstream">
-  <span class="label">memory start</span>0<br>
-  <span class="label">receiver legs</span>leg P / leg N 各自检测单端跃迁<br>
-  <span class="label">captured result</span>1 = 重构为正跃迁；0 = 重构为负跃迁<br>
-  <span class="label">next vector</span>先重新初始化，再判断下一次跃迁
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>能证明</h3><p>当前配置下，两条单端接收器的结果符合所期望的边沿极性。</p></div>
-  <div class="concept"><h3>不能证明</h3><p>眼图张开度、抖动容限或所有工作速率下的信号质量。</p></div>
-  <div class="concept"><h3>仍需条件</h3><p>脉冲宽度、TCK 频率、衰减时间、接收器阈值与初始化时序。</p></div>
-</div>
-
-<span class="source">[1] §10.3.2–10.3.4，印刷页 581–584</span>
-
----
-
-<!-- slide: 44 -->
+<!-- slide: 32 -->
 # 版本边界：教材中的 1149.1-2001 与 1149.6-2003 都不能只写“JTAG 标准”
 
 <div class="compare">
@@ -950,40 +687,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 45 -->
-# 从链路层转到核层：外部边沿正常，仍不能证明 SoC 内部可测
-
-<div class="flow">
-  <div class="flow-step">板级链路边沿已验证</div>
-  <div class="flow-step">但核间互连仍不可见</div>
-  <div class="flow-step">核被功能逻辑包围</div>
-  <div class="flow-step">需要 TAM 与测试壳</div>
-  <div class="flow-step">核内测试内容仍需提供</div>
-</div>
-
-<div class="callout question">“外部链路已通过”为什么不能推出“CPU 核和存储器核都可测”？因为前者验证的是封装外边界，后者需要片内隔离、访问和测试模式控制。</div>
-
-<span class="source">[1] §10.3.6–10.4.1，印刷页 585–587</span>
-
----
-
-<!-- slide: 46 -->
-# 不同类型的 SoC 核怎样共享测试资源？
-
-<div class="grid-3">
-  <div class="concept"><h3>技术异构</h3><p>逻辑、处理器、存储器和模拟核可能由不同工艺与供应方提供。</p></div>
-  <div class="concept"><h3>深埋与层次</h3><p>核被其他逻辑包围，内部还可能继续嵌套子核。</p></div>
-  <div class="concept"><h3>IP 保护</h3><p>集成方未必获得完整内部结构，但必须能复用核供应方的测试。</p></div>
-  <div class="concept"><h3>核内高速</h3><p>核工作频率可能高于芯片引脚和外部 ATE 可提供的测试时钟。</p></div>
-  <div class="concept"><h3>时间与功耗</h3><p>串行测试时间过长，并行测试又可能超过峰值功耗上限。</p></div>
-  <div class="concept"><h3>测试自动化</h3><p>需要标准接口、测试计划与调度，而不是只插一根 JTAG 线。</p></div>
-</div>
-
-<span class="source">[1] §10.4.1，印刷页 585–587</span>
-
----
-
-<!-- slide: 47 -->
+<!-- slide: 33 -->
 # IEEE 1500 规定核的测试接口，核内 DFT 由设计方决定
 
 <div class="compare">
@@ -1011,7 +715,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 48 -->
+<!-- slide: 34 -->
 # 1500 测试壳由串行口、并行口、WIR、WBY 与 WBR 组成
 
 <div class="figure-explainer compact">
@@ -1031,7 +735,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 49 -->
+<!-- slide: 35 -->
 # WSP 的直接控制信号与 1149.1 的 TAP 控制器不是同一个状态机
 
 <table>
@@ -1050,7 +754,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 50 -->
+<!-- slide: 36 -->
 # 四种壳模式分别隔离核、隔离外部网络或建立安全状态
 
 <table>
@@ -1067,7 +771,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 51 -->
+<!-- slide: 37 -->
 # Shift、Capture、Update、Transfer 与 Apply 组成壳内事件
 
 <div class="timeline">
@@ -1088,7 +792,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 52 -->
+<!-- slide: 38 -->
 # 1500 指令比 1149.1 更丰富，但核心仍是旁路、外部测试与内部测试
 
 <div class="grid-3">
@@ -1112,7 +816,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 53 -->
+<!-- slide: 39 -->
 # CTL 分别描述核的测试模式和集成条件
 
 <div class="compare">
@@ -1140,7 +844,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 54 -->
+<!-- slide: 40 -->
 # TAM 的组织方式决定并行度、走线与控制复杂度
 
 <table>
@@ -1157,7 +861,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 55 -->
+<!-- slide: 41 -->
 # 访问嵌套核时，要逐层设置测试壳
 
 <div class="flow">
@@ -1183,23 +887,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 56 -->
-# 1500 相对 1149.1 的关键变化是并行口、直接控制和时序自由度
-
-<table>
-<tr><th>维度</th><th>1149.1</th><th>1500</th></tr>
-<tr><td>主要对象</td><td>板级数字互连与芯片边界</td><td>嵌入式核边界与复用</td></tr>
-<tr><td>并行数据</td><td>基础协议无并行 DR 口</td><td>可选 WPP</td></tr>
-<tr><td>控制器</td><td>16 状态 TAPC</td><td>教材版本无内建 TAP 状态机，直接施加 WSC</td></tr>
-<tr><td>时序延迟</td><td>Shift、Capture、Update 间存在协议迁移</td><td>直接控制可缩短特定更新到捕获的间隔</td></tr>
-<tr><td>必需指令</td><td>BYPASS、SAMPLE、PRELOAD、EXTEST</td><td>WS_BYPASS、WS_EXTEST、至少一种 Wx_INTEST，并按规定预装</td></tr>
-</table>
-
-<span class="source">[1] §10.5 与表 10.2，印刷页 610–611</span>
-
----
-
-<!-- slide: 57 -->
+<!-- slide: 42 -->
 # 版本边界：1500-2005 的细节不能自动等同于 1500-2022
 
 <div class="compare">
@@ -1221,7 +909,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 58 -->
+<!-- slide: 43 -->
 # 手算：串行 WSP 与 16+16 位 WPP 的理想搬运时间
 
 <div class="compare">
@@ -1242,32 +930,13 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   T<sub>WSP</sub> / T<sub>WPP</sub> = 16
 </div>
 
-<div class="callout warning">这里假设输入与输出在两个方向都可重叠搬运，并忽略指令加载、Capture、等待、调度、旁路和测试功耗约束。16 倍是架构下界示例，不是实测结果。</div>
+<div class="callout warning">这里假设输入与输出在两个方向都可重叠搬运，并忽略指令加载、Capture、等待、调度、旁路和测试功耗约束。例如每图形另需 8 个控制周期，两个方案在等频条件下的周期比变为 (256 + 8) / (16 + 8) = 11。</div>
 
 <span class="source">[1] §10.4.2、§10.4.6，印刷页 588–589、603–606；计算为课程推导</span>
 
 ---
 
-<!-- slide: 59 -->
-# 常见误解：有 1500 壳就自动拥有可复用测试
-
-<div class="misconception">
-  <strong>误解：</strong>“核包上 1500 shell 后，系统集成方可以自动生成全部核测试。”
-  <br>
-  <strong>事实：</strong>壳解决隔离与访问；核供应方仍需提供图形、模式、时序、故障模型与覆盖边界，集成方还需设计 TAM、调度和外部连接。
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>接口正确</h3><p>只证明壳端口和协议关系正确。</p></div>
-  <div class="concept"><h3>图形可用</h3><p>要求测试图形在集成环境中满足时序、功耗和数据约束。</p></div>
-  <div class="concept"><h3>覆盖成立</h3><p>还要求故障模型、未测项和覆盖口径被明确报告。</p></div>
-</div>
-
-<span class="source">[1] §10.4.1、§10.4.5，印刷页 587、601–603</span>
-
----
-
-<!-- slide: 60 -->
+<!-- slide: 44 -->
 # 课堂练习 2：为一条差分链路和两个核写三层验证计划
 
 <div class="exit-card">
@@ -1287,7 +956,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 61 -->
+<!-- slide: 45 -->
 <!-- _class: divider -->
 <!-- _header: '' -->
 
@@ -1301,7 +970,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 62 -->
+<!-- slide: 46 -->
 # 案例 3：同一颗 ADC，静态曲线与动态频谱给出不同警告
 
 <div class="storyboard">
@@ -1321,31 +990,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 63 -->
-# 参数字段必须同时记录对象、激励、条件、指标与判定阈值
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>对象</h3>
-    <p>ADC、DAC、放大器、滤波器，还是板上模拟互连与无源器件？</p>
-  </div>
-  <div class="concept">
-    <h3>条件</h3>
-    <p>供电、共模、负载、温度、采样率、输入幅度、频率和记录长度。</p>
-  </div>
-  <div class="concept">
-    <h3>判据</h3>
-    <p>LSB、offset、gain、DNL、INL、SNR、THD、SNDR、ENOB 与允许范围。</p>
-  </div>
-</div>
-
-<div class="callout warning">“SNDR=68 dB”不构成完整结论。没有满量程定义、输入频率、采样率、窗口和噪声带宽，就无法与其他器件或批次比较。</div>
-
-<span class="source">[1] §11.2.1、§11.3.3–11.3.6，印刷页 627–629、647–658</span>
-
----
-
-<!-- slide: 64 -->
+<!-- slide: 47 -->
 # ADC 评估板与芯片测试插座
 
 <div class="grid-2" style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
@@ -1359,35 +1004,11 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   </figure>
 </div>
 
-<div class="callout question">在左图找模拟输入接口，在右图指出被测芯片和测试插座。</div>
+<div class="callout question">左图用于采集 ADC 输出码，可把样本送入 FFT。右图中央是装在开盖插座里的被测芯片，插座开口用于辐照。两张图来自不同测试。</div>
 
 ---
 
-<!-- slide: 65 -->
-# 模拟、混合与数字信号的差别首先是时间、幅度和分辨率的离散性
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>模拟</h3>
-    <p>时间和幅度连续。需要同时关心幅度、斜率、过冲、建立时间、带宽和相位。</p>
-  </div>
-  <div class="concept">
-    <h3>混合信号</h3>
-    <p>在时间和幅度上离散，但幅度分辨率通常远高于普通二值数字信号。</p>
-  </div>
-  <div class="concept">
-    <h3>数字</h3>
-    <p>主要在离散时刻判断逻辑高、逻辑低及边沿时序。</p>
-  </div>
-</div>
-
-<div class="callout">把模拟波形强行压缩成 0/1，会丢掉判断模拟规格所需的连续量信息；但保留整段波形也不等于已经定义判据。</div>
-
-<span class="source">[1] §11.1 与图 11.1–11.2，印刷页 619–621</span>
-
----
-
-<!-- slide: 66 -->
+<!-- slide: 48 -->
 # 模拟电路为什么难测？
 
 <div class="grid-3">
@@ -1403,23 +1024,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 67 -->
-# 制造缺陷、工艺偏差与老化怎样影响电路？
-
-<div class="timeline">
-  <div><strong>材料缺陷</strong><span>裂纹、晶体不完整、表面杂质、离子迁移。</span></div>
-  <div><strong>工艺偏差</strong><span>氧化层厚度、迁移率、掺杂、扩散深度、介质常数、金属电阻。</span></div>
-  <div><strong>时间相关</strong><span>介质击穿、电迁移等随时间演化的机制。</span></div>
-  <div><strong>封装</strong><span>接触退化、密封泄漏等封装相关失效。</span></div>
-</div>
-
-<div class="callout warning">这些是物理与工艺类别，不是能直接交给 ATPG 的逻辑故障。将它们映射成参数或偏差模型必须说明尺寸、位置、观测规格与统计条件。</div>
-
-<span class="source">[1] §11.1.2，印刷页 623–624</span>
-
----
-
-<!-- slide: 68 -->
+<!-- slide: 49 -->
 # 硬故障改变拓扑，软故障改变器件或整体规格
 
 <div class="compare">
@@ -1446,7 +1051,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 69 -->
+<!-- slide: 50 -->
 # 阻性开短路也可能表现为参数偏差
 
 <div class="flow">
@@ -1465,7 +1070,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 70 -->
+<!-- slide: 51 -->
 # 模拟测试有两条路线：逐项规格与波形相关
 
 <div class="compare">
@@ -1489,7 +1094,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 71 -->
+<!-- slide: 52 -->
 # 正弦、阶跃、斜坡等激励分别测什么？
 
 <table>
@@ -1505,23 +1110,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 72 -->
-# 如何读时域响应图：先标激励，再把采样点映射到规格
-
-<div class="timeline">
-  <div><strong>DC 偏置 / 失调</strong><span>稳定平台或初始电平可提供偏置和输入失调信息。</span></div>
-  <div><strong>斜率 / 阻尼</strong><span>上升段与振铃形状关联摆率和阻尼因子。</span></div>
-  <div><strong>过冲 / 带宽</strong><span>峰值和上升时间关联过冲与频率响应。</span></div>
-  <div><strong>建立 / 增益</strong><span>后段收敛时间和最终幅度关联建立时间与直流增益。</span></div>
-</div>
-
-<div class="callout warning">若图中只标“看起来正常”，没有采样点、时间窗、阈值或对应规格，这张波形就不能作为可检查的测试结果。</div>
-
-<span class="source">[1] §11.2.1 与图 11.8、表 11.1，印刷页 627–629</span>
-
----
-
-<!-- slide: 73 -->
+<!-- slide: 53 -->
 # 测量直流参数时，要计入测试装置的误差
 
 <div class="grid-2">
@@ -1542,7 +1131,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 74 -->
+<!-- slide: 54 -->
 # AC 参数把信号分解为基波、谐波与噪声
 
 <div class="formula">
@@ -1564,7 +1153,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 75 -->
+<!-- slide: 55 -->
 # 双音激励下，三阶互调产物落在基波附近
 
 <div class="formula">
@@ -1586,27 +1175,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 76 -->
-# 混合信号通路把每一级误差带到转换器输入
-
-<div class="figure-explainer compact">
-  <figure><img src="assets/ch07/mixed-signal-chain.svg" alt="增益、滤波、多路选择、采样保持、ADC 和数字处理组成的混合信号链"></figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>每一级都可能贡献增益、噪声、非线性或时序误差。</li>
-      <li>S/H 的孔径抖动和 droop 会进入最终频谱。</li>
-      <li>ADC 指标必须在明确探测点和负载条件下解释。</li>
-    </ul>
-    <p>前端已削顶时，ADC 的 THD 可能只是报告前级失真。</p>
-  </div>
-</div>
-
-<span class="source">[1] §11.3.2，印刷页 644–646</span>
-
----
-
-<!-- slide: 77 -->
+<!-- slide: 56 -->
 # 由满量程和位数计算 ADC 的 1 LSB
 
 <div class="formula">
@@ -1626,7 +1195,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 78 -->
+<!-- slide: 57 -->
 # 理想满幅正弦量化的 SNR 只由位数决定
 
 <div class="formula">
@@ -1646,7 +1215,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 79 -->
+<!-- slide: 58 -->
 # 手算：12 位、2.048 V 满量程 ADC 的 LSB、SNR 与 ENOB
 
 <div class="compare">
@@ -1667,13 +1236,13 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
   ENOB = (68.2 − 1.76) / 6.02 ≈ 11.04 bit
 </div>
 
-<div class="callout">该结果表示给定 SNDR 口径下约损失 0.96 个理想位级的动态分辨能力，不代表某个模拟器件或版图位置已经被定位。</div>
+<div class="callout">若课堂示例要求 ENOB 至少为 11 bit，则 11.04 bit 名义上达标。换算成 SNDR，门槛是 67.98 dB，测得值只高 0.22 dB，判定时要看测量不确定度。</div>
 
 <span class="source">[1] §11.3.1、§11.3.3，印刷页 642–644、652；计算为课程构造</span>
 
 ---
 
-<!-- slide: 80 -->
+<!-- slide: 59 -->
 # 怎样区分失调、增益误差、DNL 与 INL？
 
 <div class="figure-explainer compact">
@@ -1693,7 +1262,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 81 -->
+<!-- slide: 60 -->
 # 手算 DNL：码宽偏离 1 LSB 多少
 
 <div class="compare">
@@ -1722,7 +1291,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 82 -->
+<!-- slide: 61 -->
 # 匀速斜坡输入时，码宽越大，计数越多
 
 <div class="flow">
@@ -1743,29 +1312,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 83 -->
-# IEEE 1057 提供码箱与测试术语，但教材版本是 1994
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>教材使用</h3>
-    <p>[1] 以 IEEE 1057-1994 组织波形记录器术语、码箱、静态转换电平、正弦拟合和频域测试。</p>
-    <p>教材概括该版本覆盖 39 项规格和 17 类测试方法。</p>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>边界</h3>
-    <p>这些术语适合建立 ADC 术语体系，但不能把 1994 版条款当成当前规范。</p>
-    <p>记录长度、噪声和激励纯度会改变估计不确定度。</p>
-  </div>
-</div>
-
-<div class="callout warning">“39 项 / 17 类”是对教材所讲 1994 版的概述，不是对所有现行标准版本的永久描述。</div>
-
-<span class="source">[1] §11.3.4–11.3.6，印刷页 652–658；历史版本见 [5]</span>
-
----
-
-<!-- slide: 84 -->
+<!-- slide: 62 -->
 # 标准范围要分清：1057 面向波形记录器，ADC 专用术语现由 1241 承担
 
 <div class="compare">
@@ -1787,7 +1334,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 85 -->
+<!-- slide: 63 -->
 # IEEE 1149.4 把数字边界扫描思想扩到模拟边界模块和测试总线
 
 <div class="flow">
@@ -1808,7 +1355,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 86 -->
+<!-- slide: 64 -->
 # 如何读 1149.4 开短路测试：H→L→H 是为了证明驱动真的连接
 
 <div class="figure-explainer compact">
@@ -1828,7 +1375,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 87 -->
+<!-- slide: 65 -->
 # 扩展互连测量把无源器件看成一个复阻抗
 
 <div class="formula">
@@ -1848,7 +1395,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 88 -->
+<!-- slide: 66 -->
 # 怎样根据静态和动态测试结果判定 ADC 是否合格？
 
 <div class="grid-3">
@@ -1876,7 +1423,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 89 -->
+<!-- slide: 67 -->
 # 课堂练习 3：为 ADC 终测建立测试记录表
 
 <div class="exit-card">
@@ -1896,7 +1443,7 @@ footer: '第 7 章 · 边界扫描、核级测试与混合信号测试'
 
 ---
 
-<!-- slide: 90 -->
+<!-- slide: 68 -->
 <!-- _class: dense -->
 # 本章结论与参考文献
 
