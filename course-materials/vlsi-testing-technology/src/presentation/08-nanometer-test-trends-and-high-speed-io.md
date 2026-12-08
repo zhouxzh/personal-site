@@ -53,26 +53,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 三节课采用相同的分析步骤
-
-<div class="lesson-template">
-  <div><strong>1 · 工程问题 0–5′</strong><span>先提出一个必须回答的工程问题。</span></div>
-  <div><strong>2 · 概念 5–15′</strong><span>定义对象、物理量和模型假设。</span></div>
-  <div><strong>3 · 机制 15–24′</strong><span>把刺激、传播、观测和判据连成一条链。</span></div>
-  <div><strong>4 · 手算 24–34′</strong><span>用一组可检查数字走完一次推理。</span></div>
-  <div><strong>5 · 限制 34–40′</strong><span>说明模型外风险与结论适用范围。</span></div>
-  <div><strong>6 · 课堂练习 40–45′</strong><span>用于新的器件或接口并写下未知项。</span></div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">结果分栏</span>
-  2006 教材事实 ≠ 通用公式推导 ≠ 当期标准状态 ≠ 研究声称 ≠ 课程实测
-</div>
-
-<p class="small">时间标注是内容容量评审估计，不是课堂实测时长。</p>
-
----
-
 <!-- _class: divider -->
 <!-- _header: '' -->
 
@@ -98,79 +78,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
     <div class="scene-fact"><strong>约束</strong><span>不能把“更慢也能过”当成无害；也不能把一次失败直接称为物理根因。</span></div>
   </div>
 </div>
-
----
-
-# 先写清楚测什么、在什么条件下测、凭什么判定
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>对象</h3>
-    <p>明确测的是门、路径、互连、供电网络还是存储状态。</p>
-  </div>
-  <div class="concept">
-    <h3>条件</h3>
-    <p>写明时钟周期、向量对、温度、电压、活动模式与采样时刻。</p>
-  </div>
-  <div class="concept">
-    <h3>判据</h3>
-    <p>给出无故障基线、允许误差和“何种结果能排除哪条假设”。</p>
-  </div>
-</div>
-
-<div class="callout question">一份有效报告至少同时包含：现象、模型、测试条件、支持现象、未解释现象和下一步区分实验。</div>
-
----
-
-# 先校准五个词：速度问题的对象不是同一个“故障”
-
-<div class="grid-2">
-  <div class="concept">
-    <h3>缺陷 / 故障</h3>
-    <p>缺陷是硅片或封装中的物理异常；故障是为推理而选用的行为模型。</p>
-  </div>
-  <div class="concept">
-    <h3>错误 / 失效</h3>
-    <p>错误是模型或电路状态偏离；失效是它传播到规格可观察层并造成不可接受结果。</p>
-  </div>
-  <div class="concept">
-    <h3>路径与裕量</h3>
-    <p>路径是门与互连的有序集合；裕量是时钟窗口与路径延迟之间的剩余时间。</p>
-  </div>
-  <div class="concept">
-    <h3>瞬态 / 退化</h3>
-    <p>软错误不可按普通缺陷筛除；老化与参数漂移又可能在寿命期内改变同一路径的裕量。</p>
-  </div>
-</div>
-
-<span class="source">概念链依据：[1] 12.1–12.3 节，印刷页 680–705</span>
-
----
-
-# 2006 年教材提供的是历史基线，不是 2026 年工艺现状
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>[1] 记录的时代判断</h3>
-    <ul>
-      <li>特征尺寸从 4 μm 走向 65 nm。</li>
-      <li>讨论亿级晶体管与 GHz 级 SoC。</li>
-      <li>互连、供电、变异和软错误进入测试议题。</li>
-      <li>近端挑战按 ≥45 nm、至 2010 年划分。</li>
-    </ul>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>适用范围</h3>
-    <ul>
-      <li>用它解释问题为何从逻辑值扩展到物理量。</li>
-      <li>不把节点预测当作今天的产品事实。</li>
-      <li>不把当时成本比例外推为当前成本。</li>
-      <li>现代工艺和标准结论必须另查当期资料。</li>
-    </ul>
-  </div>
-</div>
-
-<span class="source">历史依据：[1] 12.1 节，印刷页 679–685</span>
 
 ---
 
@@ -286,21 +193,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 模型选择首先取决于“要解释哪一类逃逸”
-
-| 观察到的工程问题 | 优先模型 | 还需要的时间信息 | 不能直接推出 |
-|---|---|---|---|
-| 某门端点明显慢，短路径也能捕获 | Transition | 两向量与捕获时刻 | 所有长路径都已覆盖 |
-| 缺陷量级与剩余裕量都重要 | Gate-delay | 缺陷增量、路径延迟、有效裕量 | 多门小缺陷一定可分 |
-| 分布式小缺陷累积导致关键路径超时 | Path-delay | 可敏化长路径集合 | 全部路径可枚举测试 |
-| 不同芯片实例关键路径不同 | Statistical timing | 相关的延迟概率模型 | 一个最坏路径代表所有芯片 |
-
-<div class="callout">模型越细不等于自动获得更高覆盖；还要有对应的图形、敏化条件和观测时刻。</div>
-
-<span class="source">[1] 12.2 节，印刷页 685–692</span>
-
----
-
 # 图示：at-speed 测试必须同时安排“跳变”和“捕获”
 
 <div class="figure-explainer compact">
@@ -389,21 +281,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 延迟测试策略不是模型二选一，而是按逃逸风险分层组合
-
-<div class="timeline">
-  <div><strong>功能向量</strong><span>在系统速度附近执行，并单独评估其 transition fault 覆盖，而不是假定功能测试天然覆盖延迟。</span></div>
-  <div><strong>Transition ATPG</strong><span>补齐尚未检测的端点跳变故障，成本较低，但必须管理短路径选择。</span></div>
-  <div><strong>长路径 / 统计路径</strong><span>针对分布式小延迟、临界裕量和实例相关关键路径增加覆盖。</span></div>
-  <div><strong>完整性条件</strong><span>检查最坏活动、供电噪声、串扰和时钟不确定度是否改变捕获结果。</span></div>
-</div>
-
-<div class="callout">教材提出的组合思路是以成本换覆盖层次，而不是宣称某一种测试已经足够。层与层之间仍需去重、排序和说明未覆盖项。</div>
-
-<span class="source">[1] 12.2.2–12.2.3 节，印刷页 689–692</span>
-
----
-
 # Faster-than-at-speed 会制造额外风险，因此必须说明屏蔽与退速复测
 
 <div class="compare">
@@ -443,27 +320,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 </div>
 
 <span class="source">[1] 12.3.1 节，印刷页 692–696</span>
-
----
-
-# 完整性损失可以概念化为“越界面积”
-
-<div class="formula">
-  <span class="formula-label">幅度边界的越界量</span>
-  IL<sub>V</sub> = Σ<sub>i</sub> ∫<sub>b<sub>i</sub></sub><sup>e<sub>i</sub></sup> |f(t) − V<sub>limit</sub>| dt
-</div>
-
-<p>也可分别写成上界 <code>max(f(t)−V<sub>H</sub>,0)</code> 和下界 <code>max(V<sub>L</sub>−f(t),0)</code>；时间窗口违规则按时间量单独积分。</p>
-
-<div class="grid-3">
-  <div class="concept"><h3>V<sub>H</sub> / V<sub>L</sub></h3><p>定义的电压安全上下界。</p></div>
-  <div class="concept"><h3>f(t)</h3><p>被测节点实际波形或可观测代理量。</p></div>
-  <div class="concept"><h3>[b<sub>i</sub>,e<sub>i</sub>]</h3><p>波形越出安全区的连续时间区间。</p></div>
-</div>
-
-<div class="callout warning">这是概念模型。实际实现必须说明正负越界如何累计、采样带宽、阈值和观测点；不能把面积直接换算成产品寿命或良率。</div>
-
-<span class="source">[1] 12.3.1.1 节，印刷页 693–696</span>
 
 ---
 
@@ -533,6 +389,25 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <span class="source">[1] 12.3.3–12.3.4 节，印刷页 698–705</span>
 
 ---
+
+
+# 实例：TI 怎样区分 ADC 的瞬态错误？
+
+<div class="compare">
+<figure style="margin:0;text-align:center">
+<img src="assets/ch07/ti-adc-test-socket.jpg" alt="安装在开盖测试插座中的 ADC" style="width:100%;height:245px;object-fit:contain">
+<figcaption style="font-size:17px">来源：<a href="https://www.ti.com/lit/rr/slay056/slay056.pdf#page=2">TI，SLAY056，图 3</a></figcaption>
+</figure>
+<div class="compare-panel">
+<p>TI 对这颗 ADC 进行重离子照射，同时观察输出码、功能状态与供电电流。</p>
+<p>输出偶发异常且马上恢复、功能中断需恢复、供电电流异常升高，是三类不同的观测结果。报告分别统计单粒子翻转、功能中断和闩锁。</p>
+</div>
+</div>
+
+<div class="callout question">如果只在照射结束后读一次输出，最容易漏掉哪一类事件？</div>
+
+---
+
 
 # Q = CV 只说明节点储能，不能单独预测 SER
 
@@ -611,16 +486,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 速度问题的五个常见误解
-
-<div class="misconception"><strong>误解 1：</strong>固定型覆盖率高，at-speed 就不需要单独证明。<em>事实：</em>静态逻辑传播不等于在目标周期内到达。</div>
-<div class="misconception"><strong>误解 2：</strong>做了 transition 测试，就覆盖了长路径。<em>事实：</em>模型可能选择短路径，需报告路径裕量和敏化条件。</div>
-<div class="misconception"><strong>误解 3：</strong>波形有振铃就是失效。<em>事实：</em>必须定义幅度、时间和接收器判据。</div>
-<div class="misconception"><strong>误解 4：</strong>软错误也能像固定型故障一样在终测中逐个筛掉。<em>事实：</em>它是低概率瞬态，需要在线检测或容错。</div>
-<div class="misconception"><strong>误解 5：</strong>统计时序给出一个最坏值就够了。<em>事实：</em>相关性、分布和实例差异决定路径选择。</div>
-
----
-
 # 课堂练习 1：把“目标频率失败”写成验证流程
 
 <div class="exit-card">
@@ -649,46 +514,14 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <p>用 FPGA、MEMS、高速 I/O 与 RF 建立对象—刺激—响应—规格链。</p>
 
 ---
+# USB 2.0：能枚举，还要测什么？
 
-# 案例 2：首件板所有直流连通都正常，为何仍不能放行
+<figure style="margin:0;text-align:center">
+<img src="assets/ch08/tek-usb2-bench.jpg" alt="USB 2.0 示波器、夹具与报告界面" style="display:block;width:100%;height:300px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://download.tek.com/datasheet/MSO6-Series_Datasheet-48W613536.pdf#page=18">Tektronix，6 Series MSO 数据手册，第 18 页</a></figcaption>
+</figure>
 
-<div class="storyboard">
-  <div class="story-card">
-    <span class="scene">首件板验证</span>
-    <blockquote>“教学用传感器网关包含 FPGA 胶合逻辑、电容式 MEMS 加速度计、串行链路和 RF 前端。上电和直流连通测试通过，但系统验收只在特定流量与机械振动下失败。”</blockquote>
-    <p class="stakes">如果直接把失败归咎于 RF，可能错过配置位、机械吸合、采样相位或协议层的真实风险。</p>
-  </div>
-  <div class="scene-facts">
-    <div class="scene-fact"><strong>已知</strong><span>各模块能上电；系统级响应在组合条件下异常。</span></div>
-    <div class="scene-fact"><strong>未知</strong><span>哪一个对象违反规格，以及异常来自模块内部还是接口。</span></div>
-    <div class="scene-fact"><strong>约束</strong><span>首件阶段只有一次完整拆解机会，先做能区分对象的观测。</span></div>
-  </div>
-</div>
-
----
-
-# 先列“测试对象—观察量”对应表，不先排模块嫌疑榜
-
-<div class="grid-2">
-  <div class="concept">
-    <h3>FPGA</h3>
-    <p>配置位、LUT/FF、布线开关、专用核。<br>观察：配置回读、功能响应、BIST 结果、故障位置。</p>
-  </div>
-  <div class="concept">
-    <h3>MEMS</h3>
-    <p>位移、差分电容、对称性和机械稳定。<br>观察：调制电压、中心质量电压、灵敏度与相位。</p>
-  </div>
-  <div class="concept">
-    <h3>高速 I/O</h3>
-    <p>眼图开口、相位裕量、抖动和误码。<br>观察：时间有效窗口、BER、环回与协议状态。</p>
-  </div>
-  <div class="concept">
-    <h3>RF 前端</h3>
-    <p>增益、噪声、线性度、频谱与调制质量。<br>观察：频率、功率、阻抗和协议条件绑定后的指标。</p>
-  </div>
-</div>
-
-<p class="small">这张表的目的不是列仪器，而是说明“哪个物理量能反驳哪个候选原因”。四类对象仍采用“刺激—访问—响应—判据”这组共同步骤。</p>
+照片中，桌面小板是测试夹具，线缆把信号送到示波器。左屏显示测试报告。能枚举只说明这次通信可以建立，发射波形还要按规定的测试点和条件检查。
 
 ---
 
@@ -956,16 +789,14 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <span class="source">[1] 12.6.1 节，印刷页 721–724</span>
 
 ---
+# 读 TI 的 USB 2.0 实测眼图
 
-# Eye、jitter 与 BER 是同一链路质量的不同投影
+<figure style="margin:0;text-align:center">
+<img src="assets/ch08/ti-usb2-eye.png" alt="TI USB 2.0 主机发射眼图，蓝色轨迹避开红色模板区域" style="display:block;width:100%;height:300px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://www.ti.com/lit/an/sprab15/sprab15.pdf#page=7">TI，SPRAB15，图 3；判定见表 6</a></figcaption>
+</figure>
 
-<div class="grid-3">
-  <div class="metric"><strong>Eye</strong><h3>可采样区域</h3><p>幅度与时间开口，通常由大量叠加波形得到。</p></div>
-  <div class="metric"><strong>Jitter</strong><h3>边沿位置变化</h3><p>确定性抖动与随机抖动共同压缩判决窗口。</p></div>
-  <div class="metric"><strong>BER</strong><h3>错误发生频率</h3><p>必须连同误码定义、样本量、置信度和测试时间解释。</p></div>
-</div>
-
-<div class="callout">“眼图看起来很大”不能自动推出低 BER；“短时间零误码”也不能自动推出 BER 上限满足规格。</div>
+蓝线是多个比特周期的叠加，红色是模板禁入区。480 Mb/s 的一个比特约为 2.08 ns。先看轨迹是否侵入模板，再看边沿在横轴上散布了多宽。TI 报告将本项判为通过，接收端误码率须另测。
 
 ---
 
@@ -989,17 +820,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 </div>
 
 <span class="source">[1] 12.6.3 节，印刷页 725–727</span>
-
----
-
-# 高速 I/O 的四个常见误解
-
-<div class="misconception"><strong>误解：</strong>只要链路能环回，BER 就得到证明。<em>事实：</em>直接环回可能绕过封装、连接器、长信道、均衡和真实噪声。</div>
-<div class="misconception"><strong>误解：</strong>零错误就是零误码率。<em>事实：</em>有限观测只能给出置信上限，不能证明概率严格为零。</div>
-<div class="misconception"><strong>误解：</strong>眼图张得开就覆盖所有抖动类型。<em>事实：</em>周期性、数据相关、占空比和随机抖动需要不同激发与分析。</div>
-<div class="misconception"><strong>误解：</strong>PHY 通过就能放行整条链路。<em>事实：</em>初始化、训练、流控、纠错和重传属于更高层检查。</div>
-
-<span class="source">方法边界：[1] 12.6.3–12.6.4 节，印刷页 725–728；其余为一般判据分层</span>
 
 ---
 
@@ -1140,33 +960,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 异质对象不能用同一张“通过”证书
-
-| 对象 | 不可替代的观察量 | 单看会误解什么 |
-|---|---|---|
-| FPGA | 配置状态、逻辑/布线响应与定位 | 用户应用正常不等于全资源可测 |
-| MEMS | 位移代理、灵敏度、左右对称 | 引脚连通不等于机械结构健康 |
-| 高速 I/O | 时间有效窗口、抖动、BER 与协议状态 | 一次环回不等于真实信道最坏条件 |
-| RF | 频率/功率条件下的增益、NF、TOI、ACPR、EVM | 模块指标好不等于系统灵敏度合格 |
-
-<div class="callout warning">同一句“接口失败”落在不同对象上，需要完全不同的刺激、传播路径和判据。</div>
-
----
-
-# 第二课结论：先建立可观测性，再讨论系统级因果
-
-<div class="takeaways">
-  <li>FPGA 测试必须同时覆盖可编程逻辑、布线、配置位与专用核。</li>
-  <li>MEMS 的响应是机电耦合量；灵敏度与对称性 BIST 都需要激励和校准条件。</li>
-  <li>高速 I/O 从公共时钟走向源同步和嵌入式时钟，测试对象也从逻辑变为时间、抖动与 BER。</li>
-  <li>RF 模块指标与系统指标分层；频率、功率、阻抗和调制必须随数值一起报告。</li>
-  <li>下一课把对象扩展到堆叠裸片、嵌入式仪器、在役风险与数据驱动方法。</li>
-</div>
-
-<span class="source">历史内容依据：[1] 12.4–12.7 节，印刷页 706–736</span>
-
----
-
 # 课堂练习 2：为异质首件选择一个“能反驳假设”的实验
 
 <div class="exit-card">
@@ -1194,101 +987,14 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 <p>用当期标准状态、综合测试表与置信度计算限定现代补充。</p>
 
 ---
+# imec 混合键合：截面看什么，电测看什么
 
-# 案例 3：已知合格裸片封装后失败，供应商给出的数据足以放行吗
+<figure style="margin:0;text-align:center">
+<img src="assets/ch08/imec-d2w-sem.jpg" alt="imec 裸片到晶圆混合键合试样的截面 SEM 图，标出 2 微米节距" style="display:block;width:100%;height:300px;object-fit:contain">
+<figcaption style="font-size:18px">来源：<a href="https://www.imec-int.com/en/press/imec-demonstrates-die-wafer-hybrid-bonding-cu-interconnect-pad-pitch-2mm">imec，2024 年 ECTC 成果说明，图 1</a></figcaption>
+</figure>
 
-<div class="storyboard">
-  <div class="story-card">
-    <span class="scene">堆叠封装评审</span>
-    <blockquote>“四颗裸片通过各自的预键合测试，装配成 2.5D 教学样件后系统失败。供应方提供 1838 访问结构、1687 仪器日志和一份 AI 异常分类报告，要求批准下一批试产。”</blockquote>
-    <p class="stakes">必须把行政标准状态、协议能力、测试覆盖、实际日志和模型性能分开，不能把“有标准”当成“已证明”。</p>
-  </div>
-  <div class="scene-facts">
-    <div class="scene-fact"><strong>已知</strong><span>预键合、装配、封装后与在役观测处于不同阶段。</span></div>
-    <div class="scene-fact"><strong>未知</strong><span>层间互连、裸片交互、测试逃逸、模型漂移和日志完整性。</span></div>
-    <div class="scene-fact"><strong>约束</strong><span>下一批试产决定必须在信息缺口、返工成本和逃逸风险之间做出。</span></div>
-  </div>
-</div>
-
----
-
-# 条件放行：测试记录表与残余风险
-
-<div class="grid-3">
-  <div class="concept">
-    <h3>已确认</h3>
-    <p>有明确来源、版本、条件和可检查结果的事实。</p>
-  </div>
-  <div class="concept">
-    <h3>材料声称</h3>
-    <p>供应方或论文给出结论，但缺少原始数据、适用范围或独立复现。</p>
-  </div>
-  <div class="concept">
-    <h3>未解决</h3>
-    <p>只有计划、标准编号、模型输出或单张图像，不能推出性能与可靠性。</p>
-  </div>
-</div>
-
-<div class="formula">
-  <span class="formula-label">结论格式</span>
-  放行 / 条件放行 / 拒绝 = 结论 + 判定依据 + 剩余风险 + 下一道验证门
-</div>
-
----
-
-# 标准编号、行政状态、协议能力与产品有效性是四个断言
-
-<div class="timeline">
-  <div><strong>编号</strong><span>例如 1838、1687、1500；只说明文档身份。</span></div>
-  <div><strong>状态</strong><span>Active Standard、Inactive-Reserved 或 Active PAR，是访问日的行政记录。</span></div>
-  <div><strong>能力</strong><span>标准定义了哪些访问、描述或控制机制；不证明某产品已经实现全部机制。</span></div>
-  <div><strong>有效性</strong><span>必须由具体设计、测试图形、日志、覆盖与实验结果支持。</span></div>
-</div>
-
-<div class="callout warning">“标准是 Active”不能写成“该芯片的 3D 互连已被完整测试”；“某工具支持”也不能推出覆盖率或诊断质量。</div>
-
----
-
-# 图示：现代补充必须放在判定依据层次上阅读
-
-<div class="figure-explainer compact">
-  <figure><img src="assets/ch08/evidence-ladder.svg" alt="教材、公式、标准、研究工具与产品实测的判定依据层次"></figure>
-  <div class="readout">
-    <h3>图示说明</h3>
-    <ul>
-      <li>教材历史、公式、标准、研究和产品数据属于不同层。</li>
-      <li>下层存在不能自动证明上层有效。</li>
-      <li>每个现代结论都要写明来源级别。</li>
-    </ul>
-    <p>标准存在、工具实现、产品覆盖和实测性能不是同一断言。</p>
-  </div>
-</div>
-
----
-
-# 2006 年教材的预测不能倒填成后来事实
-
-<div class="compare">
-  <div class="compare-panel">
-    <h3>[1] 的历史陈述</h3>
-    <ul>
-      <li>讨论 90 nm 设计采用 at-speed scan、压缩等趋势。</li>
-      <li>预测到 2018 年大量硅片内嵌 BIST。</li>
-      <li>把 AMS 测试时间、逻辑 BIST 等列为当时挑战。</li>
-    </ul>
-  </div>
-  <div class="compare-panel highlight">
-    <h3>正确读法</h3>
-    <ul>
-      <li>“预测”只能作为 2006 年的判断。</li>
-      <li>不能把 2018 年预测改写成 2018 年实测普及率。</li>
-      <li>当前产品采用率必须由当期产业数据或实验支持。</li>
-      <li>教材年代不能代表现代标准状态。</li>
-    </ul>
-  </div>
-</div>
-
-<span class="source">历史依据：[1] 12.8 节，印刷页 737–738</span>
+图中 2 µm 是相邻焊盘的节距。imec 对试样另报 Kelvin 电测合格率高于 85%，菊花链电测合格率高于 70%。前者用于检查局部连接电阻，后者检查串联连接；任一处开路都可能让整链失败。两项比例都针对试样。
 
 ---
 
@@ -1524,17 +1230,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# AI 输出要跨过数据、泛化、因果和签核四道门
-
-<div class="misconception"><strong>数据门：</strong>训练集是否覆盖真实工艺、缺陷、测试条件和漂移？</div>
-<div class="misconception"><strong>泛化门：</strong>留出集是否按批次、芯片或时间隔离，而非随机打散造成泄漏？</div>
-<div class="misconception"><strong>因果门：</strong>高相关特征是否只是良率、版图区域或测试程序的代理？</div>
-<div class="misconception"><strong>签核门：</strong>模型预测准确率是否与故障覆盖率、逃逸率和物理定位收益建立可复现关系？</div>
-
-<div class="callout warning">一个模型能分类历史日志，不等于它能证明新芯片合格。任何性能数字都必须绑定数据集、基线、版本和验证协议。</div>
-
----
-
 # 手算 4：预键合逃逸如何被堆叠规模放大
 
 <div class="compare">
@@ -1598,22 +1293,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 全课程综合表把“测试对象”对应到“可检查结果”
-
-| 对象 | 主要风险 | 模型/判据 | 访问 | 观察 | 代价 |
-|---|---|---|---|---|---|
-| 数字逻辑 | 固定型、桥接、延迟 | 故障模型、路径裕量 | scan/BIST | 失败向量、签名、时序 | 图形、面积、功耗 |
-| 存储器 | 单元阵列、地址/数据、修复 | March 类、BIRA/BISR | MBIST | 失败地址与修复率 | 时间、冗余、分析 |
-| FPGA | 配置、逻辑、布线 | stuck-on/off、逻辑与布线 BIST | 配置与回读 | BIST 结果、定位分辨率 | 配置次数、面积 |
-| SerDes | 抖动、损耗、相位、BER | 时间预算、眼图、统计误码 | 环回、内建监测 | T<sub>vb</sub>/T<sub>va</sub>、BER | 仪器、样本量、协议 |
-| RF | 增益、噪声、非线性 | 频域与调制指标 | 射频端口、片内传感器 | NF、TOI、ACPR、EVM | 匹配、校准、测试时间 |
-| MEMS | 位移、吸合、对称 | 机电耦合、灵敏度/对称 | 驱动/传感极板 | 中心电压、相位、灵敏度 | 激励、校准、机械模型 |
-| 2.5D/3D | 层间互连、装配、访问 | 结构/互连故障、堆叠风险 | 1838、1500、1687 | 各阶段日志与隔离结果 | 封装良率、诊断分辨率 |
-
-<div class="callout warning">表中每一格都必须有来源和条件；“有方法”不等于“已覆盖该对象全部缺陷”。</div>
-
----
-
 # 图示：一个异质 SoC 的验证流程需要多种访问机制并存
 
 <div class="figure-explainer compact">
@@ -1630,39 +1309,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 </div>
 
 <span class="source">现代标准角色：[5]–[11]；图示为课程综合，不代表某产品实现</span>
-
----
-
-# 现代结论的结论限制：必须保留的限定语
-
-<div class="grid-2">
-  <div class="concept">
-    <h3>可以写</h3>
-    <p>“按 2026-10-26 的课程资料记录，IEEE 1838-2019 为 Active Standard。”</p>
-  </div>
-  <div class="concept">
-    <h3>不能写</h3>
-    <p>“所有 3D 产品都已按 1838 完整测试”或“有 1838 入口就没有层间逃逸”。</p>
-  </div>
-  <div class="concept">
-    <h3>可以写</h3>
-    <p>“1687 提供仪器网络结构描述与操作语言的一类架构入口。”</p>
-  </div>
-  <div class="concept">
-    <h3>不能写</h3>
-    <p>“1687-2014 是当前 Active Standard”或“IJTAG 日志已证明覆盖全部风险”。</p>
-  </div>
-  <div class="concept">
-    <h3>可以写</h3>
-    <p>“研究表明机器学习可用于测试生成、预测和诊断的问题建模。”</p>
-  </div>
-  <div class="concept">
-    <h3>不能写</h3>
-    <p>“某 AI 方法普遍提高覆盖率、良率或诊断命中率”，除非给出可复现条件与结果。</p>
-  </div>
-</div>
-
-<div class="callout warning">凡是没有当期标准日期、具体产品条件或复现实验的数字，都应标为材料声称或未解决，而不是课程实测事实。</div>
 
 ---
 
@@ -1692,30 +1338,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 
 ---
 
-# 现代测试议题的五个常见误解
-
-<div class="misconception"><strong>误解 1：</strong>Known Good Die 相加就得到 Known Good Stack。<em>事实：</em>层间、装配、交互与逃逸仍会增加新风险。</div>
-<div class="misconception"><strong>误解 2：</strong>标准编号更新，就证明产品能力更新。<em>事实：</em>标准、实现、工具支持和实测结果是不同层次。</div>
-<div class="misconception"><strong>误解 3：</strong>在线监测一定能定位根因。<em>事实：</em>监测器自身、阈值、采样和响应策略都必须验证。</div>
-<div class="misconception"><strong>误解 4：</strong>AI 预测准确率高，就等于测试覆盖率提高。<em>事实：</em>预测指标与逃逸率、物理定位和签核收益不是同一个量。</div>
-<div class="misconception"><strong>误解 5：</strong>BER 测试时间短，就说明链路可靠。<em>事实：</em>有限样本只给置信上限，模型假设也很关键。</div>
-
----
-
-# 第三课结论：现代补充不是替换历史，而是增加验证层
-
-<div class="takeaways">
-  <li>2006 教材解释延迟、完整性、变异、软错误、FPGA、MEMS、I/O 与 RF 的问题结构；具体工艺和预测必须历史化。</li>
-  <li>2.5D/3D 把测试拆成 pre-bond、inter-die、post-bond 与封装系统多个测试阶段。</li>
-  <li>1838、1500、1450 与 1687 系列承担不同的访问、核测试壳、数据交换和仪器网络角色；状态必须注明日期。</li>
-  <li>低功耗测试、在役测试与机器学习增加新观测能力，也增加校准、泛化与数据治理成本。</li>
-  <li>综合表的每一行都应回答：对象、风险、模型、访问、观察、代价、结论限制。</li>
-</div>
-
-<span class="source">历史基线：[1] 印刷页 679–738；现代标准与研究方向：[2]–[11]</span>
-
----
-
 # 课堂练习 3：为一次条件放行写测试记录表
 
 <div class="exit-card">
@@ -1731,26 +1353,6 @@ footer: '第 8 章 · 纳米测试议题与高速接口'
 </div>
 
 <div class="callout question">课堂练习：如果一份报告不能说明“数据来自哪一层、适用于哪个版本、还缺什么”，它就不能支撑放行决定。</div>
-
----
-
-# 三节课共用一条结论：测试选择就是验证成本的选择
-
-<div class="flow">
-  <div class="flow-step">物理风险</div>
-  <div class="flow-step">对象模型</div>
-  <div class="flow-step">刺激与访问</div>
-  <div class="flow-step">可观测响应</div>
-  <div class="flow-step">代价与置信度</div>
-</div>
-
-<div class="grid-3">
-  <div class="concept"><h3>速度问题</h3><p>用路径裕量、完整性、变异与软错误边界替代单一固定型结论。</p></div>
-  <div class="concept"><h3>异质对象</h3><p>用 FPGA 配置、MEMS 位移、I/O 时间和 RF 频域指标建立分层观测。</p></div>
-  <div class="concept"><h3>现代系统</h3><p>用 2.5D/3D 阶段、标准访问、在役监测与测试数据限定可放行范围。</p></div>
-</div>
-
-<div class="callout">真正专业的结论不是“测过了”，而是“在这些对象、条件、假设和置信度下，哪些风险已被排除，哪些仍未知”。</div>
 
 ---
 
