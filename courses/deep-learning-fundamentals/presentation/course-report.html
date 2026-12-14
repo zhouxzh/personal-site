@@ -44,8 +44,8 @@ blockquote { margin:16px 0; border-left:6px solid #da8f35; background:#fbefd9; c
 <header>深度学习基础　/　昇腾 310B 版</header>
 
 <h1 id="%E8%AF%BE%E7%A8%8B%E6%8A%A5%E5%91%8A">课程报告</h1>
-<p>从《昇腾 310B 实战》的 9 个实践案例中任选 1 个，阅读后围绕该案例撰写一份课程报告。</p>
-<p><strong>报告不少于 3000 字。</strong></p>
+<p>从《昇腾 310B 实战》的 9 个实践案例中任选 1 个，阅读后撰写一份理论分析报告。</p>
+<p><strong>不少于 3000 字，无需上板实测。</strong></p>
 <footer>课程报告</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="2" data-paginate="true" data-header="深度学习基础　/　昇腾 310B 版" data-footer="课程报告" data-lang="zh-CN" data-style="section { font: 28px/1.55 &quot;Microsoft YaHei&quot;,sans-serif; color:#193933; background:#fafbf7; padding:68px 76px 76px; justify-content:center; }
@@ -131,15 +131,12 @@ section.cover { background:#103e36; color:white; }
 blockquote { margin:16px 0; border-left:6px solid #da8f35; background:#fbefd9; color:#533914; padding:8px 22px; }
 ;" data-marpit-pagination-total="5">
 <header>深度学习基础　/　昇腾 310B 版</header>
-<h1 id="%E9%98%85%E8%AF%BB%E5%BB%BA%E8%AE%AE-%E8%BF%BD%E8%B8%AA%E4%B8%80%E6%AC%A1%E5%AE%8C%E6%95%B4%E7%9A%84%E8%BE%93%E5%85%A5%E5%92%8C%E8%BE%93%E5%87%BA">阅读建议　追踪一次完整的输入和输出</h1>
-<p>以案例 8《实时手势识别》为例，选取摄像头拍到的一帧画面，沿着它在系统中的处理过程阅读。</p>
-<ol>
-<li><strong>输入</strong>　摄像头采集的画面如何变成模型需要的数据？</li>
-<li><strong>推理</strong>　昇腾 310B 执行了哪些计算？模型给出了什么结果？</li>
-<li><strong>输出</strong>　程序怎样把模型输出变成用户看到的手势类别？</li>
-</ol>
+<h1 id="%E7%90%86%E8%AE%BA%E5%88%86%E6%9E%90%E5%8F%AF%E4%BB%A5%E4%BB%8E%E5%93%AA%E4%BA%9B%E9%97%AE%E9%A2%98%E5%B1%95%E5%BC%80">理论分析可以从哪些问题展开？</h1>
+<p><strong>应用场景</strong>　案例要解决什么问题？在这个场景中，速度、准确性和资源消耗哪一项更重要？为什么？</p>
+<p><strong>技术原理</strong>　结合课程知识，解释模型如何完成任务，以及昇腾 310B 在系统中承担的工作。</p>
+<p><strong>方案取舍</strong>　选一个可能影响效果的因素，比较两种处理方案，说明各自的优势、代价和适用条件。</p>
 <blockquote>
-<p>如果相邻两帧的识别结果不同，你会先检查什么？教材中的哪些信息能支持你的判断？</p>
+<p>可以完全依据教材和公开资料展开论证，无需运行代码、复现实验或提供实测数据。</p>
 </blockquote>
 <footer>课程报告</footer>
 </section>
@@ -177,11 +174,13 @@ section.cover { background:#103e36; color:white; }
 blockquote { margin:16px 0; border-left:6px solid #da8f35; background:#fbefd9; color:#533914; padding:8px 22px; }
 ;" data-marpit-pagination-total="5">
 <header>深度学习基础　/　昇腾 310B 版</header>
-<h1 id="%E5%86%99%E4%BD%9C%E5%BB%BA%E8%AE%AE-%E5%9B%B4%E7%BB%95%E4%B8%80%E4%B8%AA%E5%85%B7%E4%BD%93%E9%97%AE%E9%A2%98%E5%B1%95%E5%BC%80">写作建议　围绕一个具体问题展开</h1>
-<p><strong>交代背景</strong>　说清所选案例的应用场景、用户需求和你最想弄明白的问题。</p>
-<p><strong>分析方案</strong>　结合一个具体输入，解释模型的作用、关键处理步骤和昇腾 310B 在系统中的分工。</p>
-<p><strong>讨论结果</strong>　引用教材中的图表、数据或代码片段时标明出处，区分教材记录和自己的推断。</p>
-<p><strong>提出改进</strong>　选择一个可能出错的场景，说明改动思路，以及怎样判断改动是否有效。</p>
+<h1 id="%E7%A4%BA%E4%BE%8B-%E6%89%8B%E5%8A%BF%E8%AF%86%E5%88%AB%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BC%9A%E6%9C%89%E5%BB%B6%E8%BF%9F">示例　手势识别为什么会有延迟？</h1>
+<p>假设要为案例 8《实时手势识别》设计显示策略。用户保持同一个手势时，画面中的识别标签偶尔跳变，怎样让显示更稳定？</p>
+<p><strong>方案一　逐帧显示</strong>　每一帧都显示当前识别结果。手势切换时响应快，但一次误判就会让标签跳变。</p>
+<p><strong>方案二　最近五帧投票</strong>　取最近五帧中出现次数最多的类别。偶发误判的影响可能减小，但切换手势后，旧类别仍可能占多数。</p>
+<blockquote>
+<p>假设最近五帧依次为 A、A、A、B、B。逐帧显示已切换到 B，投票仍显示 A。这个例子说明了稳定性与响应速度之间的取舍。</p>
+</blockquote>
 <footer>课程报告</footer>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="深度学习基础　/　昇腾 310B 版" data-footer="课程报告" data-lang="zh-CN" data-style="section { font: 28px/1.55 &quot;Microsoft YaHei&quot;,sans-serif; color:#193933; background:#fafbf7; padding:68px 76px 76px; justify-content:center; }
@@ -218,13 +217,12 @@ section.cover { background:#103e36; color:white; }
 blockquote { margin:16px 0; border-left:6px solid #da8f35; background:#fbefd9; color:#533914; padding:8px 22px; }
 ;" data-marpit-pagination-total="5">
 <header>深度学习基础　/　昇腾 310B 版</header>
-<h1 id="%E5%AE%8C%E6%88%90%E6%8A%A5%E5%91%8A%E5%89%8D%E6%A0%B8%E5%AF%B9%E4%B8%A4%E7%82%B9">完成报告前，核对两点</h1>
-<ol>
-<li>是否已阅读《昇腾 310B 实战》中的一个案例，并围绕该案例完成一份课程报告？</li>
-<li>报告是否达到 <strong>3000 字</strong>？</li>
-</ol>
-<p>建议再读一遍自己的分析。读者能否从中看出你提出了什么问题、引用了哪些证据，以及你得出了什么结论？</p>
-<p><a href="#2">返回案例选择</a>　·　<a href="/courses/deep-learning-fundamentals/">返回课程首页</a></p>
+<h1 id="%E8%AF%BE%E7%A8%8B%E6%8A%A5%E5%91%8A%E6%8F%90%E4%BA%A4">课程报告提交</h1>
+<p>可直接将 <strong>不少于 3000 字</strong> 的理论分析报告全文发布到 <strong>昇腾社区博客</strong>，以博客文章的形式提交。</p>
+<p><strong>标题示例</strong>　《昇腾 310B 实时手势识别中的稳定性与响应速度分析》</p>
+<p><strong>引用与推断</strong>　标明教材和其他资料的出处。假设场景和理论推断应明确说明，避免写成实测结果。</p>
+<p><strong>公开发布前</strong>　请勿在文章中公开学号、手机号等个人信息。</p>
+<p><a href="https://www.hiascend.com/developer/blog" target="_blank" rel="noopener">前往昇腾社区博客</a>　·　<a href="#2">返回案例选择</a></p>
 <footer>课程报告</footer>
 </section>
 <script>!function(){"use strict";const t={h1:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"1"},style:"display: block; font-size: 2em; margin-block-start: 0.67em; margin-block-end: 0.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h2:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"2"},style:"display: block; font-size: 1.5em; margin-block-start: 0.83em; margin-block-end: 0.83em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h3:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"3"},style:"display: block; font-size: 1.17em; margin-block-start: 1em; margin-block-end: 1em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h4:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"4"},style:"display: block; margin-block-start: 1.33em; margin-block-end: 1.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h5:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"5"},style:"display: block; font-size: 0.83em; margin-block-start: 1.67em; margin-block-end: 1.67em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},h6:{proto:()=>HTMLHeadingElement,attrs:{role:"heading","aria-level":"6"},style:"display: block; font-size: 0.67em; margin-block-start: 2.33em; margin-block-end: 2.33em; margin-inline-start: 0px; margin-inline-end: 0px; font-weight: bold;"},span:{proto:()=>HTMLSpanElement},pre:{proto:()=>HTMLElement,style:"display: block; font-family: monospace; white-space: pre; margin: 1em 0; --marp-auto-scaling-white-space: pre;"}},e="data-marp-auto-scaling-wrapper",i="data-marp-auto-scaling-svg",n="data-marp-auto-scaling-container";class s extends HTMLElement{container;containerSize;containerObserver;svg;svgComputedStyle;svgPreserveAspectRatio="xMinYMid meet";wrapper;wrapperSize;wrapperObserver;constructor(){super();const t=t=>([e])=>{const{width:i,height:n}=e.contentRect;this[t]={width:i,height:n},this.updateSVGRect()};this.attachShadow({mode:"open"}),this.containerObserver=new ResizeObserver(t("containerSize")),this.wrapperObserver=new ResizeObserver((...e)=>{t("wrapperSize")(...e),this.flushSvgDisplay()})}static get observedAttributes(){return["data-downscale-only"]}connectedCallback(){this.shadowRoot.innerHTML=`\n<style>\n  svg[${i}] { display: block; width: 100%; height: auto; vertical-align: top; }\n  span[${n}] { display: table; white-space: var(--marp-auto-scaling-white-space, nowrap); width: max-content; }\n</style>\n<div ${e}>\n  <svg part="svg" ${i}>\n    <foreignObject><span ${n}><slot></slot></span></foreignObject>\n  </svg>\n</div>\n    `.split(/\n\s*/).join(""),this.wrapper=this.shadowRoot.querySelector(`div[${e}]`)??void 0;const t=this.svg;this.svg=this.wrapper?.querySelector(`svg[${i}]`)??void 0,this.svg!==t&&(this.svgComputedStyle=this.svg?window.getComputedStyle(this.svg):void 0),this.container=this.svg?.querySelector(`span[${n}]`)??void 0,this.observe()}disconnectedCallback(){this.svg=void 0,this.svgComputedStyle=void 0,this.wrapper=void 0,this.container=void 0,this.observe()}attributeChangedCallback(){this.observe()}flushSvgDisplay(){const{svg:t}=this;t&&(t.style.display="inline",requestAnimationFrame(()=>{t.style.display=""}))}observe(){this.containerObserver.disconnect(),this.wrapperObserver.disconnect(),this.wrapper&&this.wrapperObserver.observe(this.wrapper),this.container&&this.containerObserver.observe(this.container),this.svgComputedStyle&&this.observeSVGStyle(this.svgComputedStyle)}observeSVGStyle(t){const e=()=>{const i=(()=>{const e=t.getPropertyValue("--preserve-aspect-ratio");if(e)return e.trim();return`x${(({textAlign:t,direction:e})=>{if(t.endsWith("left"))return"Min";if(t.endsWith("right"))return"Max";if("start"===t||"end"===t){let i="rtl"===e;return"end"===t&&(i=!i),i?"Max":"Min"}return"Mid"})(t)}YMid meet`})();i!==this.svgPreserveAspectRatio&&(this.svgPreserveAspectRatio=i,this.updateSVGRect()),t===this.svgComputedStyle&&requestAnimationFrame(e)};e()}updateSVGRect(){let t=Math.ceil(this.containerSize?.width??0);const e=Math.ceil(this.containerSize?.height??0);void 0!==this.dataset.downscaleOnly&&(t=Math.max(t,this.wrapperSize?.width??0));const i=this.svg?.querySelector(":scope > foreignObject");if(i?.setAttribute("width",`${t}`),i?.setAttribute("height",`${e}`),this.svg&&(this.svg.setAttribute("viewBox",`0 0 ${t} ${e}`),this.svg.setAttribute("preserveAspectRatio",this.svgPreserveAspectRatio),this.svg.style.height=t<=0||e<=0?"0":""),this.container){const t=this.svgPreserveAspectRatio.toLowerCase();this.container.style.marginLeft=t.startsWith("xmid")||t.startsWith("xmax")?"auto":"0",this.container.style.marginRight=t.startsWith("xmi")?"auto":"0"}}}const r=(t,{attrs:e={},style:i})=>class extends t{constructor(...t){super(...t);for(const[t,i]of Object.entries(e))this.hasAttribute(t)||this.setAttribute(t,i);this._shadow()}static get observedAttributes(){return["data-auto-scaling"]}connectedCallback(){this._update()}attributeChangedCallback(){this._update()}_shadow(){if(!this.shadowRoot)try{this.attachShadow({mode:"open"})}catch(t){if(!(t instanceof Error&&"NotSupportedError"===t.name))throw t}return this.shadowRoot}_update(){const t=this._shadow();if(t){const e=i?`<style>:host { ${i} }</style>`:"";let n="<slot></slot>";const{autoScaling:s}=this.dataset;if(void 0!==s){n=`<marp-auto-scaling exportparts="svg:auto-scaling" ${"downscale-only"===s?"data-downscale-only":""}>${n}</marp-auto-scaling>`}t.innerHTML=e+n}}};let o;const a=()=>o??(o=!!document.createElement("div",{is:"marp-auto-scaling"}).outerHTML.startsWith("<div is"),o),l=Symbol();let c;const d="marpitSVGPolyfill:setZoomFactor,",h=Symbol(),g=Symbol();const p=()=>{const t="Apple Computer, Inc."===navigator.vendor,e=t?[v]:[],i={then:e=>(t?(async()=>{if(void 0===c){const t=document.createElement("canvas");t.width=10,t.height=10;const e=t.getContext("2d"),i=new Image(10,10),n=new Promise(t=>{i.addEventListener("load",()=>t())});i.crossOrigin="anonymous",i.src="data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2210%22%20height%3D%2210%22%20viewBox%3D%220%200%201%201%22%3E%3CforeignObject%20width%3D%221%22%20height%3D%221%22%20requiredExtensions%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%3E%3Cdiv%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2Fxhtml%22%20style%3D%22width%3A%201px%3B%20height%3A%201px%3B%20background%3A%20red%3B%20position%3A%20relative%22%3E%3C%2Fdiv%3E%3C%2FforeignObject%3E%3C%2Fsvg%3E",await n,e.drawImage(i,0,0),c=e.getImageData(5,5,1,1).data[3]<128}return c})().then(t=>{null==e||e(t?[v]:[])}):null==e||e([]),i)};return Object.assign(e,i)};let m,u;function v(t){const e="object"==typeof t&&t.target||document,i="object"==typeof t?t.zoom:t;window[g]||(Object.defineProperty(window,g,{configurable:!0,value:!0}),document.body.style.zoom=1.0001,document.body.offsetHeight,document.body.style.zoom=1,window.addEventListener("message",({data:t,origin:e})=>{if(e===window.origin)try{if(t&&"string"==typeof t&&t.startsWith(d)){const[,e]=t.split(","),i=Number.parseFloat(e);Number.isNaN(i)||(u=i)}}catch(t){console.error(t)}}));let n=!1;Array.from(e.querySelectorAll("svg[data-marpit-svg]"),t=>{var e,s,r,o;t.style.transform||(t.style.transform="translateZ(0)");const a=i||u||t.currentScale||1;m!==a&&(m=a,n=a);const l=t.getBoundingClientRect(),{length:c}=t.children;for(let i=0;i<c;i+=1){const n=t.children[i];if(n.getScreenCTM){const t=n.getScreenCTM();if(t){const i=null!==(s=null===(e=n.x)||void 0===e?void 0:e.baseVal.value)&&void 0!==s?s:0,c=null!==(o=null===(r=n.y)||void 0===r?void 0:r.baseVal.value)&&void 0!==o?o:0,d=n.children.length;for(let e=0;e<d;e+=1){const s=n.children[e];if("SECTION"===s.tagName){const{style:e}=s;e.transformOrigin||(e.transformOrigin=`${-i}px ${-c}px`),e.transform=`scale(${a}) matrix(${t.a}, ${t.b}, ${t.c}, ${t.d}, ${t.e-l.left}, ${t.f-l.top}) translateZ(0.0001px)`;break}}}}}}),!1!==n&&Array.from(e.querySelectorAll("iframe"),({contentWindow:t})=>{null==t||t.postMessage(`${d}${n}`,"null"===window.origin?"*":window.origin)})}function w({once:t=!1,target:e=document}={}){const i=function(t=document){if(t[h])return t[h];let e=!0;const i=()=>{e=!1,delete t[h]};Object.defineProperty(t,h,{configurable:!0,value:i});let n=[],s=!1;(async()=>{try{n=await p()}finally{s=!0}})();const r=()=>{for(const e of n)e({target:t});s&&0===n.length||e&&window.requestAnimationFrame(r)};return r(),i}(e);return t?(i(),()=>{}):i}m=1,u=void 0;const b=Symbol(),y=(e=document)=>{if("undefined"==typeof window)throw new Error("Marp Core's browser script is valid only in browser context.");if(((e=document)=>{const i=window[l];i||customElements.define("marp-auto-scaling",s);for(const n of Object.keys(t)){const s=`marp-${n}`,o=t[n].proto();a()&&o!==HTMLElement?i||customElements.define(s,r(o,{style:t[n].style}),{extends:n}):(i||customElements.define(s,r(HTMLElement,t[n])),e.querySelectorAll(`${n}[is="${s}"]`).forEach(t=>{t.outerHTML=t.outerHTML.replace(new RegExp(`^<${n}`,"i"),`<${s}`).replace(new RegExp(`</${n}>$`,"i"),`</${s}>`)}))}window[l]=!0})(e),e[b])return e[b];const i=w({target:e}),n=()=>{i(),delete e[b]},o=Object.assign(n,{cleanup:n,update:()=>y(e)});return Object.defineProperty(e,b,{configurable:!0,value:o}),o},f=document.currentScript;y(f?f.getRootNode():document)}();
