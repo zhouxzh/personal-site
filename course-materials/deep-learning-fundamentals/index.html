@@ -20,14 +20,18 @@
     h1 { font-size: clamp(42px, 8vw, 68px); line-height: 1.1; margin: 24px 0 20px; }
     h2 { border-top: 1px solid #dfe5d9; font-size: 24px; margin: 40px 0 16px; padding-top: 18px; }
     .intro { max-width: 660px; color: #536158; }
-    .download {
-      display: inline-block;
-      padding: 10px 20px;
-      background: #42683f;
-      color: #fff;
+    .chapter {
+      display: flex;
+      align-items: baseline;
+      gap: 1em;
+      padding: 16px 0;
+      border-bottom: 1px solid #dfe5d9;
+      color: #193933;
       text-decoration: none;
     }
-    .download:hover { background: #28453a; }
+    .chapter span { flex: none; color: #506414; font-size: .9em; }
+    .chapter::after { content: "→"; margin-left: auto; }
+    .chapter:hover, .chapter:focus-visible { background: #e9efdc; }
     @media (max-width: 600px) { main { padding-top: 44px; } }
   </style>
 </head>
@@ -39,10 +43,15 @@
     <p class="intro">建议先修 Python 基础、矩阵运算和导数。第 1–7 章可在普通电脑上用 CPU 完成，第 8 章需要昇腾 310B 设备和与板卡匹配的 CANN 环境。</p>
     <section aria-labelledby="slides-heading">
       <h2 id="slides-heading">教学课件</h2>
-      <h3>第 1 章　张量与自动微分</h3>
-      <p class="intro">通过两个样本的预测误差，学习张量运算、反向传播和梯度检查。内含三组 Python 练习与参考解答。</p>
-      <a class="download" href="presentation/01-tensors.html">打开网页课件</a>
-      <p class="intro">使用左右方向键翻页，按 F 切换全屏。</p>
+      <p class="intro">选择章节打开网页课件。用左右方向键翻页，按 F 切换全屏。</p>
+      <a class="chapter" href="presentation/01-tensors.html"><span>第 1 章</span> 张量与自动微分</a>
+      <a class="chapter" href="presentation/02-regression.html"><span>第 2 章</span> 线性回归与小批量训练</a>
+      <a class="chapter" href="presentation/03-classification.html"><span>第 3 章</span> 线性分类与评估</a>
+      <a class="chapter" href="presentation/04-mlp.html"><span>第 4 章</span> 多层感知机与反向传播</a>
+      <a class="chapter" href="presentation/05-checkpoints.html"><span>第 5 章</span> 模型组织与复现</a>
+      <a class="chapter" href="presentation/06-cnn.html"><span>第 6 章</span> 卷积神经网络</a>
+      <a class="chapter" href="presentation/07-onnx.html"><span>第 7 章</span> ONNX 导出与主机验证</a>
+      <a class="chapter" href="presentation/08-ascend.html"><span>第 8 章</span> 昇腾 310B 推理与结果对照</a>
       <p><a href="syllabus.pptx" download>下载全课程教学大纲（PPTX）</a></p>
     </section>
   </main>

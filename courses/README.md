@@ -30,7 +30,7 @@ licenses and attribution files with the translated material.
 再复制首页和大纲到对应快照，在仓库根目录运行 `npm test`。
 
 ```powershell
-npx --yes @marp-team/marp-cli@4.5.1 presentation/01-tensors.md --html --output ../../courses/deep-learning-fundamentals/presentation/01-tensors.html
+npx --yes @marp-team/marp-cli@4.5.1 --input-dir presentation --html --output ../../courses/deep-learning-fundamentals/presentation
 ```
 
 ## 昇腾 310B 开发教程
