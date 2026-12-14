@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>深度学习基础 | 周贤中</title>
-  <meta name="description" content="从神经网络的基本结构入手，学习模型训练和评估的基本方法。">
+  <title>深度学习基础（昇腾 310B 版） | 周贤中</title>
+  <meta name="description" content="深度学习基础教学大纲。用 Python 和 PyTorch 学习模型训练与评估，并在昇腾 310B 上部署和验证图像分类模型。">
   <link rel="icon" href="/favicon.ico">
   <style>
     :root {
@@ -20,9 +20,18 @@
     h1 { font-size: clamp(42px, 8vw, 68px); line-height: 1.1; margin: 24px 0 20px; }
     h2 { border-top: 1px solid #dfe5d9; font-size: 24px; margin: 40px 0 16px; padding-top: 18px; }
     .intro { max-width: 660px; color: #536158; }
-    .topics { padding-left: 1.4em; }
-    .topics li + li { margin-top: 8px; }
-    .status { color: #536158; }
+    .chapters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 410px), 1fr));
+      gap: 16px;
+    }
+    .chapter { border: 1px solid #dfe5d9; padding: 20px; }
+    .chapter h3 { line-height: 1.4; margin: 0 0 16px; }
+    .chapter dl { margin: 0; }
+    .chapter dt { color: #506414; font-weight: 700; }
+    .chapter dd { margin: 2px 0 12px; }
+    .chapter dd:last-child { margin-bottom: 0; }
+    .references { padding-left: 1.4em; }
     @media (max-width: 600px) { main { padding-top: 44px; } }
   </style>
 </head>
@@ -30,17 +39,108 @@
   <main>
     <nav aria-label="课程导航"><a href="../">← 返回课程目录</a></nav>
     <h1>深度学习基础</h1>
-    <p class="intro">从神经网络的基本结构入手，理解模型如何利用数据学习，以及如何判断训练结果能否泛化到新数据。</p>
-    <section aria-labelledby="topics-heading">
-      <h2 id="topics-heading">学习主题</h2>
-      <ul class="topics">
-        <li>神经网络的层、权重与激活函数</li>
-        <li>前向传播、损失函数与反向传播</li>
-        <li>梯度下降与模型训练</li>
-        <li>验证集、过拟合与模型评估</li>
+    <p class="intro">昇腾 310B 版。用 Python 和 PyTorch 从零实现基础模型，再把训练好的图像分类模型部署到昇腾 310B，比较主机与板端的推理结果。</p>
+    <p class="intro">建议先修 Python 基础、矩阵运算和导数。第 1–7 章可在普通电脑上用 CPU 完成，第 8 章需要昇腾 310B 设备和与板卡匹配的 CANN 环境。</p>
+    <section aria-labelledby="syllabus-heading">
+      <h2 id="syllabus-heading">教学大纲</h2>
+      <div class="chapters">
+        <article class="chapter">
+          <h3>第 1 章　张量与自动微分</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>推断张量运算的输出形状，并用自动微分验证梯度。</dd>
+            <dt>主要内容</dt>
+            <dd>张量的形状与数据类型、索引、广播、矩阵乘法、计算图与链式法则。</dd>
+            <dt>Python 练习</dt>
+            <dd>先预测一批样本与权重矩阵相乘的输出形状，再用 PyTorch 断言形状。对多项式分别计算解析梯度、中心差分和自动微分梯度，提交三种结果的误差表。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 2 章　线性回归与小批量训练</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>实现完整训练循环，并用损失曲线判断学习率是否合适。</dd>
+            <dt>主要内容</dt>
+            <dd>合成数据、均方误差、小批量随机梯度下降、参数更新与梯度清零。</dd>
+            <dt>Python 练习</dt>
+            <dd>固定随机种子生成带噪声的线性数据，先手写训练循环，再用 <code>nn.Linear</code> 和 <code>torch.optim.SGD</code> 复现。保持数据和初始化一致，画出两种学习率的损失曲线，并报告估计参数与真值的差异。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 3 章　线性分类与评估</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>训练多分类模型，解释 logits、类别预测与分类指标的关系。</dd>
+            <dt>主要内容</dt>
+            <dd>Softmax、交叉熵、Fashion-MNIST、训练集与验证集划分、准确率和混淆矩阵。</dd>
+            <dt>Python 练习</dt>
+            <dd>先检查一个批次的图像和标签形状，再用线性层训练 Fashion-MNIST 分类器。用验证集生成混淆矩阵，找出最常混淆的一对类别并展示代表性误分类样本。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 4 章　多层感知机与反向传播</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>解释激活函数的作用，并利用训练和验证曲线诊断过拟合。</dd>
+            <dt>主要内容</dt>
+            <dd>隐藏层、ReLU、反向传播、权重初始化、权重衰减与 Dropout。</dd>
+            <dt>Python 练习</dt>
+            <dd>在相同数据划分下，将线性分类器替换为带 ReLU 的多层感知机。先检查各层梯度，再固定其余条件比较启用和关闭 Dropout 的训练与验证曲线，说明观察到的差异。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 5 章　模型组织与复现</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>将模型训练和评估拆成独立入口，并验证重新加载的模型能复现预测。</dd>
+            <dt>主要内容</dt>
+            <dd><code>nn.Module</code>、<code>train()</code> 与 <code>eval()</code>、<code>state_dict</code>、实验配置和检查点。</dd>
+            <dt>Python 练习</dt>
+            <dd>从第 4 章的模型保存权重，在新进程中按相同结构加载。对同一批固定输入，以评估模式比较保存前后的 logits；提交断言、模型配置和数据划分记录。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 6 章　卷积神经网络</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>推导卷积和池化后的特征图尺寸，并比较卷积模型和全连接模型。</dd>
+            <dt>主要内容</dt>
+            <dd>卷积核、通道、步幅、填充、池化、NCHW 布局和 LeNet 风格网络。</dd>
+            <dt>Python 练习</dt>
+            <dd>训练一个小型卷积网络，用钩子记录各层输出形状并与手算值核对。在相同 Fashion-MNIST 验证集上对照多层感知机，报告参数量、准确率及典型误分类样本。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 7 章　ONNX 导出与主机验证</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>为卷积网络定义输入输出约定，验证导出后主机推理结果的一致性。</dd>
+            <dt>主要内容</dt>
+            <dd>固定批大小、输入形状和类型、预处理、ONNX opset 与 ONNX Runtime。</dd>
+            <dt>Python 练习</dt>
+            <dd>以评估模式导出第 6 章模型，使用固定的 <code>float32</code> 输入 <code>[1, 1, 28, 28]</code>。让 PyTorch 和 ONNX Runtime 读取同一批预处理后的样本，记录 logits 的最大绝对误差和 Top-1 一致率，并保存供板端复用的输入与主机输出。</dd>
+          </dl>
+        </article>
+        <article class="chapter">
+          <h3>第 8 章　昇腾 310B 推理与结果对照</h3>
+          <dl>
+            <dt>学习目标</dt>
+            <dd>把已验证的 ONNX 模型部署到昇腾 310B，并用相同输入定位主机与板端的结果差异。</dd>
+            <dt>主要内容</dt>
+            <dd>核对板卡型号和 CANN 版本，使用 ATC 生成目标 SoC 的 OM 模型，使用 AscendCL Python 接口加载、执行和读取输出。</dd>
+            <dt>Python 练习</dt>
+            <dd>复用第 7 章保存的输入，用 Python 执行 OM 推理并导出 logits。提交环境信息、ATC 转换日志、逐样本 Top-1 对照和误差摘要；有差异时先检查输入布局、数据类型和预处理。没有设备时记录板端验证待完成。</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="references-heading">
+      <h2 id="references-heading">参考资料</h2>
+      <ul class="references">
+        <li>《动手学深度学习》基础篇。<a href="https://zh.d2l.ai/chapter_preliminaries/index.html">预备知识</a>、<a href="https://zh.d2l.ai/chapter_linear-regression/index.html">线性回归</a>、<a href="https://zh.d2l.ai/chapter_linear-classification/index.html">线性分类</a>、<a href="https://zh.d2l.ai/chapter_multilayer-perceptrons/index.html">多层感知机</a>、<a href="https://zh.d2l.ai/chapter_deep-learning-computation/index.html">深度学习计算</a>、<a href="https://zh.d2l.ai/chapter_convolutional-neural-networks/index.html">卷积神经网络</a>。</li>
+        <li><a href="../ascend310b/book/chapter2.html">昇腾 310B 开发教程中的 CANN 软件栈章节</a>、<a href="https://www.hiascend.com/document/detail/zh/CANNCommunityEdition/82RC1alpha001/quickstart/quickstart_18_0011.html">昇腾官方模型加载与推理示例</a>。</li>
       </ul>
     </section>
-    <p class="status">讲义与练习将随课程更新发布。</p>
   </main>
 </body>
 </html>
