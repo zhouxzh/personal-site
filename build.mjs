@@ -30,6 +30,7 @@ await cp(
 
 for (const course of [
   'ascend310b',
+  'deep-learning-fundamentals',
   'python-basic',
   'python-data-analysis',
   'fpga-system-design',

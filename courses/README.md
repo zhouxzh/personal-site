@@ -8,6 +8,7 @@ The public directory is available at `/courses/`.
 | `/courses/ascend310b/` | [Ascend310B](https://github.com/zhouxzh/Ascend310B) 的 VuePress 发布快照 |
 | `/courses/python-basic/` | `course-materials/python-basic/` |
 | `/courses/python-data-analysis/` | `course-materials/python-data-analysis/` |
+| `/courses/deep-learning-fundamentals/` | `course-materials/deep-learning-fundamentals/` |
 | `/courses/fpga-system-design/` | `course-materials/fpga-system-design/` |
 | `/courses/embedded-system-design/` | `course-materials/embedded-system-design/` |
 | `/courses/vlsi-testing-technology/` | `course-materials/vlsi-testing-technology/` |
@@ -23,6 +24,10 @@ For VuePress courses, install dependencies in the source directory and run its
 matching `courses/<slug>/` snapshot before running the root build. Python Basic
 lesson pages are generated from the Markdown files with Pandoc. Keep book
 licenses and attribution files with the translated material.
+
+深度学习基础的首页使用静态 HTML。更新源文件后，将
+`course-materials/deep-learning-fundamentals/index.html` 复制到
+`courses/deep-learning-fundamentals/index.html`，然后运行 `npm test`。
 
 ## 昇腾 310B 开发教程
 
