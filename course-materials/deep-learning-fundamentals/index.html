@@ -7,53 +7,244 @@
   <meta name="description" content="深度学习基础教学大纲。用 Python 和 PyTorch 学习模型训练与评估，并在昇腾 310B 上部署和验证图像分类模型。">
   <link rel="icon" href="/favicon.ico">
   <style>
-    :root {
-      color-scheme: light;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.7;
-      color: #17221d;
-      background: #f7f8f5;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f7fb;
+      color: #122443;
+      font: 16px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif;
     }
-    body { margin: 0; }
-    main { max-width: 980px; margin: 0 auto; padding: 64px 24px 88px; }
-    a { color: #506414; font-weight: 700; }
-    h1 { font-size: clamp(42px, 8vw, 68px); line-height: 1.1; margin: 24px 0 20px; }
-    h2 { border-top: 1px solid #dfe5d9; font-size: 24px; margin: 40px 0 16px; padding-top: 18px; }
-    .intro { max-width: 660px; color: #536158; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid #1595ec; outline-offset: 4px; }
+    h1, h2, p { margin: 0; }
+    svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+    .wrap { width: min(1120px, 89%); margin: auto; }
+    header {
+      position: relative;
+      isolation: isolate;
+      background: radial-gradient(ellipse at 80% 60%, #123c74, transparent 58%), #081a35;
+      color: white;
+    }
+    canvas { position: absolute; right: 0; bottom: 0; width: 62%; height: 100%; z-index: -1; }
+    nav, .heading, .actions, nav a, .primary, .chapter { display: flex; align-items: center; }
+    nav, .heading { justify-content: space-between; }
+    nav { height: 68px; border-bottom: 1px solid #ffffff26; font-size: 14px; color: #d9e7fb; }
+    nav a { gap: 9px; }
+    nav a:hover { color: #81edff; }
+    .hero { padding: 44px 0 54px; }
+    .edition { color: #76e5fe; font-weight: 600; letter-spacing: .08em; font-size: 15px; }
+    h1 { font-size: clamp(38px, 5.1vw, 68px); line-height: 1.24; margin: 10px 0 14px; }
+    .summary { color: #dae6fb; max-width: 30em; line-height: 1.85; text-wrap: balance; }
+    .actions { gap: 22px; margin-top: 26px; font-size: 14px; }
+    .primary {
+      padding: 12px 22px;
+      background: #79e7fa;
+      color: #082445;
+      font-weight: 700;
+      border-radius: 8px;
+      gap: 12px;
+    }
+    .primary:hover { background: #aaf4ff; }
+    .actions span { color: #bfcee5; }
+    .heading { margin: 36px 0 19px; gap: 12px; flex-wrap: wrap; }
+    h2 { font-size: 26px; }
+    .hint, .requirements { font-size: 14px; color: #52657e; }
+    kbd { font: inherit; border: 1px solid #cbd6e5; background: white; border-radius: 4px; padding: 1px 6px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
     .chapter {
-      display: flex;
-      align-items: baseline;
-      gap: 1em;
-      padding: 16px 0;
-      border-bottom: 1px solid #dfe5d9;
-      color: #193933;
-      text-decoration: none;
+      background: white;
+      border: 1px solid #dfe6f0;
+      border-radius: 14px;
+      padding: 21px 23px;
+      gap: 18px;
+      box-shadow: 0 3px 8px #23386404;
+      transition: border-color .15s, box-shadow .15s;
     }
-    .chapter span { flex: none; color: #506414; font-size: .9em; }
-    .chapter::after { content: "→"; margin-left: auto; }
-    .chapter:hover, .chapter:focus-visible { background: #e9efdc; }
-    @media (max-width: 600px) { main { padding-top: 44px; } }
+    .chapter:hover, .chapter:focus-visible {
+      border-color: #81adee;
+      box-shadow: 0 6px 18px #19499412;
+    }
+    .chapter > svg:first-child {
+      width: 52px;
+      height: 52px;
+      padding: 12px;
+      border-radius: 13px;
+      background: #ebf3ff;
+      color: #245fbe;
+    }
+    .chapter:nth-child(n+7) > svg:first-child { background: #def8f5; color: #05776e; }
+    .chapter > svg:last-child { margin-left: auto; color: #637b9a; }
+    .chapter:hover > svg:last-child { color: #165ebf; }
+    .number { color: #526b90; font-size: 13px; }
+    .chapter strong { display: block; font-size: 19px; line-height: 1.5; margin: 2px 0; }
+    .topic { display: block; color: #586a83; font-size: 14px; }
+    .requirements { margin: 30px 0 48px; line-height: 2; }
+    .requirements strong { color: #253d60; margin-right: 12px; }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      canvas { width: 53%; opacity: .7; }
+      .summary { max-width: 62%; }
+    }
+    @media (max-width: 620px) {
+      nav { height: 56px; }
+      canvas { width: 84%; height: 48%; opacity: .36; }
+      .hero { padding: 29px 0 35px; }
+      .summary { max-width: none; font-size: 15px; }
+      .primary { padding: 10px 14px; }
+      .actions { gap: 14px; }
+      .heading { margin-top: 26px; }
+      h2 { font-size: 22px; }
+      .hint { font-size: 12px; }
+      .chapter { padding: 15px 12px; gap: 12px; }
+      .chapter strong { font-size: 17px; }
+      .chapter > svg:first-child { width: 40px; height: 40px; padding: 8px; }
+      .topic { font-size: 13px; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <nav aria-label="课程导航"><a href="../">← 返回课程目录</a></nav>
-    <h1>深度学习基础</h1>
-    <p class="intro">昇腾 310B 版。用 Python 和 PyTorch 从零实现基础模型，再把训练好的图像分类模型部署到昇腾 310B，比较主机与板端的推理结果。</p>
-    <p class="intro">建议先修 Python 基础、矩阵运算和导数。第 1–7 章可在普通电脑上用 CPU 完成，第 8 章需要昇腾 310B 设备和与板卡匹配的 CANN 环境。</p>
-    <section aria-labelledby="slides-heading">
-      <h2 id="slides-heading">教学课件</h2>
-      <p class="intro">选择章节打开网页课件。用左右方向键翻页，按 F 切换全屏。</p>
-      <a class="chapter" href="presentation/01-tensors.html"><span>第 1 章</span> 张量与自动微分</a>
-      <a class="chapter" href="presentation/02-regression.html"><span>第 2 章</span> 线性回归与小批量训练</a>
-      <a class="chapter" href="presentation/03-classification.html"><span>第 3 章</span> 线性分类与评估</a>
-      <a class="chapter" href="presentation/04-mlp.html"><span>第 4 章</span> 多层感知机与反向传播</a>
-      <a class="chapter" href="presentation/05-checkpoints.html"><span>第 5 章</span> 模型组织与复现</a>
-      <a class="chapter" href="presentation/06-cnn.html"><span>第 6 章</span> 卷积神经网络</a>
-      <a class="chapter" href="presentation/07-onnx.html"><span>第 7 章</span> ONNX 导出与主机验证</a>
-      <a class="chapter" href="presentation/08-ascend.html"><span>第 8 章</span> 昇腾 310B 推理与结果对照</a>
-      <p><a href="syllabus.pptx" download>下载全课程教学大纲（PPTX）</a></p>
-    </section>
+  <header>
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <nav aria-label="课程导航">
+        <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>课程目录</a>
+        <a href="syllabus.pptx" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载教学大纲</a>
+      </nav>
+      <div class="hero">
+        <p class="edition">昇腾 310B 版</p>
+        <h1>深度学习基础</h1>
+        <p class="summary">用 PyTorch 从零训练图像分类模型，再将模型部署到昇腾 310B，对照主机与板端的推理结果。</p>
+        <div class="actions">
+          <a class="primary" href="presentation/01-tensors.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>从第 1 章开始</a>
+          <span>8 章 · 137 页课件</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h2>章节课件</h2>
+      <p class="hint"><kbd>←</kbd> <kbd>→</kbd> 翻页　<kbd>F</kbd> 全屏</p>
+    </div>
+    <div class="grid">
+      <a class="chapter" href="presentation/01-tensors.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5v10M3 12l9 5 9-5"/></svg>
+        <span>
+          <span class="number">第 1 章 · 30 页</span>
+          <strong>张量与自动微分</strong>
+          <span class="topic">张量形状、广播与梯度检查</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/02-regression.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 16L21 4M7 10h1m4 5h1m4-13h1m0 8h1"/></svg>
+        <span>
+          <span class="number">第 2 章 · 15 页</span>
+          <strong>线性回归与小批量训练</strong>
+          <span class="topic">均方误差、梯度下降与学习率</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/03-classification.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20L21 4M4 5h3v3H4zM10 2h3v3h-3zM14 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4M20 11a2 2 0 1 0 0 4 2 2 0 1 0 0-4"/></svg>
+        <span>
+          <span class="number">第 3 章 · 16 页</span>
+          <strong>线性分类与评估</strong>
+          <span class="topic">Softmax、交叉熵与混淆矩阵</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/04-mlp.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5-3m-5 3l5 5m-5 5l5-5m-5 5l5 3m4-16l5 8-5 8m0-8h5M3 5a2 2 0 1 1 0 4 2 2 0 1 1 0-4M3 15a2 2 0 1 1 0 4 2 2 0 1 1 0-4M12 2a2 2 0 1 1 0 4 2 2 0 1 1 0-4M12 10a2 2 0 1 1 0 4 2 2 0 1 1 0-4M12 18a2 2 0 1 1 0 4 2 2 0 1 1 0-4M21 10a2 2 0 1 1 0 4 2 2 0 1 1 0-4"/></svg>
+        <span>
+          <span class="number">第 4 章 · 16 页</span>
+          <strong>多层感知机与反向传播</strong>
+          <span class="topic">隐藏层、ReLU 与 Dropout</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/05-checkpoints.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h14l4 4v14H3zM7 3v6h9V3M7 21v-8h10v8"/></svg>
+        <span>
+          <span class="number">第 5 章 · 14 页</span>
+          <strong>模型组织与复现</strong>
+          <span class="topic">权重保存、加载与输出核对</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/06-cnn.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
+        <span>
+          <span class="number">第 6 章 · 16 页</span>
+          <strong>卷积神经网络</strong>
+          <span class="topic">卷积核、池化与图像分类</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/07-onnx.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H3v18h18V11M10 14L21 3M15 3h6v6"/></svg>
+        <span>
+          <span class="number">第 7 章 · 15 页</span>
+          <strong>ONNX 导出与主机验证</strong>
+          <span class="topic">模型导出与推理一致性检查</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a class="chapter" href="presentation/08-ascend.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
+        <span>
+          <span class="number">第 8 章 · 15 页</span>
+          <strong>昇腾 310B 推理与结果对照</strong>
+          <span class="topic">ATC 转换、OM 推理与误差分析</span>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="requirements">
+      <p><strong>先修知识</strong>Python 基础、矩阵运算和导数</p>
+      <p><strong>实验环境</strong>第 1–7 章可用普通电脑的 CPU 完成。第 8 章需要昇腾 310B 设备和与板卡匹配的 CANN 环境。</p>
+    </div>
   </main>
+  <script>
+    // Draw the sampled surface at the display resolution, including after resizing.
+    const canvas = document.querySelector('canvas');
+    const context = canvas.getContext('2d');
+    function drawSurface() {
+      const ratio = Math.min(window.devicePixelRatio, 2);
+      canvas.width = canvas.clientWidth * ratio;
+      canvas.height = canvas.clientHeight * ratio;
+      context.scale(canvas.width / 800, canvas.height / 420);
+      context.globalCompositeOperation = 'lighter';
+      for (let row = 0; row < 66; row++) {
+        const depth = row / 65;
+        const color = context.createLinearGradient(0, 0, 800, 0);
+        color.addColorStop(0, 'transparent');
+        color.addColorStop(.32, '#1472e6');
+        color.addColorStop(.65, '#24cced');
+        color.addColorStop(1, '#256afa');
+        context.fillStyle = color;
+        for (let column = 0; column < 130; column++) {
+          const x = column * 6.6 + depth * 45;
+          const angle = x / 112 - depth * 2.9;
+          const y = 178 + depth * 135 + Math.sin(angle) * 97
+            + Math.cos(x / 83 + depth * 4) * 37;
+          context.globalAlpha = (.32 + .5 * depth) * Math.min(1, x / 280);
+          context.beginPath();
+          context.arc(x, y, 1 + depth * .85, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+    }
+    new ResizeObserver(drawSurface).observe(canvas);
+  </script>
 </body>
 </html>
