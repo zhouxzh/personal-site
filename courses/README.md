@@ -5,6 +5,7 @@ The public directory is available at `/courses/`.
 
 | Published path | Editable source in this repository |
 | --- | --- |
+| `/courses/ascend310b/` | [Ascend310B](https://github.com/zhouxzh/Ascend310B) 的 VuePress 发布快照 |
 | `/courses/python-basic/` | `course-materials/python-basic/` |
 | `/courses/python-data-analysis/` | `course-materials/python-data-analysis/` |
 | `/courses/fpga-system-design/` | `course-materials/fpga-system-design/` |
@@ -22,3 +23,14 @@ For VuePress courses, install dependencies in the source directory and run its
 matching `courses/<slug>/` snapshot before running the root build. Python Basic
 lesson pages are generated from the Markdown files with Pandoc. Keep book
 licenses and attribution files with the translated material.
+
+## 昇腾 310B 开发教程
+
+当前快照基于 Ascend310B 的 `a4b8fd869b61a7649bdfa024e38ed19e44978664`。
+更新时从上游已发布的提交创建独立构建目录，在其中设置
+`VUEPRESS_BASE=/courses/ascend310b/`，将主题的 hostname 指向
+`https://zhouxianzhong.cn`，并把教材与课件中指向 `310b.cn` 的站内链接
+改到个人站的课程路径。同步 `scripts/sync_presentation_readme.mjs` 的链接前缀后，
+运行 `pnpm run docs:slides:index:write` 和 `pnpm run docs:build`。
+将生成站点和上游 `LICENSE` 复制到这里的 `ascend310b/`，
+跳过独立域名的 `CNAME` 和站点根目录使用的 `robots.txt`，然后在个人站运行 `npm test`。

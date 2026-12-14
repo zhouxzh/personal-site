@@ -29,6 +29,7 @@ await cp(
 );
 
 for (const course of [
+  'ascend310b',
   'python-basic',
   'python-data-analysis',
   'fpga-system-design',
