@@ -21,6 +21,9 @@ style: |
   .cases a { background:#e0eee6; padding:18px 22px; font-weight:600; text-decoration:none; }
   .cases a:hover,.cases a:focus-visible { background:#bde5d3; }
   .cases span { display:block; font-size:19px; color:#45645c; }
+  .examples { grid-template-columns:repeat(2,1fr); gap:12px 16px; }
+  .examples a { padding:12px 20px; font-size:24px; line-height:1.45; }
+  .examples span { margin-bottom:4px; }
   blockquote { margin:16px 0; border-left:6px solid #da8f35; background:#fbefd9; color:#533914; padding:8px 22px; }
 ---
 
@@ -28,7 +31,7 @@ style: |
 
 # 课程报告
 
-从《昇腾 310B 实战》的 9 个实践案例中任选 1 个，阅读后撰写一份理论分析报告。
+从《昇腾310B实战——从入门到精通边缘计算与人工智能》的 9 个实践案例中任选 1 个，阅读后撰写一份理论分析报告。
 
 **报告不少于 3000 字。**
 
@@ -76,6 +79,21 @@ style: |
 
 ---
 
+# 报告写作参考　昇腾社区博客
+
+点击标题阅读原文。留意作者怎样提出问题、引用数据并解释结论的适用范围。
+
+<div class="cases examples">
+  <a href="https://www.hiascend.com/developer/blog/details/02233232618249601290" target="_blank" rel="noopener"><span>案例 1　智能考勤机</span>最高分是他，考勤机为什么还要拒绝打卡？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02232232637578230102" target="_blank" rel="noopener"><span>案例 3　智能电子琴</span>钢琴模型只用一毫秒，为什么按键到出声还要等？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02234232637619272331" target="_blank" rel="noopener"><span>案例 4　掌纹识别</span>掌纹检索首位命中率达到 99.50%，为什么还会误拒？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02232232637665334103" target="_blank" rel="noopener"><span>案例 5　智能数据采集分析仪</span>每半秒来一批数据，昇腾 310B 能一直跟上吗？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02232232638141589104" target="_blank" rel="noopener"><span>案例 6　智能小车</span>绿色区域画得很漂亮，车道线就找对了吗？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02233232638194175303" target="_blank" rel="noopener"><span>案例 7　智能相册</span>从一张到三张，智能相册为什么能找回更多照片？</a>
+</div>
+
+---
+
 # 课程报告提交
 
 可直接将 **不少于 3000 字** 的理论分析报告全文发布到 **昇腾社区博客**，以博客文章的形式提交。
@@ -86,4 +104,4 @@ style: |
 
 **公开发布前**　请勿在文章中公开学号、手机号等个人信息。
 
-<a href="https://www.hiascend.com/developer/blog" target="_blank" rel="noopener">前往昇腾社区博客</a>　·　[返回案例选择](#2)
+<a href="https://www.hiascend.com/developer/blog" target="_blank" rel="noopener">前往昇腾社区博客</a>　·　[查看参考文章](#5)　·　[返回案例选择](#2)
