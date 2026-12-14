@@ -15,7 +15,7 @@ try {
 }
 await mkdir(outputDirectory);
 
-for (const file of ['index.html', 'styles.css', 'script.js', 'favicon.ico', '_headers']) {
+for (const file of ['index.html', 'styles.css', 'script.js', 'favicon.ico', '_headers', '_redirects']) {
   await cp(new URL(`./${file}`, import.meta.url), new URL(`./${file}`, outputDirectory));
 }
 
