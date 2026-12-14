@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 1 章　张量与自动微分
+title: 第 2 章　张量与自动微分
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 1 章　张量与自动微分
+footer: 第 2 章　张量与自动微分
 style: |
   section { font: 28px/1.48 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:68px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 1 章**
+**第 2 章**
 
 # 张量与自动微分
 
@@ -466,7 +466,7 @@ for dtype in (torch.float64, torch.float32):
 
 <div class="path"><b>主机输入<small>1 × 1 × 28 × 28</small></b>→<b>分类模型<small>前向计算</small></b>→<b>类别分数<small>1 × 10</small></b></div>
 
-第 7 章将保存预处理后的输入和主机分数，第 8 章用同一份输入在板端复核。这里先检查约定的主机输入。
+第 8 章将保存预处理后的输入和主机分数，第 9 章用同一份输入在板端复核。这里先检查约定的主机输入。
 
 ~~~python
 sample = torch.zeros(1, 1, 28, 28, dtype=torch.float32)
