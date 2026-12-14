@@ -25,9 +25,10 @@ matching `courses/<slug>/` snapshot before running the root build. Python Basic
 lesson pages are generated from the Markdown files with Pandoc. Keep book
 licenses and attribution files with the translated material.
 
-深度学习基础的首页使用静态 HTML。更新源文件后，将
-`course-materials/deep-learning-fundamentals/index.html` 复制到
-`courses/deep-learning-fundamentals/index.html`，然后运行 `npm test`。
+深度学习基础的课程首页和 PowerPoint 源文件位于
+`course-materials/deep-learning-fundamentals/`。更新后，将
+`index.html` 和 `syllabus.pptx` 复制到 `courses/deep-learning-fundamentals/`，
+然后运行 `npm test`。
 
 ## 昇腾 310B 开发教程
 
