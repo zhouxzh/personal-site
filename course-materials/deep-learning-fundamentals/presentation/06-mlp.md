@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 5 章　多层感知机与反向传播
+title: 第 6 章　多层感知机与反向传播
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 5 章　多层感知机与反向传播
+footer: 第 6 章　多层感知机与反向传播
 style: |
   section { font: 27px/1.42 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:56px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 5 章**
+**第 6 章**
 
 # 多层感知机与反向传播
 
@@ -146,7 +146,7 @@ for start in (3., -3.):
 
 # 从 784 个像素到 128 个隐藏单元
 
-接着第 4 章的训练环境运行。保留 images、labels、数据索引和两个训练评估函数。
+接着第 5 章的训练环境运行。保留 images、labels、数据索引和两个训练评估函数。
 
 ~~~python
 def make_mlp(p):
@@ -194,7 +194,7 @@ assert torch.equal(drop(a), a)
 
 # 练习三　设计公平的 Dropout 对照
 
-固定第 4 章的数据划分、初始化、优化器和轮数，比较 p = 0 与 p = 0.5。
+固定第 5 章的数据划分、初始化、优化器和轮数，比较 p = 0 与 p = 0.5。
 
 1. 每轮训练前重设该轮的随机种子，保证两组打乱顺序一致。
 2. 每轮结束，在评估模式下记录训练和验证准确率。

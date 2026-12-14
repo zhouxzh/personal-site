@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 6 章　模型组织与复现
+title: 第 7 章　模型组织与复现
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 6 章　模型组织与复现
+footer: 第 7 章　模型组织与复现
 style: |
   section { font: 27px/1.42 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:56px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 6 章**
+**第 7 章**
 
 # 模型组织与复现
 
@@ -69,7 +69,7 @@ style: |
 
 # 练习一　找出状态字典里的参数
 
-沿用第 5 章最后训练的 mlp。先预测哪些层会出现，再运行。
+沿用第 6 章最后训练的 mlp。先预测哪些层会出现，再运行。
 
 ~~~python
 for name, value in mlp.state_dict().items():
@@ -95,7 +95,7 @@ PyTorch 线性层计算 XWᵀ + b。ReLU 和标准 Dropout 没有可训练参数
 
 # 固定一个可重放的输入
 
-接着第 5 章运行。用验证集的前 8 张图做小型回归测试，保留原始索引。
+接着第 6 章运行。用验证集的前 8 张图做小型回归测试，保留原始索引。
 
 ~~~python
 ids = val_ids[:8]
@@ -122,7 +122,7 @@ torch.save({
 }, "mlp.pt")
 ~~~
 
-归档时同时保留第 4 章的 split.pt。这里保存输入副本，便于独立检查模型计算。
+归档时同时保留第 5 章的 split.pt。这里保存输入副本，便于独立检查模型计算。
 
 ---
 
@@ -147,7 +147,7 @@ ckpt = torch.load("mlp.pt", map_location="cpu", weights_only=True)
 print(ckpt.keys(), ckpt["version"])
 ~~~
 
-按照第 5 章结构重建网络。严格加载权重，检查所有键是否匹配。
+按照第 6 章结构重建网络。严格加载权重，检查所有键是否匹配。
 
 ---
 

@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 7 章　卷积神经网络
+title: 第 8 章　卷积神经网络
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 7 章　卷积神经网络
+footer: 第 8 章　卷积神经网络
 style: |
   section { font: 27px/1.42 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:56px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 7 章**
+**第 8 章**
 
 # 卷积神经网络
 
@@ -45,7 +45,7 @@ style: |
 
 卷积层把同一组权重滑过多个位置。同一个边缘检测器可以响应不同位置的边缘。
 
-> 今天先手算一个窗口，再用两层卷积替换第 5 章的隐藏层。
+> 今天先手算一个窗口，再用两层卷积替换第 6 章的隐藏层。
 
 ---
 
@@ -194,7 +194,7 @@ finally:
 
 # 练习三　与多层感知机做对照
 
-回到第 4 章的数据环境，复用 train_epoch、predict 和同一份划分。使用第 5 章的 make_mlp。
+回到第 5 章的数据环境，复用 train_epoch、predict 和同一份划分。使用第 6 章的 make_mlp。
 
 两组都训练 5 轮，使用相同的 SGD 学习率和每轮采样顺序。先关闭 Dropout。
 
@@ -246,7 +246,7 @@ torch.save(images[val_ids[:32]].cpu(), "samples.pt")
 |多层感知机|101,770|82.04%|
 |小型卷积网络|9,098|84.25%|
 
-两组采用同一划分和采样顺序。表中使用最后一轮的结果，和第 5 章报告的最佳轮次口径不同。
+两组采用同一划分和采样顺序。表中使用最后一轮的结果，和第 6 章报告的最佳轮次口径不同。
 
 **环境**　RTX 5090 D，PyTorch 2.10.0+cu128。本页为单次运行结果。
 

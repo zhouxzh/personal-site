@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 8 章　ONNX 导出与主机验证
+title: 第 9 章　ONNX 导出与主机验证
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 8 章　ONNX 导出与主机验证
+footer: 第 9 章　ONNX 导出与主机验证
 style: |
   section { font: 27px/1.42 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:56px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 8 章**
+**第 9 章**
 
 # ONNX 导出与主机验证
 
@@ -48,13 +48,13 @@ style: |
 |数值范围|原始像素除以 255，范围 [0, 1]|
 |输出|logits，形状 [1, 10]，按数据集类别顺序|
 
-第 7 章保留了 32 个样本。固定批大小为 1，意味着需要运行 32 次。
+第 8 章保留了 32 个样本。固定批大小为 1，意味着需要运行 32 次。
 
 ---
 
 # 加载并核对权重
 
-在第 7 章环境中运行。主机参考使用同一份权重和固定样本，ONNX Runtime 选用 CPU 后端。
+在第 8 章环境中运行。主机参考使用同一份权重和固定样本，ONNX Runtime 选用 CPU 后端。
 
 ~~~python
 import numpy as np
@@ -238,6 +238,6 @@ PyTorch 使用 GPU，ONNX Runtime 使用 CPU。32 个固定样本的 Top-1 预�
 
 <div class="path"><b>PyTorch</b>→<b>ONNX Runtime</b>→<b>板端 OM</b></div>
 
-第 9 章将以中间结果为参照。保存模型、输入、输出、样本索引以及版本信息，避免混用不同轮次的文件。
+第 10 章将以中间结果为参照。保存模型、输入、输出、样本索引以及版本信息，避免混用不同轮次的文件。
 
 [ONNX Runtime](https://onnxruntime.ai/docs/api/python/api_summary.html)　·　[课程首页](/courses/deep-learning-fundamentals/)

@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 3 章　线性回归与小批量训练
+title: 第 4 章　线性回归与小批量训练
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 3 章　线性回归与小批量训练
+footer: 第 4 章　线性回归与小批量训练
 style: |
   section { font: 27px/1.42 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:56px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 3 章**
+**第 4 章**
 
 # 线性回归与小批量训练
 

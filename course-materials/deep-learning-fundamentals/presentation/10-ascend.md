@@ -1,10 +1,10 @@
 ---
 marp: true
-title: 第 9 章　昇腾 310B 推理与结果对照
+title: 第 10 章　昇腾 310B 推理与结果对照
 lang: zh-CN
 paginate: true
 header: 深度学习基础　/　昇腾 310B 版
-footer: 第 9 章　昇腾 310B 推理与结果对照
+footer: 第 10 章　昇腾 310B 推理与结果对照
 style: |
   section { font: 27px/1.42 "Microsoft YaHei",sans-serif; color:#193933; background:#fafbf7; padding:56px 76px 76px; justify-content:center; }
   header,footer,section::after { font-size:17px; color:#54716a; }
@@ -29,7 +29,7 @@ style: |
 
 <!-- _class: cover -->
 
-**第 9 章**
+**第 10 章**
 
 # 昇腾 310B 推理与结果对照
 
@@ -41,7 +41,7 @@ style: |
 
 # 先确定比较的两端
 
-第 8 章在主机保存了 32 个输入和 ONNX Runtime 的输出。今天在昇腾 310B 运行 OM，逐行比较相同样本。
+第 9 章在主机保存了 32 个输入和 ONNX Runtime 的输出。今天在昇腾 310B 运行 OM，逐行比较相同样本。
 
 |位置|任务|产物|
 |---|---|---|
@@ -124,7 +124,7 @@ framework=5 指定 ONNX。image 必须与图输入名称相同。确认本次命
 
 |现象|先核对|下一步|
 |---|---|---|
-|找不到输入|图的输入名|对照第 8 章打印结果|
+|找不到输入|图的输入名|对照第 9 章打印结果|
 |形状不匹配|布局与批大小|用固定形状重新导出|
 |算子转换失败|算子类型和版本|检查本机 CANN 支持范围|
 |加载失败|目标 SoC、运行环境|比对编译和运行环境记录|
@@ -160,7 +160,7 @@ finally:
     session.free_resource()
 ~~~
 
-把实际输入输出与第 8 章的约定逐项核对。若发现输入需要 float16，直接传入 3,136 字节的 float32 数组是否合适？
+把实际输入输出与第 9 章的约定逐项核对。若发现输入需要 float16，直接传入 3,136 字节的 float32 数组是否合适？
 
 > 下页示例仅用于已确认单输入、单输出、固定 NCHW 和 float32 接口的模型。
 

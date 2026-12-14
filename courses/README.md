@@ -30,8 +30,13 @@ licenses and attribution files with the translated material.
 再复制首页和大纲到对应快照，在仓库根目录运行 `npm test`。
 
 ```powershell
-npx --yes @marp-team/marp-cli@4.5.1 --input-dir presentation --html --output ../../courses/deep-learning-fundamentals/presentation
+$snapshot = '../../courses/deep-learning-fundamentals'
+npx --yes @marp-team/marp-cli@4.5.1 --input-dir presentation --html --output "$snapshot/presentation"
+Copy-Item presentation/assets "$snapshot/presentation/" -Recurse -Force
+Copy-Item index.html,syllabus.pptx,LICENSE-Ascend310B $snapshot
 ```
+
+第 2 章改编自周贤中《昇腾 310B 实战》[附录 4 的 Marp 源稿](https://github.com/zhouxzh/Ascend310B/blob/a4b8fd869b61a7649bdfa024e38ed19e44978664/src/presentation/33-appendix4.md)，配图取自同一教材的 `src/appendix/img4/`。上游许可见 `LICENSE-Ascend310B`。
 
 ## 昇腾 310B 开发教程
 
