@@ -130,7 +130,7 @@
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="%E5%AF%BC%E5%87%BA-onnx%E5%86%8D%E5%88%B0%E6%9D%BF%E7%AB%AF%E7%94%9F%E6%88%90-om">导出 ONNX，再到板端生成 OM</h2>
-<p><img src="assets/src__experiment__img8__case8_model_conversion__9fa792d0bb.png" alt="HaGRID YOLOv10 从权重、ONNX 到 Ascend OM 的转换流程" /></p>
+<p><img src="assets/src__experiment__img8__case8_model_conversion__785c77eee6.png" alt="HaGRID YOLOv10 从权重、ONNX 到 Ascend OM 的转换流程" /></p>
 <p>权重、ONNX、标签、元数据和 OM 必须来自同一次模型导出与转换记录。</p>
 <div class="source">图源：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/src/experiment/img8/case8_model_conversion.png"><code>src/experiment/img8/case8_model_conversion.png</code></a>；转换说明：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/samples/case8/docs/03-model-dataset-and-conversion.md"><code>docs/03-model-dataset-and-conversion.md</code></a></div>
 <footer>案例 8：实时手势识别</footer>
@@ -167,7 +167,7 @@
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="%E4%BB%8E%E6%91%84%E5%83%8F%E5%A4%B4%E5%88%B0-webrtc-%E7%9A%84%E7%B3%BB%E7%BB%9F%E5%88%86%E5%B1%82">从摄像头到 WebRTC 的系统分层</h2>
-<p><img src="assets/src__experiment__img8__case8_system_arch__3fc64cf418.png" alt="案例8 从工作站的 ONNX 到板端 OM 推理和浏览器接收的系统架构" /></p>
+<p><img src="assets/src__experiment__img8__case8_system_arch__789587c099.png" alt="案例8 从工作站的 ONNX 到板端 OM 推理和浏览器接收的系统架构" /></p>
 <p>工作站负责导出与同步，板端负责采集、OM 推理、后处理和推流，浏览器负责接收。</p>
 <div class="source">图源：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/src/experiment/img8/case8_system_arch.png"><code>src/experiment/img8/case8_system_arch.png</code></a>；设计：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/samples/case8/docs/01-project-design.md"><code>docs/01-project-design.md</code></a></div>
 <footer>案例 8：实时手势识别</footer>
@@ -176,7 +176,7 @@
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="%E4%B8%89%E7%BA%BF%E7%A8%8B%E6%B5%81%E6%B0%B4%E7%BA%BF%E4%B8%8E%E7%BC%96%E7%A0%81%E8%BE%B9%E7%95%8C">三线程流水线与编码边界</h2>
-<p><img src="assets/src__experiment__img8__case8_webrtc_pipeline__2fc5b71855.png" alt="案例8 采集、推理、渲染和 CANN VENC 的 WebRTC 流水线" /></p>
+<p><img src="assets/src__experiment__img8__case8_webrtc_pipeline__34802af625.png" alt="案例8 采集、推理、渲染和 CANN VENC 的 WebRTC 流水线" /></p>
 <p>采集、推理和渲染分别推进；H.264 默认走 CANN VENC，失败时必须停止连接。</p>
 <div class="source">图源：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/src/experiment/img8/case8_webrtc_pipeline.png"><code>src/experiment/img8/case8_webrtc_pipeline.png</code></a>；设计：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/samples/case8/docs/01-project-design.md"><code>docs/01-project-design.md</code></a></div>
 <footer>案例 8：实时手势识别</footer>
@@ -217,7 +217,7 @@
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="8t-%E9%9D%99%E6%80%81%E5%89%8D%E7%AB%AFhttp-%E6%A3%80%E6%9F%A5%E4%B8%ADpeer-%E6%9C%AA%E5%BB%BA%E7%AB%8B">8T 静态前端：HTTP 检查中，Peer 未建立</h2>
-<img src="assets/src__presentation__screenshots__cases__case8-gesture-live-1920x1080__8d7e877563.png" alt="8T 板端静态加载的手势识别 WebRTC 页面，HTTP 显示检查中，Peer 未建立，指标均为空" style="max-height:350px" />
+<img src="assets/src__presentation__screenshots__cases__case8-gesture-live-1920x1080__892b2a58bc.png" alt="8T 板端静态加载的手势识别 WebRTC 页面，HTTP 显示检查中，Peer 未建立，指标均为空" style="max-height:350px" />
 <p><strong>仅证明静态前端布局；不证明信令、摄像头、OM推理、检测叠加或VENC。</strong></p>
 <div class="source">manifest id：<code>case8-gesture-live</code>；8T / <code>Ascend310B4</code>；1920×1080；54754 bytes；SHA-256：<code>c1cd97fa4c18426933699a936bd21b7a0831ddffc77d750987cd9ae60de6c838</code></div>
 <footer>案例 8：实时手势识别</footer>

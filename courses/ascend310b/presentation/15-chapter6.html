@@ -82,7 +82,7 @@
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-header="《昇腾310B实战》教材配套演示" data-footer="第6章：DVPP视频处理基础" data-theme="ascend310" lang="zh-CN" data-marpit-pagination="5" style="--paginate:true;--header:《昇腾310B实战》教材配套演示;--footer:第6章：DVPP视频处理基础;--theme:ascend310;" data-marpit-pagination-total="21" data-size="16:9">
 <header>《昇腾310B实战》教材配套演示</header>
 <h2 id="pyacl-%E6%98%AF%E5%BA%94%E7%94%A8%E8%BF%9B%E5%85%A5-dvpp-%E7%9A%84%E8%BE%B9%E7%95%8C">PyACL 是应用进入 DVPP 的边界</h2>
-<div class="split"><figure><img src="assets/src__book__img6__cann_acl_dvpp_stack__16048fd8c9.png" alt="Python、ACL Runtime、DVPP Driver 与 Ascend 310B 硬件层次图" /><figcaption>Python 应用通过 acl.media 与 acl.rt 调用 ACL Runtime，再由 DVPP 驱动访问硬件。</figcaption></figure><div><ul><li>应用层调用 <code>acl.media</code> 和 <code>acl.rt</code>。</li><li>ACL Runtime 负责设备、上下文、通道和内存接口。</li><li>VENC、VDEC、VPC 与 JPEG 走各自的 DVPP 路径。</li><li>媒体模块的调用结果要单独记录。</li></ul></div></div>
+<div class="split"><figure><img src="assets/src__book__img6__cann_acl_dvpp_stack__a4f07a2d26.png" alt="Python、ACL Runtime、DVPP Driver 与 Ascend 310B 硬件层次图" /><figcaption>Python 应用通过 acl.media 与 acl.rt 调用 ACL Runtime，再由 DVPP 驱动访问硬件。</figcaption></figure><div><ul><li>应用层调用 <code>acl.media</code> 和 <code>acl.rt</code>。</li><li>ACL Runtime 负责设备、上下文、通道和内存接口。</li><li>VENC、VDEC、VPC 与 JPEG 走各自的 DVPP 路径。</li><li>媒体模块的调用结果要单独记录。</li></ul></div></div>
 <div class="source">图片：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/src/book/img6/cann_acl_dvpp_stack.png"><code>src/book/img6/cann_acl_dvpp_stack.png</code></a>；正文：<a href="https://zhouxianzhong.cn/courses/ascend310b/book/chapter6.html#src-book-chapter6-h1"><code>src/book/chapter6.md</code>「DVPP 在芯片中的位置」</a></div>
 <footer>第6章：DVPP视频处理基础</footer>
 </section>
@@ -147,7 +147,7 @@
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="venc-%E7%9A%84%E8%BE%93%E5%85%A5%E6%98%AF%E5%8F%97%E7%BA%A6%E6%9D%9F%E7%9A%84-nv12">VENC 的输入是受约束的 NV12</h2>
-<p><img src="assets/src__book__img6__venc_encode_flow__19c20d9fbe.png" alt="VENC 从 NV12 输入到 H.264 码流的处理流程" /></p>
+<p><img src="assets/src__book__img6__venc_encode_flow__e430e27ce4.png" alt="VENC 从 NV12 输入到 H.264 码流的处理流程" /></p>
 <p>编码链路包含格式准备、通道提交和回调取流；回调成功后才得到可读取的码流。</p>
 <div class="source">图片：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/src/book/img6/venc_encode_flow.png"><code>src/book/img6/venc_encode_flow.png</code></a>；正文：<a href="https://zhouxianzhong.cn/courses/ascend310b/book/chapter6.html#src-book-chapter6-h14"><code>src/book/chapter6.md</code>「编码流程（端到端）」</a></div>
 <footer>第6章：DVPP视频处理基础</footer>
@@ -233,7 +233,7 @@ H.264 Baseline venc_create_channel 失败: 507018 (0x7bc8a)
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="vdec-%E8%B5%B0%E5%8F%8D%E5%90%91%E9%93%BE%E8%B7%AF%E5%B9%B6%E5%9B%9E%E8%B0%83-nv12">VDEC 走反向链路并回调 NV12</h2>
-<p><img src="assets/src__book__img6__vdec_channel_model__bb538ebae8.png" alt="VDEC 从 H.264 码流到 NV12 帧的通道模型" /></p>
+<p><img src="assets/src__book__img6__vdec_channel_model__2fbd7af4e1.png" alt="VDEC 从 H.264 码流到 NV12 帧的通道模型" /></p>
 <p>码流进入 Decoder Pipeline，回调线程交付 NV12；当前双板最小记录没有执行 VDEC，不能写成已通过。</p>
 <div class="source">图片：<a href="https://github.com/zhouxzh/Ascend310B/blob/main/src/book/img6/vdec_channel_model.png"><code>src/book/img6/vdec_channel_model.png</code></a>；正文：<a href="https://zhouxianzhong.cn/courses/ascend310b/book/chapter6.html#vdec"><code>src/book/chapter6.md</code>「VDEC—硬件视频解码」</a></div>
 <footer>第6章：DVPP视频处理基础</footer>
@@ -339,7 +339,7 @@ H.264 Baseline venc_create_channel 失败: 507018 (0x7bc8a)
 <header>《昇腾310B实战》教材配套演示</header>
 
 <h2 id="8t-%E6%9D%BF%E8%BD%BD-webrtc-%E5%89%8D%E7%AB%AF%E5%B8%83%E5%B1%80">8T 板载 WebRTC 前端布局</h2>
-<img src="assets/src__presentation__screenshots__book__chapter6-webrtc-demo-1920x1080__8fab7244bc.png" alt="8T 开发板 HTTP 服务加载的 WebRTC 接收页，状态显示 HTTP 服务不可用、PeerConnection 未建立" style="max-height:365px" />
+<img src="assets/src__presentation__screenshots__book__chapter6-webrtc-demo-1920x1080__c27e36bde4.png" alt="8T 开发板 HTTP 服务加载的 WebRTC 接收页，状态显示 HTTP 服务不可用、PeerConnection 未建立" style="max-height:365px" />
 <p><strong>证据边界：仅证明板载前端布局，不证明信令/媒体/VENC。</strong></p>
 <div class="source">manifest id：<code>chapter6-webrtc-demo</code>；8T / <code>Ascend310B4</code>；1920×1080；SHA-256：<code>7e0002ba5f7f73d9191e7b6fd044ef71ff1b62698f0186fbd3eee1f60392a69a</code></div>
 <footer>第6章：DVPP视频处理基础</footer>
