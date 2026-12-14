@@ -26,11 +26,8 @@ licenses and attribution files with the translated material.
 
 ## 昇腾 310B 开发教程
 
-当前快照基于 Ascend310B 的 `a4b8fd869b61a7649bdfa024e38ed19e44978664`。
-更新时从上游已发布的提交创建独立构建目录，在其中设置
-`VUEPRESS_BASE=/courses/ascend310b/`，将主题的 hostname 指向
-`https://zhouxianzhong.cn`，并把教材与课件中指向 `310b.cn` 的站内链接
-改到个人站的课程路径。同步 `scripts/sync_presentation_readme.mjs` 的链接前缀后，
-运行 `pnpm run docs:slides:index:write` 和 `pnpm run docs:build`。
-将生成站点和上游 `LICENSE` 复制到这里的 `ascend310b/`，
-跳过独立域名的 `CNAME` 和站点根目录使用的 `robots.txt`，然后在个人站运行 `npm test`。
+向 Ascend310B 的 `main` 推送后，[同步工作流](https://github.com/zhouxzh/Ascend310B/actions/workflows/sync-personal-site.yml)
+会按个人站的子目录构建教程，检查课件渲染，并对个人站运行 `npm test`。
+检查通过后，工作流会把有变化的 `courses/ascend310b/` 快照提交到个人站的 `main`，
+由 Cloudflare 发布。同步提交记录上游源码版本。
+可在同一工作流页面通过 **Run workflow** 手动重试。
