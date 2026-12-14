@@ -25,10 +25,13 @@ matching `courses/<slug>/` snapshot before running the root build. Python Basic
 lesson pages are generated from the Markdown files with Pandoc. Keep book
 licenses and attribution files with the translated material.
 
-深度学习基础的课程首页和 PowerPoint 源文件位于
-`course-materials/deep-learning-fundamentals/`。更新后，将
-`index.html` 和 `syllabus.pptx` 复制到 `courses/deep-learning-fundamentals/`，
-然后运行 `npm test`。
+深度学习基础的课程首页、大纲和 Marp 课件源文件位于
+`course-materials/deep-learning-fundamentals/`。在该目录运行以下命令生成网页课件，
+再复制首页和大纲到对应快照，在仓库根目录运行 `npm test`。
+
+```powershell
+npx --yes @marp-team/marp-cli@4.5.1 presentation/01-tensors.md --html --output ../../courses/deep-learning-fundamentals/presentation/01-tensors.html
+```
 
 ## 昇腾 310B 开发教程
 
