@@ -13,6 +13,10 @@
 - [第7章：器件结构、物理模型与结果分析](src/presentation/07-device-structure-models-results.md)
 - [第8章：功率器件仿真](src/presentation/08-power-device-simulation.md)
 
+- [第8章配套专题：1200 V SiC JBS 保护环设计与击穿仿真](src/presentation/09-sic-jbs-1200v.md)
+
+09 是构建排序号，专题不占用新章节。专题素材位于 src/presentation/assets/jbs1200/。结构示意图为课程组绘制，TonyPlot 图来自 local 算例。定压与追踪输入分别取自 local、s，公开材料不含软件手册、机器日志或整个仿真工作目录。
+
 新增课件时，文件名使用两位数字前缀（例如 `02-device-models.md`），并保留以下 frontmatter：
 
 ```yaml

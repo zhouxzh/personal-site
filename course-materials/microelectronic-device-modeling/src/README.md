@@ -79,7 +79,7 @@ toc: false
   <div class="course-chapters__head">
     <div>
       <p class="course-eyebrow">Courseware</p>
-      <h2>八章课件，从软件概览到功率器件综合</h2>
+      <h2>八章课件与功率器件专题</h2>
     </div>
     <p class="course-section__intro">每章按三个 45 分钟教学节组织，包含理论讲解、软件界面、仿真结果、课堂检查点和正式参考文献。</p>
   </div>
@@ -165,6 +165,16 @@ toc: false
       <p>围绕 PiN、SiC JBS、肖特基二极管、MOSFET、IGBT 和保护环建立综合案例。</p>
       <a href="./presentation/08-power-device-simulation.html">打开第 8 章课件 <span aria-hidden="true">→</span></a>
     </article>
+    <article class="chapter-card" id="sic-jbs">
+      <div class="chapter-card__meta">
+        <img :src="$withBase('/presentation/assets/icons/layers-3.svg')" alt="" aria-hidden="true">
+        <span>第 8 章配套专题</span>
+        <span>18 页</span>
+      </div>
+      <h3>1200 V SiC JBS 保护环设计与击穿仿真</h3>
+      <p>从场板、JTE 与四环截面出发，用漏电、CURVETRACE 和电离积分检查耐压，并比较无环结构。</p>
+      <a href="./presentation/09-sic-jbs-1200v.html">打开独立专题课件 <span aria-hidden="true">→</span></a>
+    </article>
   </div>
 </section>
 
@@ -205,7 +215,7 @@ toc: false
     </a>
     <a href="./#chapters">
       <strong>课程章节</strong>
-      <span>八章课件简介与直接入口</span>
+      <span>八章课件与 SiC JBS 独立专题</span>
       <i>选择章节</i>
     </a>
     <a href="https://github.com/zhouxzh/personal-site/tree/main/course-materials/microelectronic-device-modeling">

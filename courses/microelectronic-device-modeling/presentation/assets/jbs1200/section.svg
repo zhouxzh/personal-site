@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="380" viewBox="0 0 1120 380" font-family="Microsoft YaHei,sans-serif" font-size="20" text-anchor="middle" fill="#143647">
+<title>4H-SiC JBS 边缘截面示意，横向按输入坐标绘制，纵向放大</title>
+<rect width="1120" height="380" fill="#f4f8fa"/>
+<rect x="36" y="130" width="1050" height="166" fill="#d2ebef"/>
+<rect x="36" y="296" width="1050" height="32" fill="#9acbd4"/>
+<rect x="36" y="328" width="1050" height="12" fill="#284255"/>
+<rect x="36" y="88" width="1050" height="42" fill="#f7e6c9"/>
+<path fill="#e5844b" d="M276 130h300v48H276z"/>
+<path fill="#9b3d48" d="M66 130h60v38q0 18-18 18H84q-18 0-18-18zM186 130h120v38q0 18-18 18h-84q-18 0-18-18z"/>
+<path fill="#284255" d="M36 88h24v42H36zM73.5 88h45v42h-45zM132 88h48v42h-48zM193.5 88h105v42h-105zM36 73h360v15H36z"/>
+<path fill="#c75d45" d="M606 130h60v26h-60zM711 130h60v26h-60zM831 130h60v26h-60zM966 130h60v26h-60z"/>
+<g font-weight="bold"><text x="144" y="48">阳极金属</text><text x="356" y="48">场板</text><text x="490" y="116">SiO₂</text><text x="442" y="162" fill="white">JTE</text><text x="96" y="164" fill="white">p⁺</text><text x="246" y="164" fill="white">p⁺</text><text x="817" y="48">四道浅 p 环 · 间距向外增大</text></g>
+<path d="M356 54v19M606 72h420m-420 0v12m420-12v12" fill="none" stroke="#657a81" stroke-width="2"/>
+<g font-size="18"><text x="636" y="185">R1</text><text x="741" y="185">R2</text><text x="861" y="185">R3</text><text x="996" y="185">R4</text></g>
+<text x="561" y="252" font-size="24" font-weight="bold">4H-SiC　n⁻ 漂移层　18 μm</text><text x="561" y="319" font-size="18">背面 n 型区　2 μm</text><text x="561" y="366">阴极　+V</text>
+<path d="M156 135v86H98" fill="none" stroke="#284255" stroke-width="2"/>
+<text x="121" y="248" font-size="18">肖特基窗口</text>
+</svg>

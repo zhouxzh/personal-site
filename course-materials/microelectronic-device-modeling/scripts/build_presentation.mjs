@@ -40,7 +40,7 @@ for (const file of sources) {
     "microelectronics",
     "--output",
     path.join(outputDir, `${slug}.html`),
-  ], { cwd: root, stdio: "inherit", shell: false });
+  ], { cwd: root, env: { ...process.env, LANG: "zh_CN.UTF-8", LC_ALL: "zh_CN.UTF-8" }, stdio: "inherit", shell: false });
   if (result.status !== 0) throw new Error(`Marp failed for ${file}`);
 }
 console.log(`Built ${sources.length} presentation(s) into ${outputDir}`);
