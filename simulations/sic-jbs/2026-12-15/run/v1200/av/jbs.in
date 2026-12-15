@@ -1,0 +1,26 @@
+mesh infile=start.str
+material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7 arichn=146
+contact name=anode workfunc=4.4500 surf.rec barrier
+contact name=pterm common=anode
+models srh fermi fldmob incomplete conmob temp=300
+impact aniso sic4h0001 e.side jny.min=1e-11 jpy.min=1e-11
+output e.field impact
+method newton trap maxtrap=6 clim.dd=1e2 itlimit=40 ir.tol=1e-18 dvmax=25
+probe name=peak field v.mag max y.min=0.001 y.max=18 x.min=0 x.max=89
+probe name=gen generation max y.min=0.001 y.max=18 x.min=0 x.max=89
+probe name=p0 potential x=7 y=0.2
+probe name=p1 potential x=14 y=0.2
+probe name=p2 potential x=18 y=0.2
+probe name=p3 potential x=20 y=0.2
+probe name=p4 potential x=23.5 y=0.2
+probe name=p5 potential x=27.5 y=0.2
+probe name=p6 potential x=32 y=0.2
+probe name=f0 field v.mag x=0 y=0.01
+probe name=f1 field v.mag x=4 y=0.01
+load infile=start.str master
+log outf=data.log
+solve prev
+curvetrace contr.name=cathode beg.val=1200 step.init=5 nextst.ratio=1.25 maxdv1=25 maxdv2=2 mincur=1e-10 curr.cont end.val=2e-7
+solve curvetrace
+save outf=last.str
+quit

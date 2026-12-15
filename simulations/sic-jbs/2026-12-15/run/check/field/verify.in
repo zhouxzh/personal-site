@@ -1,0 +1,13 @@
+mesh infile=grid.str
+material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7
+contact name=anode workfunc=4.8
+contact name=pterm common=anode short
+models srh fermi fldmob incomplete conmob temp=300
+impact aniso sic4h0001 jny.min=1e-8 jpy.min=1e-8
+output e.field impact
+method newton trap maxtrap=5 climit=1e-4 itlimit=35 ir.tol=1e-15
+solve init
+solve prev
+solve vcathode=1
+save outf=verify.str
+quit

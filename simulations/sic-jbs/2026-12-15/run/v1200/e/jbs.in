@@ -1,0 +1,110 @@
+mesh space.mult=2.1
+x.mesh loc=0 spac=0.15
+x.mesh loc=0.8 spac=0.09
+x.mesh loc=1 spac=0.1
+x.mesh loc=1.25 spac=0.1
+x.mesh loc=2 spac=0.3
+x.mesh loc=2.75 spac=0.1
+x.mesh loc=3 spac=0.1
+x.mesh loc=3.2 spac=0.1
+x.mesh loc=4 spac=0.26
+x.mesh loc=4.8 spac=0.1
+x.mesh loc=5 spac=0.1
+x.mesh loc=5.25 spac=0.1
+x.mesh loc=7 spac=0.4
+x.mesh loc=8.75 spac=0.09
+x.mesh loc=9 spac=0.09
+x.mesh loc=10 spac=0.25
+x.mesh loc=12 spac=0.12
+x.mesh loc=14 spac=0.65
+x.mesh loc=22 spac=1.3
+x.mesh loc=29 spac=0.3
+x.mesh loc=36 spac=1
+x.mesh loc=44 spac=0.3
+x.mesh loc=46 spac=0.24
+x.mesh loc=49 spac=0.24
+x.mesh loc=51 spac=0.24
+x.mesh loc=53.5 spac=0.24
+x.mesh loc=56 spac=0.24
+x.mesh loc=58 spac=0.24
+x.mesh loc=61 spac=0.24
+x.mesh loc=62.5 spac=0.24
+x.mesh loc=66 spac=1.3
+x.mesh loc=90 spac=4
+y.mesh loc=-0.6 spac=0.25
+y.mesh loc=0 spac=0.04
+y.mesh loc=0.25 spac=0.09
+y.mesh loc=0.5 spac=0.06
+y.mesh loc=0.7 spac=0.09
+y.mesh loc=1.2 spac=0.18
+y.mesh loc=3 spac=0.5
+y.mesh loc=10 spac=1
+y.mesh loc=18 spac=0.35
+y.mesh loc=20 spac=0.6
+region num=1 material=oxide y.max=0
+region num=2 material=4H-SiC y.min=0
+electrode name=anode x.min=0 x.max=0.8 y.min=-0.6 y.max=0
+electrode name=pterm x.min=1.25 x.max=2.75 y.min=-0.6 y.max=0
+electrode name=anode x.min=3.2 x.max=4.8 y.min=-0.6 y.max=0
+electrode name=pterm x.min=5.25 x.max=8.75 y.min=-0.6 y.max=0
+electrode name=pterm x.min=8.75 x.max=12 y.min=-0.6 y.max=-0.6
+electrode name=cathode bottom
+doping uniform region=2 n.type conc=4000000000000000.0
+doping uniform region=2 n.type conc=1e19 y.min=18
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.21 ratio.lat=0.6 x.min=1.3599999999999999 x.max=2.64
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.21 ratio.lat=0.6 x.min=5.36 x.max=8.64
+doping uniform region=2 p.type conc=1.65e+17 x.min=8 x.max=29 y.max=0.5
+doping uniform region=2 p.type conc=9.2e+16 x.min=29 x.max=44 y.max=0.5
+doping uniform region=2 p.type conc=1.2e+16 x.min=46 x.max=49 y.max=0.5
+doping uniform region=2 p.type conc=1.2e+16 x.min=51 x.max=53.5 y.max=0.5
+doping uniform region=2 p.type conc=1.2e+16 x.min=56 x.max=58 y.max=0.5
+doping uniform region=2 p.type conc=1.2e+16 x.min=61 x.max=62.5 y.max=0.5
+material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7 arichn=146
+contact name=anode workfunc=4.5500 surf.rec barrier
+contact name=pterm common=anode
+models srh fermi fldmob  conmob temp=300
+impact aniso sic4h0001 e.side jny.min=1e-9 jpy.min=1e-9
+output e.field impact
+method newton trap maxtrap=6 climit=1e-4 itlimit=30 ir.tol=1e-18 dvmax=8
+probe name=peak field v.mag max y.min=0.001 y.max=18 x.min=0 x.max=89
+probe name=gen generation max y.min=0.001 y.max=18 x.min=0 x.max=89
+probe name=p0 potential x=7 y=0.2
+probe name=p1 potential x=16 y=0.2
+probe name=p2 potential x=36 y=0.2
+probe name=p3 potential x=47.5 y=0.2
+probe name=p4 potential x=52.25 y=0.2
+probe name=p5 potential x=57 y=0.2
+probe name=p6 potential x=61.75 y=0.2
+probe name=f0 field v.mag x=0 y=0.01
+probe name=f1 field v.mag x=4 y=0.01
+solve init
+save outf=zero.str
+log outf=data.log
+solve prev
+solve vcathode=1
+solve vcathode=2
+solve vcathode=5
+solve vcathode=10
+solve vcathode=20
+solve vcathode=30
+solve vcathode=50
+solve vcathode=75
+solve vcathode=100
+solve name=cathode vstep=50 vfinal=200 compl=1e-7 cname=cathode
+save outf=v200.str
+solve name=cathode vstep=50 vfinal=300 compl=1e-7 cname=cathode
+solve name=cathode vstep=50 vfinal=400 compl=1e-7 cname=cathode
+save outf=v400.str
+solve name=cathode vstep=50 vfinal=500 compl=1e-7 cname=cathode
+solve name=cathode vstep=50 vfinal=600 compl=1e-7 cname=cathode
+save outf=v600.str
+solve name=cathode vstep=50 vfinal=700 compl=1e-7 cname=cathode
+solve name=cathode vstep=50 vfinal=800 compl=1e-7 cname=cathode
+save outf=v800.str
+solve name=cathode vstep=50 vfinal=900 compl=1e-7 cname=cathode
+solve name=cathode vstep=50 vfinal=1000 compl=1e-7 cname=cathode
+save outf=v1000.str
+solve name=cathode vstep=50 vfinal=1100 compl=1e-7 cname=cathode
+solve name=cathode vstep=50 vfinal=1200 compl=1e-7 cname=cathode
+save outf=v1200.str
+quit

@@ -1,0 +1,806 @@
+
+
+                                   A T L A S
+
+            Version:  atlas 5.30.0.R (Wed May 13 17:58:02 PDT 2020)
+
+                           Copyright (c) 1984 - 2020
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : enabled
+
+                  BLAZE BUNDLE                    : enabled
+
+                  TFT BUNDLE                      : enabled
+
+                  ORGANIC BUNDLE                  : enabled
+
+                  DEVICE3D BUNDLE                 : enabled
+
+                  TFT3D BUNDLE                    : enabled
+
+               ======================================================
+
+                           Tue Dec 15 20:01:09 2026
+
+ [local host information removed]
+ [local host information removed]
+
+
+
+   1... mesh space.mult=2.0
+   2... x.mesh loc=1 spac=0.1
+   3... x.mesh loc=1.25 spac=0.25
+   4... x.mesh loc=1.8 spac=0.1
+   5... x.mesh loc=2 spac=0.1
+   6... x.mesh loc=2.25 spac=0.1
+   7... x.mesh loc=3.0 spac=0.32
+   8... x.mesh loc=3.75 spac=0.1
+   9... x.mesh loc=4 spac=0.1
+  10... x.mesh loc=4.2 spac=0.1
+  11... x.mesh loc=5.25 spac=0.25
+  12... x.mesh loc=5.8 spac=0.1
+  13... x.mesh loc=6 spac=0.1
+  14... x.mesh loc=6.25 spac=0.1
+  15... x.mesh loc=7.0 spac=0.32
+  16... x.mesh loc=7.75 spac=0.1
+  17... x.mesh loc=8 spac=0.1
+  18... x.mesh loc=8.2 spac=0.1
+  19... x.mesh loc=9.25 spac=0.25
+  20... x.mesh loc=9.8 spac=0.1
+  21... x.mesh loc=10 spac=0.1
+  22... x.mesh loc=10.25 spac=0.1
+  23... x.mesh loc=11.0 spac=0.32
+  24... x.mesh loc=11.75 spac=0.1
+  25... x.mesh loc=12 spac=0.1
+  26... x.mesh loc=12.2 spac=0.1
+  27... x.mesh loc=13.25 spac=0.25
+  28... x.mesh loc=13.8 spac=0.1
+  29... x.mesh loc=14 spac=0.1
+  30... x.mesh loc=14.25 spac=0.1
+  31... x.mesh loc=15.0 spac=0.32
+  32... x.mesh loc=15.75 spac=0.1
+  33... x.mesh loc=16 spac=0.1
+  34... x.mesh loc=16.2 spac=0.1
+  35... x.mesh loc=17.25 spac=0.25
+  36... x.mesh loc=17.8 spac=0.1
+  37... x.mesh loc=18 spac=0.1
+  38... x.mesh loc=18.25 spac=0.1
+  39... x.mesh loc=20.0 spac=0.32
+  40... x.mesh loc=21.75 spac=0.1
+  41... x.mesh loc=22 spac=0.1
+  42... x.mesh loc=22.75 spac=0.2
+  43... x.mesh loc=23.5 spac=0.1
+  44... x.mesh loc=24.5 spac=0.32
+  45... x.mesh loc=25.5 spac=0.1
+  46... x.mesh loc=26.25 spac=0.25
+  47... x.mesh loc=27.0 spac=0.1
+  48... x.mesh loc=28.0 spac=0.32
+  49... x.mesh loc=29.0 spac=0.1
+  50... x.mesh loc=29.75 spac=0.25
+  51... x.mesh loc=30.5 spac=0.1
+  52... x.mesh loc=31.5 spac=0.32
+  53... x.mesh loc=32.5 spac=0.1
+  54... x.mesh loc=33.25 spac=0.25
+  55... x.mesh loc=34.0 spac=0.1
+  56... x.mesh loc=35.0 spac=0.32
+  57... x.mesh loc=36.0 spac=0.1
+  58... x.mesh loc=40 spac=1
+  59... x.mesh loc=60 spac=3
+  60... x.mesh loc=90 spac=4
+  61... y.mesh loc=-0.5 spac=0.2
+  62... y.mesh loc=0 spac=0.06
+  63... y.mesh loc=0.6 spac=0.08
+  64... y.mesh loc=1 spac=0.13
+  65... y.mesh loc=3 spac=0.45
+  66... y.mesh loc=9 spac=0.55
+  67... y.mesh loc=12 spac=0.15
+  68... y.mesh loc=15 spac=0.6
+  69... region num=1 material=oxide y.max=0
+  70... region num=2 material=4H-SiC y.min=0
+  71... electrode name=anode x.min=1 x.max=1.8 y.min=-0.5 y.max=0
+  72... electrode name=pterm x.min=2.25 x.max=3.75 y.min=-0.5 y.max=0
+  73... electrode name=anode x.min=4.2 x.max=5.8 y.min=-0.5 y.max=0
+  74... electrode name=pterm x.min=6.25 x.max=7.75 y.min=-0.5 y.max=0
+  75... electrode name=anode x.min=8.2 x.max=9.8 y.min=-0.5 y.max=0
+  76... electrode name=pterm x.min=10.25 x.max=11.75 y.min=-0.5 y.max=0
+  77... electrode name=anode x.min=12.2 x.max=13.8 y.min=-0.5 y.max=0
+  78... electrode name=pterm x.min=14.25 x.max=15.75 y.min=-0.5 y.max=0
+  79... electrode name=anode x.min=16.2 x.max=17.8 y.min=-0.5 y.max=0
+  80... electrode name=pterm x.min=18.25 x.max=21.75 y.min=-0.5 y.max=0
+  81... electrode name=cathode bottom
+  82... doping uniform region=2 n.type conc=8e15
+  83... doping uniform region=2 n.type conc=1e19 y.min=12
+  84... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=2.36 x.max=3.64
+  85... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=6.36 x.max=7.64
+  86... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=10.36 x.max=11.64
+  87... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=14.36 x.max=15.64
+  88... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=18.36 x.max=21.64
+  89... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=23.86 x.max=25.14
+  90... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=27.36 x.max=28.64
+  91... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=30.86 x.max=32.14
+  92... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=34.36 x.max=35.64
+  93... material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7
+  94... material material=4H-SiC real.index=2.6 imag.index=0.001
+  95... beam num=1 x.origin=40 y.origin=-2 angle=90 wavelength=0.35
+  96... contact name=anode workfunc=4.8
+  97... contact name=pterm common=anode short
+  98... models srh fermi fldmob conmob temp=300
+  99... impact aniso sic4h0001
+ 100... output e.field impact
+ 101... method newton trap maxtrap=5 climit=1e-4 itlimit=25 dvmax=1e5 ir.tol=1e-18
+ 102... probe name=peak field v.mag max y.min=0.001 y.max=12 x.min=1 x.max=89
+ 103... probe name=gen generation max y.min=0.01 y.max=11 x.min=1 x.max=65
+ 104... probe name=pot0 potential x=21.0 y=0.1
+ 105... probe name=pot1 potential x=24.5 y=0.1
+ 106... probe name=pot2 potential x=28.0 y=0.1
+ 107... probe name=pot3 potential x=31.5 y=0.1
+ 108... probe name=pot4 potential x=35.0 y=0.1
+ 109... probe name=edge0 field v.mag max x.min=20.5 x.max=23.5 y.min=0.001 y.max=1.5
+ 110... probe name=edge1 field v.mag max x.min=24.0 x.max=27.0 y.min=0.001 y.max=1.5
+ 111... probe name=edge2 field v.mag max x.min=27.5 x.max=30.5 y.min=0.001 y.max=1.5
+ 112... probe name=edge3 field v.mag max x.min=31.0 x.max=34.0 y.min=0.001 y.max=1.5
+ 113... probe name=edge4 field v.mag max x.min=34.5 x.max=37.5 y.min=0.001 y.max=1.5
+ 114... solve init
+ 115... save outf=L4_0.str
+ 116... log outf=L4.log
+ 117... solve b1=1e-4
+ 118... solve name=cathode vcathode=2 vstep=4 vfinal=10
+ 119... solve vcathode=20
+ 120... solve vcathode=40
+ 121... solve name=cathode vstep=40 vfinal=200 compl=1e-7 cname=cathode
+ 122... save outf=L4_200.str
+ 123... solve name=cathode vstep=40 vfinal=400 compl=1e-7 cname=cathode
+ 124... save outf=L4_400.str
+ 125... solve name=cathode vstep=40 vfinal=600 compl=1e-7 cname=cathode
+ 126... save outf=L4_600.str
+ 127... solve name=cathode vstep=40 vfinal=800 compl=1e-7 cname=cathode
+ 128... save outf=L4_800.str
+ 129... solve name=cathode vstep=40 vfinal=1000 compl=1e-7 cname=cathode
+ 130... save outf=L4_1000.str
+ 131... solve name=cathode vstep=40 vfinal=1200 compl=1e-7 cname=cathode
+ 132... save outf=L4_1200.str
+ 133... solve name=cathode vstep=40 vfinal=1400 compl=1e-7 cname=cathode
+ 134... save outf=L4_1400.str
+ 135... quit
+ 
+Electrode #1
+Name: anode               
+ Number of boundary nodes: 9
+ Dimensions in microns: 
+       min         max
+ x 1.000e+000  1.800e+000 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #2
+Name: pterm               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 2.250e+000  3.750e+000 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #3
+Name: anode               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 4.200e+000  5.800e+000 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #4
+Name: pterm               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 6.250e+000  7.750e+000 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #5
+Name: anode               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 8.200e+000  9.800e+000 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #6
+Name: pterm               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 1.025e+001  1.175e+001 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #7
+Name: anode               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 1.220e+001  1.380e+001 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #8
+Name: pterm               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 1.425e+001  1.575e+001 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #9
+Name: anode               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 1.620e+001  1.780e+001 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #10
+Name: pterm               
+ Number of boundary nodes: 27
+ Dimensions in microns: 
+       min         max
+ x 1.825e+001  2.175e+001 
+ y -5.000e-001  3.388e-017 
+
+ 
+Electrode #11
+Name: cathode             
+ Number of boundary nodes: 110
+ Dimensions in microns: 
+       min         max
+ x 1.000e+000  9.000e+001 
+ y 1.500e+001  1.500e+001 
+
+
+Mesh
+ Type:               non-cylindrical
+ Total grid points:  3080
+ Total triangles  :  5886
+ Obtuse triangles :  0  (0 %)
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+
+Starting module:   BLAZE                          
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G   0.000 -14.97
+   1    2  G  -0.301 -15.02
+   1    3  G  -0.477 -15.08
+   1    4  G  -0.602 -15.15
+   1    5  G  -0.699 -15.19
+   1    6  G  -0.778 -15.21
+   1    7  G  -0.845 -15.22
+   1    8  G  -0.903 -15.24
+   1    9  G  -0.954 -15.26
+   1   10  G  -1.000 -15.28
+   1   11  G  -1.041 -15.29
+   1   12  G  -1.079 -15.31
+   1   13  G  -1.190 -15.34
+   1   14  G  -1.161 -15.36
+   1   15  G  -1.176 -15.38
+   1   16  G  -1.204 -15.40
+   1   17  G  -1.230 -15.43
+   1   18  G  -1.255 -15.46
+   1   19  G  -1.279 -15.49
+   1   20  G  -1.301 -15.52
+   1   21  G  -1.322 -15.55
+   1   22  G  -1.342 -15.59
+   1   23  G  -1.362 -15.63
+   1   24  G  -1.380 -15.68
+   1   25  G  -1.398 -15.73
+   1   26  G  -1.415 -15.78
+   1   27  G  -1.431 -15.85
+   1   28  G  -1.447 -15.92
+   1   29  G  -1.462 -16.02
+   1   30  G  -1.477 -16.13
+   1   31  G  -1.491 -16.31
+   1   32  G  -1.747 -16.75
+   1   33  G  -15.6* -26.6*
+  
+
+MASTER format file written to L4_0.str at Tue Dec 15 20:01:15 2026
+
+
+Starting module:   LUMINOUS                       
+
+
+Performing 2D ray trace.
+
+Total time for ray trace on 1 processor:   0.0 sec. 
+
+Calculating photogeneration rate contributions to device grid.
+
+Total time on 1 processor:   0.0 sec. 
+
+
+Obtaining static solution:
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1    0.0001     0.0001     0.0001    2.512e-011 7.975e-012
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   6.205  5.746  4.072 -22.40  3.847  3.847
+   2       N   6.588  16.17  14.82 -9.733  6.041  6.041
+   3       N   6.588  17.49  16.85 -8.867  6.904  6.904
+   4       N   6.588  17.69  18.08 -6.838  8.447  8.447
+   5       N   6.588  19.20  19.32 -5.929  9.431  9.431
+   6       N   6.588  19.14  19.32 -6.228  10.08  10.08
+   7       N   6.588  19.32  19.32 -5.962  9.716  9.714
+   8       N   6.588  19.32  19.32 -5.218  9.941  9.941
+   9       N   6.588  16.89  19.06 -5.997  10.30  10.30
+  10       N   6.588  11.51  19.28 -5.106  10.63  10.63
+  11       N   6.588  15.62  19.32 -5.217  10.49  10.49
+  12       N   6.588  12.15  19.02 -5.657  10.46  10.46
+  13       N   6.588  11.80  18.23 -5.784  10.71  10.71
+  14       N   6.588  11.43  8.503 -5.907  10.48  10.49
+  15       N   6.588  12.45  15.62 -5.207  10.38  10.38
+  16       N   6.588  8.716  15.62 -5.216  10.85  10.85
+  17       N   6.588  12.27  15.62 -5.426  10.55  10.55
+  18       N   6.588  10.91  7.427 -5.730  10.38  10.38
+  19       N   6.588  11.20  7.017 -5.440  10.48  10.49
+  20       N   6.588  7.921  15.62 -5.741  10.52  10.52
+  21       N   6.588  13.66  16.07 -5.284  10.18  10.18
+  22       N   6.588  11.21  16.49 -5.903  10.57  10.57
+  23       N   6.588  6.747  7.730 -5.891  10.57  10.57
+  24       N   6.588  8.409  7.541 -5.650  10.06  10.06
+  25       N   6.588  9.899  7.737 -5.784  10.25  10.25
+  
+ Warning: Newton algorithm did not converge in           25  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   5.000e-005 5.000e-005 5.000e-005 1.256e-011 3.988e-012
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   5.904  5.445  3.771 -22.34  3.537  3.538
+   2       N   6.473  15.07  14.12 -10.84  4.870  4.870
+   3       N   6.588  16.30  15.72 -10.15  5.655  5.655
+   4       N   6.588  15.62  16.14 -9.227  6.297  6.297
+   5       N   6.588  19.10  18.44 -7.405  7.566  7.566
+   6       N   6.588  16.97  17.55 -7.374  7.930  7.930
+   7       N   6.588  15.99  17.19 -7.002  7.939  7.939
+   8       N   6.588  17.61  16.89 -6.830  8.203  8.203
+   9       N   6.588  17.87  16.94 -6.949  8.092  8.092
+  10       N   6.588  14.95  18.01 -6.445  8.348  8.348
+  11       N   6.588  16.29  16.35 -6.710  8.518  8.517
+  12       N   6.588  9.586  18.80 -6.051  8.939  8.939
+  13       N   6.588  10.20  16.85 -6.169  9.175  9.180
+  14       N   6.588  5.874  6.420 -5.316  9.912  9.912
+  15       N   6.588  12.32  6.357 -5.531  9.995  9.995
+  16       N   6.588  7.302  8.740 -5.918  9.628  9.628
+  17       N   6.588  5.790  19.32 -5.197  10.36  10.36
+  18       N   6.588  8.531  8.022 -5.666  10.39  10.39
+  19       N   6.588  8.507  6.322 -5.652  10.01  10.01
+  20       N   6.588  5.444  7.055 -5.610  10.12  10.12
+  21       N   6.588  6.636  5.278 -5.914  9.958  9.958
+  22       N   6.588  6.270  7.016 -5.583  9.931  9.931
+  23       N   6.588  6.583  9.644 -5.805  9.844  9.844
+  24       N   6.588  5.444  5.354 -5.469  10.01  10.01
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   2.500e-005 2.500e-005 2.500e-005 6.281e-012 1.994e-012
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   5.603  5.144  3.470 -22.65  3.222  3.223
+   2       N   6.444  16.15  14.80 -10.77  4.967  4.967
+   3       N   6.588  15.98  16.22 -8.600  6.654  6.654
+   4       N   6.588  17.62  17.27 -8.061  7.341  7.341
+   5       N   6.588  17.93  19.32 -6.756  8.808  8.808
+   6       N   6.588  18.16  18.74 -7.153  9.169  9.169
+   7       N   6.588  18.57  19.32 -5.829  9.723  9.723
+   8       N   6.588  19.32  19.32 -6.046  9.613  9.613
+   9       N   6.588  17.96  19.02 -5.983  10.12  10.12
+  10       N   6.588  17.39  19.32 -5.985  10.05  10.05
+  11       N   6.588  11.53  18.91 -5.779  10.31  10.31
+  12       N   6.588  11.59  17.99 -4.915  10.36  10.36
+  13       N   6.588  10.38  19.00 -5.936  10.02  10.02
+  14       N   6.588  9.110  17.40 -5.069  10.52  10.52
+  15       N   6.588  8.207  16.97 -5.586  10.26  10.26
+  16       N   6.588  9.110  15.98 -5.877  10.25  10.25
+  17       N   6.588  7.545  7.231 -5.994  10.11  10.10
+  18       N   6.588  8.523  6.725 -5.768  10.05  10.05
+  19       N   6.588  5.998  5.263 -5.450  10.58  10.58
+  20       N   6.588  12.63  6.276 -5.633  10.29  10.31
+  21       N   6.588  5.194  10.31 -5.147  10.81  10.81
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   1.250e-005 1.250e-005 1.250e-005 3.140e-012 9.969e-013
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   5.302  4.843  3.169 -23.10  2.895  2.896
+   2       N   5.659  15.23  14.22 -11.44  4.305  4.304
+   3       N   6.562  15.99  15.23 -10.63  6.018  6.019
+   4       N   6.588  17.01  16.32 -7.591  8.395  8.396
+
+Warning: Solution diverging. Potential update too large.
+ Update: 3.86817e+006 Vstep: 40
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   6.250e-006 6.250e-006 6.250e-006 1.570e-012 4.984e-013
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   5.001  4.542  2.868 -23.31  2.626  2.625
+   2       N   6.182  15.92  14.66 -11.26  4.243  4.242
+   3       N   6.588  16.20  15.97 -10.08  5.439  5.440
+   4       N   6.588  16.70  17.27 -9.266  5.710  5.710
+   5       N   6.588  16.76  17.23 -8.163  7.120  7.121
+   6       N   6.588  18.16  18.06 -7.478  7.941  7.941
+   7       N   6.588  19.02  19.32 -6.336  8.734  8.734
+   8       N   6.588  17.40  18.98 -6.717  8.928  8.927
+   9       N   6.588  16.80  19.32 -6.232  9.263  9.268
+  10       N   6.588  17.69  17.93 -5.745  9.402  9.402
+  11       N   6.588  18.25  18.44 -6.202  9.715  9.714
+  12       N   6.588  11.47  18.16 -5.975  9.641  9.641
+  13       N   6.588  10.49  19.32 -5.625  9.840  9.840
+  14       N   6.588  12.71  10.39 -5.913  9.808  9.807
+  15       N   6.588  10.40  7.716 -5.310  10.41  10.41
+  16       N   6.588  7.639  8.176 -5.475  10.26  10.26
+  17       N   6.588  13.01  6.364 -4.921  10.53  10.53
+  18       N   6.588  7.639  7.048 -5.546  10.62  10.62
+  19       N   6.588  6.296  8.477 -5.675  10.41  10.41
+  20       N   6.588  6.560  5.602 -5.295  10.23  10.23
+  21       N   6.588  9.354  10.02 -5.538  10.49  10.49
+  22       N   6.588  9.295  5.907 -5.526  10.84  10.84
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   3.125e-006 3.125e-006 3.125e-006 7.851e-013 2.492e-013
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   4.700  4.240  2.567 -23.65  2.011  2.010
+   2       N   6.412  16.50  15.39 -10.73  5.388  5.387
+   3       N   6.588  15.37  15.36 -10.27  5.545  5.545
+   4       N   6.588  17.02  17.21 -8.789  6.673  6.674
+   5       N   6.588  16.86  17.21 -8.051  6.552  6.552
+   6       N   6.588  17.83  17.94 -7.048  8.272  8.272
+   7       N   6.588  16.42  16.77 -6.985  8.263  8.263
+   8       N   6.588  19.12  17.42 -6.866  8.201  8.200
+   9       N   6.588  17.26  17.80 -5.921  7.867  7.867
+  10       N   6.588  18.76  18.10 -5.966  9.580  9.580
+  11       N   6.588  17.37  11.73 -6.365  9.445  9.449
+  12       N   6.588  19.32  17.89 -5.428  9.927  9.927
+  13       N   6.588  8.288  12.22 -5.972  9.333  9.337
+  14       N   6.588  11.93  8.979 -5.326  10.12  10.12
+  15       N   6.588  6.231  13.23 -5.884  9.807  9.807
+  16       N   6.588  8.481  8.657 -5.473  10.25  10.25
+  17       N   6.588  9.668  7.964 -5.697  10.24  10.24
+  18       N   6.588  9.267  9.135 -5.556  10.12  10.12
+  19       N   6.588  7.504  12.22 -5.957  10.23  10.23
+  20       N   6.588  6.104  6.514 -5.683  10.07  10.07
+  21       N   6.588  4.314  8.569 -5.989  9.723  9.727
+  22       N   6.588  9.267  7.255 -6.005  9.537  9.537
+  23       N   6.588  5.997  10.59 -6.205  9.509  9.509
+  24       N   6.588  8.990  7.485 -5.463  9.710  9.713
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Bias step cut back more than 5
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 2           
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   1.563e-006 1.563e-006 1.563e-006 3.926e-013 1.246e-013
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   4.396  3.935  2.316 -15.77  1.339  1.338
+   2       N   4.850  14.62  13.98 -12.57  3.064  3.064
+   3       N   6.588  15.35  15.35 -9.337  6.395  6.395
+   4       N   6.588  17.64  16.76 -8.713  7.463  7.463
+   5       N   6.588  18.01  18.43 -6.567  8.686  8.686
+   6       N   6.588  19.16  17.61 -6.780  9.461  9.461
+   7       N   6.588  17.81  18.16 -6.306  9.068  9.077
+   8       N   6.588  18.16  18.39 -5.854  9.912  9.912
+   9       N   6.588  18.51  19.25 -5.744  10.20  10.20
+  10       N   6.588  10.63  18.60 -5.927  10.14  10.15
+  11       N   6.588  19.11  18.07 -6.083  10.38  10.38
+  12       N   6.588  11.25  10.81 -5.725  10.07  10.07
+  13       N   6.588  11.57  10.69 -5.518  10.22  10.22
+  14       N   6.588  11.25  10.82 -5.819  9.994  9.994
+  15       N   6.588  10.72  13.77 -6.058  10.24  10.24
+  16       N   6.588  12.40  15.39 -4.927  10.56  10.56
+  17       N   6.588  10.07  5.670 -5.140  10.66  10.66
+  18       N   6.588  11.15  6.928 -5.278  10.74  10.74
+  19       N   6.588  11.23  11.36 -5.397  10.42  10.42
+  20       N   6.588  9.978  9.983 -5.698  10.64  10.64
+  21       N   6.588  12.76  8.967 -5.454  11.03  11.03
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1           
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   7.813e-007 7.813e-007 7.813e-007 1.963e-013 6.230e-014
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   4.113  3.652  2.015 -16.16  0.317  0.311
+   2       N   4.639  13.98  13.44 -12.60  2.239  2.236
+   3       N   5.968  14.50  15.20 -10.84  4.137  4.137
+   4       N   6.588  16.49  16.41 -8.982  6.193  6.193
+
+Warning: Solution diverging. Potential update too large.
+ Update: 3.86817e+006 Vstep: 154.727
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.5         
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   3.906e-007 3.906e-007 3.906e-007 9.814e-014 3.115e-014
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   3.843  3.382  1.714 -16.58 -0.951 -1.020
+   2       N   5.658  14.57  14.86 -11.64  4.072  4.072
+   3       N   6.588  15.72  15.25 -10.78  5.198  5.199
+   4       N   6.588  15.84  16.49 -8.855  6.559  6.559
+   5       N   6.588  17.15  17.76 -7.397  8.047  8.047
+   6       N   6.588  17.02  17.61 -7.300  8.084  8.084
+   7       N   6.588  17.49  16.63 -8.086  7.092  7.092
+   8       N   6.588  16.35  17.44 -7.076  7.913  7.914
+   9       N   6.588  15.85  19.13 -5.815  8.234  8.234
+  10       N   6.588  16.75  18.94 -5.667  8.787  8.787
+  11       N   6.588  9.619  17.69 -6.417  8.731  8.731
+  12       N   6.588  8.880  17.67 -6.439  8.552  8.552
+  13       N   6.588  9.526  7.098 -6.342  8.765  8.765
+  14       N   6.588  12.06  19.32 -4.985  10.29  10.29
+  15       N   6.588  7.566  7.641 -5.287  10.03  10.03
+  16       N   6.588  10.65  7.657 -5.588  10.14  10.14
+  17       N   6.588  8.413  7.821 -5.008  9.957  9.956
+  18       N   6.588  7.474  7.328 -5.427  9.726  9.727
+  19       N   6.588  7.057  9.079 -5.746  9.994  9.994
+  20       N   6.588  6.617  6.873 -5.268  9.936  9.939
+  21       N   6.588  7.013  7.199 -5.713  9.914  9.914
+  22       N   6.588  6.677  6.166 -5.180  10.10  10.10
+
+Warning: Solution algorithm cannot reduce residual(s).
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.25        
+
+Photogeneration analysis:
+
+ Beam  Applied     Isampled   Iinput      Jsource    Javailable   
+Number   (B=)      (W/cm2)    (W/cm2)     (A/um)       (A/um)   
+-----------------------------------------------------------------
+    1   1.953e-007 1.953e-007 1.953e-007 4.907e-014 1.558e-014
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   3.510  3.049  1.413 -16.95 -2.228 -1.880
+   2       N   5.863  14.50  15.17 -11.52  4.611  4.611
+   3       N   6.588  15.24  15.44 -10.35  4.873  4.873
+   4       N   6.588  16.24  15.83 -9.603  5.860  5.860
+   5       N   6.588  17.23  17.07 -8.450  6.733  6.733
+   6       N   6.588  17.17  18.44 -7.983  6.708  6.708
+   7       N   6.588  18.51  19.32 -7.404  7.310  7.309
+   8       N   6.588  15.51  17.62 -7.740  6.879  6.879
+   9       N   6.588  12.77  18.02 -6.861  8.016  8.015
+  10       N   6.588  16.44  17.57 -6.070  9.440  9.440
+  11       N   6.588  8.372  18.51 -6.703  8.660  8.660
+  12       N   6.588  16.21  5.996 -6.117  8.538  8.539
+  13       N   6.588  11.79  10.74 -6.065  9.004  9.005
+  14       N   6.588  18.85  6.133 -6.259  8.962  8.962

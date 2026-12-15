@@ -1,0 +1,32 @@
+v ATLAS
+# This file was created by ATLAS version 5.30.0.R on Tue Dec 15 20:18:16 2026.
+#SSF 2.0 generic
+##############################################################################
+#                    Copyright (c) 1984 - 2020                               #
+#                    Silvaco Inc. All rights reserved                        #
+#                                                                            #
+# This file format and the following Key are copyright Silvaco Inc.          #
+# You may not use, this format or key without reproducing this message in    #
+# full and obtaining express written permission from Silvaco Inc.            #
+#                                                                            #
+# To obtain such permission please contact: Silvaco Inc.                     #
+#                                           support@silvaco.com              #
+#                                                                            #
+# KEY=SVC86hn7562asdx                       PROD=345                         #
+##############################################################################
+y 1 15
+z 300
+f 2 "anode" "cathode" 
+o 1 peak
+o 2 gen
+o 3 p0
+o 4 p1
+o 5 p2
+o 6 p3
+o 7 p4
+o 8 p5
+o 9 p6
+o 10 f0
+o 11 f1
+p 17 2 601 20 3 602 21 3000 3001 3002 3003 3004 3005 3006 3007 3008 3009 3010 
+d 0.000000000e+000 0.000000000e+000 2.866987155e-020 0.000000000e+000 0.000000000e+000 -9.374357292e-018 6.707887060e+004 0.000000000e+000 -1.422145405e+000 -1.366685067e+000 -1.353169578e+000 -1.348071658e+000 -1.347986321e+000 -1.347872820e+000 -1.347623283e+000 3.467495736e+004 3.342326160e+004 

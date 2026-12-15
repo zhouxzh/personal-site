@@ -1,0 +1,107 @@
+mesh space.mult=2.0
+x.mesh loc=1 spac=0.1
+x.mesh loc=1.25 spac=0.25
+x.mesh loc=1.8 spac=0.1
+x.mesh loc=2 spac=0.1
+x.mesh loc=2.25 spac=0.1
+x.mesh loc=3.0 spac=0.32
+x.mesh loc=3.75 spac=0.1
+x.mesh loc=4 spac=0.1
+x.mesh loc=4.2 spac=0.1
+x.mesh loc=5.25 spac=0.25
+x.mesh loc=5.8 spac=0.1
+x.mesh loc=6 spac=0.1
+x.mesh loc=6.25 spac=0.1
+x.mesh loc=7.0 spac=0.32
+x.mesh loc=7.75 spac=0.1
+x.mesh loc=8 spac=0.1
+x.mesh loc=8.2 spac=0.1
+x.mesh loc=9.25 spac=0.25
+x.mesh loc=9.8 spac=0.1
+x.mesh loc=10 spac=0.1
+x.mesh loc=10.25 spac=0.1
+x.mesh loc=11.0 spac=0.32
+x.mesh loc=11.75 spac=0.1
+x.mesh loc=12 spac=0.1
+x.mesh loc=12.2 spac=0.1
+x.mesh loc=13.25 spac=0.25
+x.mesh loc=13.8 spac=0.1
+x.mesh loc=14 spac=0.1
+x.mesh loc=14.25 spac=0.1
+x.mesh loc=15.0 spac=0.32
+x.mesh loc=15.75 spac=0.1
+x.mesh loc=16 spac=0.1
+x.mesh loc=16.2 spac=0.1
+x.mesh loc=17.25 spac=0.25
+x.mesh loc=17.8 spac=0.1
+x.mesh loc=18 spac=0.1
+x.mesh loc=18.25 spac=0.1
+x.mesh loc=20.0 spac=0.32
+x.mesh loc=21.75 spac=0.1
+x.mesh loc=22 spac=0.1
+x.mesh loc=22.75 spac=0.2
+x.mesh loc=40 spac=1
+x.mesh loc=60 spac=3
+x.mesh loc=90 spac=4
+y.mesh loc=-0.5 spac=0.2
+y.mesh loc=0 spac=0.06
+y.mesh loc=0.6 spac=0.08
+y.mesh loc=1 spac=0.13
+y.mesh loc=3 spac=0.45
+y.mesh loc=9 spac=0.55
+y.mesh loc=12 spac=0.15
+y.mesh loc=15 spac=0.6
+region num=1 material=oxide y.max=0
+region num=2 material=4H-SiC y.min=0
+electrode name=anode x.min=1 x.max=1.8 y.min=-0.5 y.max=0
+electrode name=pterm x.min=2.25 x.max=3.75 y.min=-0.5 y.max=0
+electrode name=anode x.min=4.2 x.max=5.8 y.min=-0.5 y.max=0
+electrode name=pterm x.min=6.25 x.max=7.75 y.min=-0.5 y.max=0
+electrode name=anode x.min=8.2 x.max=9.8 y.min=-0.5 y.max=0
+electrode name=pterm x.min=10.25 x.max=11.75 y.min=-0.5 y.max=0
+electrode name=anode x.min=12.2 x.max=13.8 y.min=-0.5 y.max=0
+electrode name=pterm x.min=14.25 x.max=15.75 y.min=-0.5 y.max=0
+electrode name=anode x.min=16.2 x.max=17.8 y.min=-0.5 y.max=0
+electrode name=pterm x.min=18.25 x.max=21.75 y.min=-0.5 y.max=0
+electrode name=cathode bottom
+doping uniform region=2 n.type conc=8e15
+doping uniform region=2 n.type conc=1e19 y.min=12
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=2.36 x.max=3.64
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=6.36 x.max=7.64
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=10.36 x.max=11.64
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=14.36 x.max=15.64
+doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=18.36 x.max=21.64
+material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7
+contact name=anode workfunc=4.8
+contact name=pterm common=anode short
+models srh fermi fldmob incomplete conmob temp=300
+impact aniso sic4h0001 
+output e.field impact
+method newton trap maxtrap=5 climit=1e-4 itlimit=25 dvmax=1e5 ir.tol=1e-16 dt.max=4e-8
+probe name=peak field v.mag max y.min=0.001 y.max=12 x.min=1 x.max=89
+probe name=gen generation max y.min=0.01 y.max=11 x.min=1 x.max=65
+probe name=pot0 potential x=21.0 y=0.1
+probe name=edge0 field v.mag max x.min=20.5 x.max=23.5 y.min=0.001 y.max=1.5
+probe name=edge1 field v.mag max x.min=24.0 x.max=27.0 y.min=0.001 y.max=1.5
+probe name=edge2 field v.mag max x.min=27.5 x.max=30.5 y.min=0.001 y.max=1.5
+probe name=edge3 field v.mag max x.min=31.0 x.max=34.0 y.min=0.001 y.max=1.5
+probe name=edge4 field v.mag max x.min=34.5 x.max=37.5 y.min=0.001 y.max=1.5
+solve init
+save outf=T0_0.str
+log outf=T0.log
+solve prev
+solve vcathode=200 ramptime=2e-7 tstop=2.0000e-07 tstep=1e-9
+save outf=T0_200.str
+solve vcathode=400 ramptime=2e-7 tstop=4.0000e-07 tstep=1e-9
+save outf=T0_400.str
+solve vcathode=600 ramptime=2e-7 tstop=6.0000e-07 tstep=1e-9
+save outf=T0_600.str
+solve vcathode=800 ramptime=2e-7 tstop=8.0000e-07 tstep=1e-9
+save outf=T0_800.str
+solve vcathode=1000 ramptime=2e-7 tstop=1.0000e-06 tstep=1e-9
+save outf=T0_1000.str
+solve vcathode=1200 ramptime=2e-7 tstop=1.2000e-06 tstep=1e-9
+save outf=T0_1200.str
+solve vcathode=1400 ramptime=2e-7 tstop=1.4000e-06 tstep=1e-9
+save outf=T0_1400.str
+quit

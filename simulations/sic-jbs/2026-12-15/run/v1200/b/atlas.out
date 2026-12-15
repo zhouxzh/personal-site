@@ -1,0 +1,2857 @@
+
+
+                                   A T L A S
+
+            Version:  atlas 5.30.0.R (Wed May 13 17:58:02 PDT 2020)
+
+                           Copyright (c) 1984 - 2020
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : enabled
+
+                  BLAZE BUNDLE                    : enabled
+
+                  TFT BUNDLE                      : enabled
+
+                  ORGANIC BUNDLE                  : enabled
+
+                  DEVICE3D BUNDLE                 : enabled
+
+                  TFT3D BUNDLE                    : enabled
+
+               ======================================================
+
+                           Tue Dec 15 20:18:09 2026
+
+ [local host information removed]
+ [local host information removed]
+
+
+
+   1... mesh space.mult=1.5
+   2... x.mesh loc=0 spac=0.15
+   3... x.mesh loc=0.8 spac=0.09
+   4... x.mesh loc=1 spac=0.1
+   5... x.mesh loc=1.25 spac=0.1
+   6... x.mesh loc=2 spac=0.3
+   7... x.mesh loc=2.75 spac=0.1
+   8... x.mesh loc=3 spac=0.1
+   9... x.mesh loc=3.2 spac=0.1
+  10... x.mesh loc=4 spac=0.26
+  11... x.mesh loc=4.8 spac=0.1
+  12... x.mesh loc=5 spac=0.1
+  13... x.mesh loc=5.25 spac=0.1
+  14... x.mesh loc=7 spac=0.4
+  15... x.mesh loc=8.75 spac=0.09
+  16... x.mesh loc=9 spac=0.09
+  17... x.mesh loc=10 spac=0.25
+  18... x.mesh loc=12 spac=0.12
+  19... x.mesh loc=14 spac=0.65
+  20... x.mesh loc=22 spac=1.3
+  21... x.mesh loc=29 spac=0.3
+  22... x.mesh loc=36 spac=1
+  23... x.mesh loc=44 spac=0.3
+  24... x.mesh loc=46 spac=0.24
+  25... x.mesh loc=49 spac=0.24
+  26... x.mesh loc=51 spac=0.24
+  27... x.mesh loc=53.5 spac=0.24
+  28... x.mesh loc=56 spac=0.24
+  29... x.mesh loc=58 spac=0.24
+  30... x.mesh loc=61 spac=0.24
+  31... x.mesh loc=62.5 spac=0.24
+  32... x.mesh loc=66 spac=1.3
+  33... x.mesh loc=90 spac=4
+  34... y.mesh loc=-0.6 spac=0.25
+  35... y.mesh loc=0 spac=0.04
+  36... y.mesh loc=0.25 spac=0.09
+  37... y.mesh loc=0.5 spac=0.06
+  38... y.mesh loc=0.7 spac=0.09
+  39... y.mesh loc=1.2 spac=0.18
+  40... y.mesh loc=3 spac=0.5
+  41... y.mesh loc=10 spac=1
+  42... y.mesh loc=18 spac=0.35
+  43... y.mesh loc=20 spac=0.6
+  44... region num=1 material=oxide y.max=0
+  45... region num=2 material=4H-SiC y.min=0
+  46... electrode name=anode x.min=0 x.max=0.8 y.min=-0.6 y.max=0
+  47... electrode name=pterm x.min=1.25 x.max=2.75 y.min=-0.6 y.max=0
+  48... electrode name=anode x.min=3.2 x.max=4.8 y.min=-0.6 y.max=0
+  49... electrode name=pterm x.min=5.25 x.max=8.75 y.min=-0.6 y.max=0
+  50... electrode name=pterm x.min=8.75 x.max=12 y.min=-0.6 y.max=-0.6
+  51... electrode name=cathode bottom
+  52... doping uniform region=2 n.type conc=4000000000000000.0
+  53... doping uniform region=2 n.type conc=1e19 y.min=18
+  54... doping gauss region=2 p.type conc=1e19 peak=0 char=0.21 ratio.lat=0.6 x.min=1.3599999999999999 x.max=2.64
+  55... doping gauss region=2 p.type conc=1e19 peak=0 char=0.21 ratio.lat=0.6 x.min=5.36 x.max=8.64
+  56... doping uniform region=2 p.type conc=1.65e+17 x.min=8 x.max=29 y.max=0.5
+  57... doping uniform region=2 p.type conc=9.2e+16 x.min=29 x.max=44 y.max=0.5
+  58... doping uniform region=2 p.type conc=7.5e+16 x.min=46 x.max=49 y.max=0.5
+  59... doping uniform region=2 p.type conc=7.5e+16 x.min=51 x.max=53.5 y.max=0.5
+  60... doping uniform region=2 p.type conc=7.5e+16 x.min=56 x.max=58 y.max=0.5
+  61... doping uniform region=2 p.type conc=7.5e+16 x.min=61 x.max=62.5 y.max=0.5
+  62... material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7 arichn=146
+  63... contact name=anode workfunc=4.8000 surf.rec barrier
+  64... contact name=pterm common=anode short
+  65... models srh fermi fldmob incomplete conmob temp=300
+  66... impact aniso sic4h0001
+  67... output e.field impact
+  68... method newton trap maxtrap=6 climit=1e-4 itlimit=22 ir.tol=1e-18 dvmax=50
+  69... probe name=peak field v.mag max y.min=0.001 y.max=18 x.min=0 x.max=89
+  70... probe name=gen generation max y.min=0.001 y.max=18 x.min=0 x.max=89
+  71... probe name=p0 potential x=7 y=0.2
+  72... probe name=p1 potential x=16 y=0.2
+  73... probe name=p2 potential x=36 y=0.2
+  74... probe name=p3 potential x=47.5 y=0.2
+  75... probe name=p4 potential x=52.25 y=0.2
+  76... probe name=p5 potential x=57 y=0.2
+  77... probe name=p6 potential x=61.75 y=0.2
+  78... probe name=f0 field v.mag x=0 y=0.01
+  79... probe name=f1 field v.mag x=4 y=0.01
+  80... solve init
+  81... save outf=zero.str
+  82... log outf=data.log
+  83... solve prev
+  84... solve vcathode=1
+  85... solve vcathode=5
+  86... solve vcathode=10
+  87... solve vcathode=20
+  88... solve vcathode=50
+  89... solve vcathode=100
+  90... solve name=cathode vstep=50 vfinal=200 compl=1e-7 cname=cathode
+  91... save outf=v200.str
+  92... solve name=cathode vstep=50 vfinal=300 compl=1e-7 cname=cathode
+  93... solve name=cathode vstep=50 vfinal=400 compl=1e-7 cname=cathode
+  94... save outf=v400.str
+  95... solve name=cathode vstep=50 vfinal=500 compl=1e-7 cname=cathode
+  96... solve name=cathode vstep=50 vfinal=600 compl=1e-7 cname=cathode
+  97... save outf=v600.str
+  98... solve name=cathode vstep=50 vfinal=700 compl=1e-7 cname=cathode
+  99... solve name=cathode vstep=50 vfinal=800 compl=1e-7 cname=cathode
+ 100... save outf=v800.str
+ 101... solve name=cathode vstep=50 vfinal=900 compl=1e-7 cname=cathode
+ 102... solve name=cathode vstep=50 vfinal=1000 compl=1e-7 cname=cathode
+ 103... save outf=v1000.str
+ 104... solve name=cathode vstep=50 vfinal=1100 compl=1e-7 cname=cathode
+ 105... solve name=cathode vstep=50 vfinal=1200 compl=1e-7 cname=cathode
+ 106... save outf=v1200.str
+ 107... quit
+ 
+Electrode #1
+Name: anode               
+ Number of boundary nodes: 24
+ Dimensions in microns: 
+       min         max
+ x 0.000e+000  8.000e-001 
+ y -6.000e-001  -2.541e-017 
+
+ 
+Electrode #2
+Name: pterm               
+ Number of boundary nodes: 28
+ Dimensions in microns: 
+       min         max
+ x 1.250e+000  2.750e+000 
+ y -6.000e-001  -2.541e-017 
+
+ 
+Electrode #3
+Name: anode               
+ Number of boundary nodes: 28
+ Dimensions in microns: 
+       min         max
+ x 3.200e+000  4.800e+000 
+ y -6.000e-001  -2.541e-017 
+
+ 
+Electrode #4
+Name: pterm               
+ Number of boundary nodes: 44
+ Dimensions in microns: 
+       min         max
+ x 5.250e+000  8.750e+000 
+ y -6.000e-001  -2.541e-017 
+
+ 
+Electrode #5
+Name: pterm               
+ Number of boundary nodes: 14
+ Dimensions in microns: 
+       min         max
+ x 8.750e+000  1.200e+001 
+ y -6.000e-001  -6.000e-001 
+
+ 
+Electrode #6
+Name: cathode             
+ Number of boundary nodes: 145
+ Dimensions in microns: 
+       min         max
+ x 0.000e+000  9.000e+001 
+ y 2.000e+001  2.000e+001 
+
+
+Mesh
+ Type:               non-cylindrical
+ Total grid points:  5220
+ Total triangles  :  10080
+ Obtuse triangles :  0  (0 %)
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+
+Starting module:   BLAZE                          
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G   0.000 -14.22
+   1    2  G  -0.301 -14.26
+   1    3  G  -0.614 -14.27
+   1    4  G  -0.602 -14.29
+   1    5  G  -0.699 -14.31
+   1    6  G  -0.778 -14.33
+   1    7  G  -0.845 -14.35
+   1    8  G  -0.903 -14.37
+   1    9  G  -0.954 -14.39
+   1   10  G  -1.000 -14.42
+   1   11  G  -1.118 -14.44
+   1   12  G  -1.150 -14.47
+   1   13  G  -1.179 -14.50
+   1   14  G  -1.208 -14.53
+   1   15  G  -1.234 -14.56
+   1   16  G  -1.259 -14.60
+   1   17  G  -1.282 -14.64
+   1   18  G  -1.304 -14.71
+   1   19  G  -1.325 -14.80
+   1   20  G  -1.346 -14.90
+   1   21  G  -1.322 -15.01
+   1   22  G  -1.342 -15.05
+   1   23  G  -1.362 -15.11
+   1   24  G  -1.380 -15.17
+   1   25  G  -1.398 -15.23
+   1   26  G  -1.415 -15.32
+   1   27  G  -1.431 -15.42
+   1   28  G  -1.447 -15.55
+   1   29  G  -1.462 -15.74
+   1   30  G  -1.477 -16.08
+   1   31  G  -1.894 -17.34
+   1   32  G  -15.2* -27.2*
+  
+
+MASTER format file written to zero.str at Tue Dec 15 20:18:16 2026
+
+
+Obtaining static solution:
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.3* -13.8* -13.8* -27.5* -17.7* -19.1*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000  1.544e-036  2.867e-020  2.867e-020  2.867e-020
+cathode        0.000e+000 -9.374e-018 -2.622e-058 -9.374e-018 -9.374e-018
+Total                                                         -9.346e-018
+
+Time for bias point:   0.26 sec. 
+Total time:            5.21 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 1           
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.5         
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.0625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.03125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.015625    
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 5           
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 2.5         
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.625       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.3125      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.15625     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.078125    
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 10          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 5           
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 2.5         
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.625       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.3125      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.15625     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 20          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 10          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 5           
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 2.5         
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.625       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.3125      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 100         
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   3.286  13.98  13.34 -6.598  7.676  6.905
+   2       N    *      *      *    -13.11   *      *   
+
+Warning: Not A Numbers found in currents.
+Simulator did not converge.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+MASTER format file written to v200.str at Tue Dec 15 20:18:39 2026
+
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+MASTER format file written to v400.str at Tue Dec 15 20:18:43 2026
+
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+MASTER format file written to v600.str at Tue Dec 15 20:18:48 2026
+
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+MASTER format file written to v800.str at Tue Dec 15 20:18:53 2026
+
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+MASTER format file written to v1000.str at Tue Dec 15 20:19:00 2026
+
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 50          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 25          
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 2 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 12.5        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 3 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 6.25        
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 4 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 3.125       
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 5 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 1.5625      
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 6 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 0.78125     
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+
+Warning: Internal error in linear solver.
+This situation rarely occurs in normal circumstances.
+This error could indicate a ill-defined problem.
+Check structure and models for possible conflicts.
+
+  
+ 
+Warning: Bias step cut back more than 6
+times.  Cannot trap.
+ 
+
+MASTER format file written to v1200.str at Tue Dec 15 20:19:06 2026
+
+
+ATLAS version 5.30.0.R finished at Tue Dec 15 20:19:06 2026

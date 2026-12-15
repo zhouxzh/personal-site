@@ -1,0 +1,13 @@
+id,N,s1_um,s_um,L_um,status,BV_I_V,I_abs_common_A_per_um,V_common_V,Emax_MV_per_cm,hotspot,notes
+A0,0,,,0,pending,,,,,,
+A1,1,1.5,,3.5,pending,,,,,,
+A2,2,1.5,1.5,7,pending,,,,,,
+A4,4,1.5,1.5,14,pending,,,,,,
+A6,6,1.5,1.5,21,pending,,,,,,
+A8,8,1.5,1.5,28,pending,,,,,,
+B05,4,0.5,1.5,13,pending,,,,,,
+B10,4,1,1.5,13.5,pending,,,,,,
+B20,4,2,1.5,14.5,pending,,,,,,
+B30,4,3,1.5,15.5,pending,,,,,,
+C4,4,1.5,3.83333333,21,pending,,,,,,
+C5,5,1.5,2.375,21,pending,,,,,,

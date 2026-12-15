@@ -1,0 +1,28 @@
+v ATLAS
+# This file was created by ATLAS version 5.30.0.R on Tue Dec 15 19:58:19 2026.
+#SSF 2.0 generic
+##############################################################################
+#                    Copyright (c) 1984 - 2020                               #
+#                    Silvaco Inc. All rights reserved                        #
+#                                                                            #
+# This file format and the following Key are copyright Silvaco Inc.          #
+# You may not use, this format or key without reproducing this message in    #
+# full and obtaining express written permission from Silvaco Inc.            #
+#                                                                            #
+# To obtain such permission please contact: Silvaco Inc.                     #
+#                                           support@silvaco.com              #
+#                                                                            #
+# KEY=SVC86hn7562asdx                       PROD=345                         #
+##############################################################################
+y 1 15
+z 300
+f 2 "anode" "cathode" 
+o 1 peak
+o 2 gen
+o 3 pot0
+p 9 2 601 20 3 602 21 3000 3001 3002 
+d 0.000000000e+000 0.000000000e+000 8.267182781e-020 0.000000000e+000 0.000000000e+000 -5.006729175e-058 8.985851886e+004 -1.#IND00000e+000 -1.431345904e+000 
+d 0.000000000e+000 0.000000000e+000 -5.225871959e-020 1.000000000e+000 1.000000000e+000 6.505781779e-057 1.090999111e+005 -1.#IND00000e+000 -1.431345745e+000 
+d 0.000000000e+000 0.000000000e+000 6.564443431e-020 2.000000000e+000 2.000000000e+000 6.630646429e-057 1.264722859e+005 -1.#IND00000e+000 -1.431345628e+000 
+d 0.000000000e+000 0.000000000e+000 1.241341448e-020 3.000000000e+000 3.000000000e+000 6.742770015e-057 1.434789475e+005 -1.#IND00000e+000 -1.431345537e+000 
+d 0.000000000e+000 0.000000000e+000 4.573144337e-020 4.000000000e+000 4.000000000e+000 6.852485602e-057 1.596186303e+005 -1.#IND00000e+000 -1.431345463e+000 

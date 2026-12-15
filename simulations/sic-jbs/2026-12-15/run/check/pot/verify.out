@@ -1,0 +1,244 @@
+
+
+                                   A T L A S
+
+            Version:  atlas 5.30.0.R (Wed May 13 17:58:02 PDT 2020)
+
+                           Copyright (c) 1984 - 2020
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : enabled
+
+                  BLAZE BUNDLE                    : enabled
+
+                  TFT BUNDLE                      : enabled
+
+                  ORGANIC BUNDLE                  : enabled
+
+                  DEVICE3D BUNDLE                 : enabled
+
+                  TFT3D BUNDLE                    : enabled
+
+               ======================================================
+
+                           Tue Dec 15 20:15:02 2026
+
+ [local host information removed]
+ [local host information removed]
+
+
+
+   1... mesh infile=grid.str
+   2... material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7
+   3... contact name=anode workfunc=4.8
+   4... contact name=pterm common=anode short
+   5... models srh fermi fldmob incomplete conmob temp=300
+   6... impact aniso sic4h0001 jny.min=1e-8 jpy.min=1e-8
+   7... output e.field impact
+   8... method newton trap maxtrap=5 climit=1e-4 itlimit=35 ir.tol=1e-15
+   9... solve init
+  10... solve prev
+  11... solve vcathode=1
+  12... save outf=verify.str
+  13... quit
+
+Reading MASTER format file grid.str from ATLAS.
+ Read 3959 nodes.
+ Read 7609 triangles.
+ Read 13 regions.
+ Read 11 electrodes.
+ 7914530 net bytes allocated during read.
+
+Electrode bias information:
+ V(  anode   ) =  0.000000E+00
+ V(  pterm   ) =  0.000000E+00
+ V( cathode  ) =  0.000000E+00
+
+Electrode geometry information: 
+ No.  Name       x.min      x.max      y.min      y.max
+   1 anode       1.000E+00  1.800E+00 -5.000E-01 -3.388E-17
+   2 pterm       2.250E+00  3.750E+00 -5.000E-01 -3.388E-17
+  11 cathode     1.000E+00  9.000E+01  1.500E+01  1.500E+01
+
+Mesh
+ Type:               non-cylindrical
+ Total grid points:  3959
+ Total triangles  :  7609
+ Obtuse triangles :  164  (2.15534 %)
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+
+Starting module:   BLAZE                          
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G   0.000 -14.89
+   1    2  G  -0.301 -14.90
+   1    3  G  -0.477 -14.92
+   1    4  G  -0.602 -14.93
+   1    5  G  -0.699 -14.95
+   1    6  G  -0.778 -14.97
+   1    7  G  -0.845 -14.98
+   1    8  G  -0.903 -15.00
+   1    9  G  -0.954 -15.02
+   1   10  G  -1.000 -15.04
+   1   11  G  -1.041 -15.06
+   1   12  G  -1.079 -15.08
+   1   13  G  -1.114 -15.11
+   1   14  G  -1.146 -15.13
+   1   15  G  -1.234 -15.16
+   1   16  G  -1.263 -15.18
+   1   17  G  -1.230 -15.21
+   1   18  G  -1.255 -15.25
+   1   19  G  -1.279 -15.28
+   1   20  G  -1.301 -15.32
+   1   21  G  -1.322 -15.36
+   1   22  G  -1.342 -15.40
+   1   23  G  -1.362 -15.45
+   1   24  G  -1.380 -15.50
+   1   25  G  -1.398 -15.57
+   1   26  G  -1.415 -15.64
+   1   27  G  -1.431 -15.73
+   1   28  G  -1.447 -15.85
+   1   29  G  -1.462 -16.00
+   1   30  G  -1.477 -16.25
+   1   31  G  -2.249 -17.20
+   1   32  G  -15.0* -27.5*
+  
+
+Obtaining static solution:
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.1* -13.6* -13.8* -27.6* -17.4* -19.2*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000  4.775e-036 -8.393e-021 -8.393e-021 -8.393e-021
+cathode        0.000e+000  0.000e+000 -3.645e-058 -3.645e-058 -3.645e-058
+Total                                                         -8.393e-021
+
+Time for bias point:   0.22 sec. 
+Total time:            2.61 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 1           
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   1.633 -0.014 -0.057 -16.26 -1.956 -7.889
+   2       N   0.973  0.068  0.346 -16.58 -4.065 -8.667
+   3       N   0.274  0.757  0.350 -16.96 -5.943 -10.19
+   4       N  -0.174  1.603 -0.472 -17.68 -6.235 -11.92
+   5       N  -0.861  0.593 -1.967 -22.37 -8.440 -13.19
+   6       N  -2.173  0.171 -3.394 -25.29 -11.35 -16.20
+   7       N  -5.17* -3.275 -6.53* -27.4* -16.09 -19.3*
+   8       N  -11.1* -9.21* -12.5* -27.8* -16.10 -19.2*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -1.876e-020  4.151e-020  2.275e-020  2.275e-020
+cathode        1.000e+000  0.000e+000  1.074e-056  1.074e-056  1.074e-056
+Total                                                          2.275e-020
+
+Time for bias point:   0.96 sec. 
+Total time:            3.60 sec. 
+  
+
+MASTER format file written to verify.str at Tue Dec 15 20:15:07 2026
+
+
+ATLAS version 5.30.0.R finished at Tue Dec 15 20:15:07 2026

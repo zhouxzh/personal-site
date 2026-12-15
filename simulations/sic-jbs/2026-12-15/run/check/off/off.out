@@ -1,0 +1,756 @@
+
+
+                                   A T L A S
+
+            Version:  atlas 5.30.0.R (Wed May 13 17:58:02 PDT 2020)
+
+                           Copyright (c) 1984 - 2020
+                        Silvaco Inc. All rights reserved
+
+    We acknowledge the contribution of the following collaborative partners:
+
+                              Stanford University
+
+
+
+               ======================================================
+
+                  ATLAS                           : enabled
+
+                  S-PISCES                        : enabled
+
+                  BLAZE                           : enabled
+
+                  GIGA                            : enabled
+
+                  LUMINOUS                        : enabled
+
+                  LED                             : enabled
+
+                  TFT                             : enabled
+
+                  ORGANIC DISPLAY                 : enabled
+
+                  ORGANIC SOLAR                   : enabled
+
+                  MIXEDMODE                       : enabled
+
+                  LASER                           : enabled
+
+                  VCSEL                           : enabled
+
+                  FERRO                           : enabled
+
+                  QUANTUM                         : enabled
+
+                  NOISE                           : enabled
+
+                  REM                             : enabled
+
+                  MAGNETIC                        : enabled
+
+                  DEVICE3D                        : enabled
+
+                  THERMAL3D                       : enabled
+
+                  GIGA3D                          : enabled
+
+                  MIXEDMODE3D                     : enabled
+
+                  TFT3D                           : enabled
+
+                  QUANTUM3D                       : enabled
+
+                  LUMINOUS3D                      : enabled
+
+                  REM3D                           : enabled
+
+                  MAGNETIC3D                      : enabled
+
+                  LED3D                           : enabled
+
+                  LASER3D                         : enabled
+
+                  MIXEDMODE XL                    : enabled
+
+                  S-PISCES BUNDLE                 : enabled
+
+                  BLAZE BUNDLE                    : enabled
+
+                  TFT BUNDLE                      : enabled
+
+                  ORGANIC BUNDLE                  : enabled
+
+                  DEVICE3D BUNDLE                 : enabled
+
+                  TFT3D BUNDLE                    : enabled
+
+               ======================================================
+
+                           Tue Dec 15 20:10:26 2026
+
+ [local host information removed]
+ [local host information removed]
+
+
+
+   1... mesh space.mult=2.2
+   2... x.mesh loc=1 spac=0.1
+   3... x.mesh loc=1.25 spac=0.25
+   4... x.mesh loc=1.8 spac=0.1
+   5... x.mesh loc=2 spac=0.1
+   6... x.mesh loc=2.25 spac=0.1
+   7... x.mesh loc=3.0 spac=0.32
+   8... x.mesh loc=3.75 spac=0.1
+   9... x.mesh loc=4 spac=0.1
+  10... x.mesh loc=4.2 spac=0.1
+  11... x.mesh loc=5.25 spac=0.25
+  12... x.mesh loc=5.8 spac=0.1
+  13... x.mesh loc=6 spac=0.1
+  14... x.mesh loc=6.25 spac=0.1
+  15... x.mesh loc=7.0 spac=0.32
+  16... x.mesh loc=7.75 spac=0.1
+  17... x.mesh loc=8 spac=0.1
+  18... x.mesh loc=8.2 spac=0.1
+  19... x.mesh loc=9.25 spac=0.25
+  20... x.mesh loc=9.8 spac=0.1
+  21... x.mesh loc=10 spac=0.1
+  22... x.mesh loc=10.25 spac=0.1
+  23... x.mesh loc=11.0 spac=0.32
+  24... x.mesh loc=11.75 spac=0.1
+  25... x.mesh loc=12 spac=0.1
+  26... x.mesh loc=12.2 spac=0.1
+  27... x.mesh loc=13.25 spac=0.25
+  28... x.mesh loc=13.8 spac=0.1
+  29... x.mesh loc=14 spac=0.1
+  30... x.mesh loc=14.25 spac=0.1
+  31... x.mesh loc=15.0 spac=0.32
+  32... x.mesh loc=15.75 spac=0.1
+  33... x.mesh loc=16 spac=0.1
+  34... x.mesh loc=16.2 spac=0.1
+  35... x.mesh loc=17.25 spac=0.25
+  36... x.mesh loc=17.8 spac=0.1
+  37... x.mesh loc=18 spac=0.1
+  38... x.mesh loc=18.25 spac=0.1
+  39... x.mesh loc=20.0 spac=0.32
+  40... x.mesh loc=21.75 spac=0.1
+  41... x.mesh loc=22 spac=0.1
+  42... x.mesh loc=22.75 spac=0.2
+  43... x.mesh loc=23.5 spac=0.1
+  44... x.mesh loc=24.5 spac=0.32
+  45... x.mesh loc=25.5 spac=0.1
+  46... x.mesh loc=26.25 spac=0.25
+  47... x.mesh loc=27.0 spac=0.1
+  48... x.mesh loc=28.0 spac=0.32
+  49... x.mesh loc=29.0 spac=0.1
+  50... x.mesh loc=29.75 spac=0.25
+  51... x.mesh loc=30.5 spac=0.1
+  52... x.mesh loc=31.5 spac=0.32
+  53... x.mesh loc=32.5 spac=0.1
+  54... x.mesh loc=33.25 spac=0.25
+  55... x.mesh loc=34.0 spac=0.1
+  56... x.mesh loc=35.0 spac=0.32
+  57... x.mesh loc=36.0 spac=0.1
+  58... x.mesh loc=40 spac=1
+  59... x.mesh loc=60 spac=3
+  60... x.mesh loc=90 spac=4
+  61... y.mesh loc=-0.5 spac=0.2
+  62... y.mesh loc=0 spac=0.06
+  63... y.mesh loc=0.6 spac=0.08
+  64... y.mesh loc=1 spac=0.13
+  65... y.mesh loc=3 spac=0.45
+  66... y.mesh loc=9 spac=0.55
+  67... y.mesh loc=12 spac=0.15
+  68... y.mesh loc=15 spac=0.6
+  69... region num=1 material=oxide y.max=0
+  70... region num=2 material=4H-SiC y.min=0
+  71... electrode name=anode x.min=1 x.max=1.8 y.min=-0.5 y.max=0
+  72... electrode name=pterm x.min=2.25 x.max=3.75 y.min=-0.5 y.max=0
+  73... electrode name=anode x.min=4.2 x.max=5.8 y.min=-0.5 y.max=0
+  74... electrode name=pterm x.min=6.25 x.max=7.75 y.min=-0.5 y.max=0
+  75... electrode name=anode x.min=8.2 x.max=9.8 y.min=-0.5 y.max=0
+  76... electrode name=pterm x.min=10.25 x.max=11.75 y.min=-0.5 y.max=0
+  77... electrode name=anode x.min=12.2 x.max=13.8 y.min=-0.5 y.max=0
+  78... electrode name=pterm x.min=14.25 x.max=15.75 y.min=-0.5 y.max=0
+  79... electrode name=anode x.min=16.2 x.max=17.8 y.min=-0.5 y.max=0
+  80... electrode name=pterm x.min=18.25 x.max=21.75 y.min=-0.5 y.max=0
+  81... electrode name=cathode bottom
+  82... doping uniform region=2 n.type conc=8e15
+  83... doping uniform region=2 n.type conc=1e19 y.min=12
+  84... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=2.36 x.max=3.64
+  85... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=6.36 x.max=7.64
+  86... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=10.36 x.max=11.64
+  87... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=14.36 x.max=15.64
+  88... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=18.36 x.max=21.64
+  89... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=23.86 x.max=25.14
+  90... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=27.36 x.max=28.64
+  91... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=30.86 x.max=32.14
+  92... doping gauss region=2 p.type conc=1e19 peak=0 char=0.2247 ratio.lat=0.6 x.min=34.36 x.max=35.64
+  93... material material=4H-SiC affinity=3.6 eg300=3.25 taun0=1e-7 taup0=1e-7
+  94... contact name=anode workfunc=4.8
+  95... contact name=pterm common=anode short
+  96... models srh fermi fldmob incomplete conmob temp=300
+
+  97... output e.field impact
+  98... method newton trap maxtrap=5 climit=1e-4 itlimit=20 ir.tol=1e-15
+  99... probe name=peak field v.mag max y.min=0.001 y.max=12 x.min=1 x.max=89
+ 100... probe name=gen generation max y.min=0.01 y.max=11 x.min=1 x.max=65
+ 101... probe name=pot0 potential x=21.0 y=0.1
+ 102... probe name=pot1 potential x=24.5 y=0.1
+ 103... probe name=pot2 potential x=28.0 y=0.1
+ 104... probe name=pot3 potential x=31.5 y=0.1
+ 105... probe name=pot4 potential x=35.0 y=0.1
+ 106... solve init
+ 107... save outf=off_0.str
+ 108... log outf=off.log
+ 109... solve prev
+ 110... solve name=cathode vcathode=2 vstep=4 vfinal=10
+ 111... solve vcathode=20
+ 112... solve vcathode=40
+ 113... solve name=cathode vstep=40 vfinal=200
+ 114... save outf=off_last.str
+ 115... quit
+
+ 
+Electrode #1
+Name: anode               
+ Number of boundary nodes: 15
+ Dimensions in microns: 
+       min         max
+ x 1.000e+000  1.800e+000 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #2
+Name: pterm               
+ Number of boundary nodes: 9
+ Dimensions in microns: 
+       min         max
+ x 2.250e+000  3.750e+000 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #3
+Name: anode               
+ Number of boundary nodes: 18
+ Dimensions in microns: 
+       min         max
+ x 4.200e+000  5.800e+000 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #4
+Name: pterm               
+ Number of boundary nodes: 9
+ Dimensions in microns: 
+       min         max
+ x 6.250e+000  7.750e+000 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #5
+Name: anode               
+ Number of boundary nodes: 21
+ Dimensions in microns: 
+       min         max
+ x 8.200e+000  9.800e+000 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #6
+Name: pterm               
+ Number of boundary nodes: 9
+ Dimensions in microns: 
+       min         max
+ x 1.025e+001  1.175e+001 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #7
+Name: anode               
+ Number of boundary nodes: 21
+ Dimensions in microns: 
+       min         max
+ x 1.220e+001  1.380e+001 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #8
+Name: pterm               
+ Number of boundary nodes: 9
+ Dimensions in microns: 
+       min         max
+ x 1.425e+001  1.575e+001 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #9
+Name: anode               
+ Number of boundary nodes: 18
+ Dimensions in microns: 
+       min         max
+ x 1.620e+001  1.780e+001 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #10
+Name: pterm               
+ Number of boundary nodes: 27
+ Dimensions in microns: 
+       min         max
+ x 1.825e+001  2.175e+001 
+ y -5.000e-001  -3.388e-017 
+
+ 
+Electrode #11
+Name: cathode             
+ Number of boundary nodes: 107
+ Dimensions in microns: 
+       min         max
+ x 1.000e+000  9.000e+001 
+ y 1.500e+001  1.500e+001 
+
+
+Mesh
+ Type:               non-cylindrical
+ Total grid points:  2675
+ Total triangles  :  5088
+ Obtuse triangles :  0  (0 %)
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+  
+Electrode   pterm    is slaved to electrode   anode   .
+  
+
+Starting module:   BLAZE                          
+
+
+Obtaining static solution:
+
+
+init           psi    psi 
+direct          x     rhs 
+   i    j  m  -5.00* -26.0*
+---------------------------
+   1    1  G   0.000 -14.92
+   1    2  G  -0.301 -14.80
+   1    3  G  -0.477 -14.99
+   1    4  G  -0.602 -15.01
+   1    5  G  -0.699 -15.02
+   1    6  G  -0.778 -15.04
+   1    7  G  -0.845 -15.06
+   1    8  G  -0.903 -15.08
+   1    9  G  -0.954 -15.10
+   1   10  G  -1.090 -15.11
+   1   11  G  -1.207 -15.14
+   1   12  G  -1.179 -15.16
+   1   13  G  -1.114 -15.18
+   1   14  G  -1.146 -15.20
+   1   15  G  -1.176 -15.23
+   1   16  G  -1.204 -15.26
+   1   17  G  -1.230 -15.29
+   1   18  G  -1.255 -15.32
+   1   19  G  -1.279 -15.35
+   1   20  G  -1.301 -15.39
+   1   21  G  -1.322 -15.43
+   1   22  G  -1.342 -15.47
+   1   23  G  -1.362 -15.52
+   1   24  G  -1.380 -15.57
+   1   25  G  -1.398 -15.63
+   1   26  G  -1.415 -15.71
+   1   27  G  -1.431 -15.79
+   1   28  G  -1.447 -15.90
+   1   29  G  -1.462 -16.05
+   1   30  G  -1.477 -16.31
+   1   31  G  -2.437 -17.32
+   1   32  G  -15.7* -27.5*
+  
+
+MASTER format file written to off_0.str at Tue Dec 15 20:10:32 2026
+
+
+Obtaining static solution:
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N  -13.3* -13.7* -14.1* -27.3* -17.11 -19.3*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000  4.908e-036  9.385e-020  9.385e-020  9.385e-020
+cathode        0.000e+000  0.000e+000 -3.645e-058 -3.645e-058 -3.645e-058
+Total                                                          9.385e-020
+
+Time for bias point:   0.15 sec. 
+Total time:            4.27 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 2           
+
+
+prev           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   1.986 -0.056 -0.016 -15.33 -1.308 -7.145
+   2       N   1.516 -0.005  0.860 -15.79 -2.608 -8.190
+   3       N   0.827 -0.002 -0.265 -16.46 -5.318 -8.756
+   4       N   0.426  1.180 -1.052 -17.04 -5.600 -10.46
+   5       N  -0.379  0.584 -2.405 -17.46 -5.954 -12.70
+   6       N  -1.421  2.148 -3.800 -17.77 -6.288 -15.19
+   7       N  -2.896  0.019 -5.58* -18.14 -6.927 -18.9*
+   8       N  -5.47*  0.829 -7.89* -24.04 -14.40 -19.3*
+   9       N  -7.00* -2.495 -9.40* -27.5* -15.84 -19.3*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -2.166e-020  8.005e-021 -1.365e-020 -1.365e-020
+cathode        2.000e+000  0.000e+000  1.093e-056  1.093e-056  1.093e-056
+Total                                                         -1.365e-020
+
+Time for bias point:   0.74 sec. 
+Total time:            6.32 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 6           
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   1.586 -0.023 -0.505 -15.79 -5.430 -8.161
+   2       N   1.265 -0.001 -0.987 -15.91 -5.421 -9.432
+   3       N   1.138  0.494 -1.451 -16.48 -5.414 -10.23
+   4       N   0.732 -0.000 -2.014 -17.09 -5.667 -11.69
+   5       N  -0.159 -0.000 -3.023 -17.62 -5.970 -13.64
+   6       N  -1.166 -0.000 -4.167 -17.93 -6.291 -15.62
+   7       N  -2.814 -0.000 -5.78* -18.23 -6.588 -19.3*
+   8       N  -5.90* -0.000 -8.63* -23.81 -12.81 -19.3*
+   9       N  -6.66* -0.000 -9.89* -27.5* -15.64 -19.2*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -2.502e-020  1.192e-020 -1.311e-020 -1.311e-020
+cathode        6.000e+000  0.000e+000  1.150e-056  1.150e-056  1.150e-056
+Total                                                         -1.311e-020
+
+Time for bias point:   0.86 sec. 
+Total time:            8.47 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 10          
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000  1.533  0.178 -15.28 -4.229 -6.378
+   2       N   2.000  10.26  5.116 -13.08 -3.735 -1.262
+   3       N   2.000  8.844  8.193 -13.52 -3.641 -3.039
+   4       N   2.000  8.478  2.548 -13.80 -3.521 -3.127
+   5       N   2.000  8.331  4.321 -14.39 -4.341 -3.414
+   6       N   2.000  5.140  4.531 -14.67 -3.795 -3.712
+   7       N   2.000  9.720  6.386 -14.85 -4.386 -3.441
+   8       N   2.000  7.814  7.725 -14.93 -5.230 -4.277
+   9       N   2.000  6.122  3.809 -15.29 -5.506 -4.503
+  10       N   1.777  7.467  3.335 -15.39 -5.453 -4.685
+  11       N   1.479  5.354  2.647 -15.07 -6.740 -4.852
+  12       N   1.704  1.081  1.184 -15.39 -6.775 -5.849
+  13       N   1.513  0.577 -0.000 -15.84 -7.289 -5.014
+  14       N   1.168  0.135  0.136 -16.27 -7.338 -6.537
+  15       N   1.130  0.587 -0.001 -17.18 -7.392 -7.444
+  16       N   1.122  0.544 -0.000 -18.36 -7.450 -9.848
+  17       N   1.117  0.519  0.254 -18.36 -7.523 -9.947
+  18       N   1.114  1.921  0.754 -18.36 -7.602 -9.963
+  19       N   1.115  0.409  0.758 -18.35 -7.305 -9.958
+  20       N   1.119  0.297  0.761 -18.33 -7.242 -9.923
+  
+ Warning: Newton algorithm did not converge in           20  iterations.
+  
+  
+ 
+Warning: Convergence problem.  Taking smaller bias
+step(s).  Bias step reduced 1 times.
+ 
+
+Obtaining static solution:
+
+ V( cathode ) = 8           
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   1.280 -0.070 -0.673 -16.15 -5.779 -9.159
+   2       N   0.697 -0.009 -1.348 -16.33 -5.703 -10.92
+   3       N   0.569 -0.014 -1.700 -16.80 -5.872 -11.55
+   4       N   0.170  0.237 -2.550 -17.36 -6.163 -12.78
+   5       N  -0.518  0.170 -3.728 -17.75 -6.470 -14.78
+   6       N  -1.580 -0.000 -5.05* -22.97 -9.779 -17.5*
+   7       N  -3.218 -0.354 -6.64* -27.7* -13.93 -19.3*
+   8       N  -7.35* -5.17* -10.9* -27.3* -15.30 -19.3*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -2.586e-020  6.559e-020  3.973e-020  3.973e-020
+cathode        8.000e+000  0.000e+000  1.182e-056  1.182e-056  1.182e-056
+Total                                                          3.973e-020
+
+Time for bias point:   0.80 sec. 
+Total time:           12.27 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 10          
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   1.357 -0.017 -0.291 -16.35 -6.069 -9.829
+   2       N   0.740 -0.000 -0.898 -16.78 -6.284 -11.61
+   3       N   0.160  0.524 -1.804 -17.27 -6.498 -13.09
+   4       N  -0.714 -0.000 -3.229 -17.95 -6.794 -14.80
+   5       N  -1.827 -0.000 -4.503 -23.40 -10.12 -17.02
+   6       N  -4.144 -0.000 -6.70* -27.5* -15.22 -19.3*
+   7       N  -9.28* -5.59* -11.9* -27.7* -15.31 -19.5*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -2.647e-020 -8.584e-020 -1.123e-019 -1.123e-019
+cathode        1.000e+001  0.000e+000  1.224e-056  1.224e-056  1.224e-056
+Total                                                         -1.123e-019
+
+Time for bias point:   0.72 sec. 
+Total time:           14.28 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 20          
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   1.958 -0.078 -0.255 -15.55 -5.417 -8.426
+   2       N   1.716 -0.004 -0.010 -15.58 -5.396 -9.110
+   3       N   1.558 -0.000 -0.008 -15.62 -5.568 -10.44
+   4       N   1.367 -0.002 -0.001 -16.04 -5.608 -10.93
+   5       N   1.044 -0.000 -0.010 -16.83 -5.882 -11.61
+   6       N  -0.045 -0.000 -2.933 -17.32 -6.186 -13.74
+   7       N  -1.602 -0.000 -4.501 -17.64 -6.487 -16.87
+   8       N  -3.472  0.794 -6.38* -17.94 -6.788 -18.9*
+   9       N  -5.87* -0.000 -8.78* -18.24 -7.101 -19.0*
+  10       N  -6.51* -0.000 -9.40* -24.32 -14.06 -18.9*
+  11       N  -7.09* -0.000 -9.99* -27.3* -15.22 -19.1*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -2.845e-020 -3.091e-020 -5.936e-020 -5.936e-020
+cathode        2.000e+001  0.000e+000  1.324e-056  1.324e-056  1.324e-056
+Total                                                         -5.936e-020
+
+Time for bias point:   1.01 sec. 
+Total time:           16.71 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 40          
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.000 -0.264 -15.30 -5.491 -7.252
+   2       N   1.942  0.769 -0.301 -15.44 -5.584 -7.709
+   3       N   1.849  0.012 -0.002 -15.64 -5.399 -9.218
+   4       N   1.666 -0.005 -0.003 -15.76 -5.431 -9.729
+   5       N   1.483 -0.002 -0.001 -16.12 -5.691 -10.04
+   6       N   1.061 -0.000 -0.002 -16.96 -5.990 -11.12
+   7       N  -0.059 -0.000 -0.000 -17.55 -6.291 -13.51
+   8       N  -1.789  0.192 -2.610 -17.87 -6.592 -17.04
+   9       N  -3.921 -0.000 -7.19* -18.17 -6.893 -19.1*
+  10       N  -6.63* -0.000 -9.90* -24.29 -12.88 -19.0*
+  11       N  -7.15* -0.000 -10.4* -26.1* -14.83 -19.3*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -3.062e-020  6.661e-020  3.598e-020  3.598e-020
+cathode        4.000e+001  0.000e+000  1.545e-056  1.545e-056  1.545e-056
+Total                                                          3.598e-020
+
+Time for bias point:   1.04 sec. 
+Total time:           19.22 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 80          
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.002 -0.078 -14.90 -5.304 -7.715
+   2       N   2.000  0.234 -0.424 -15.08 -5.209 -8.722
+   3       N   2.000 -0.001 -0.974 -15.24 -5.187 -9.300
+   4       N   2.000  0.775 -1.437 -15.57 -5.206 -11.10
+   5       N   1.606 -0.000 -1.210 -16.26 -5.483 -11.61
+   6       N   1.239 -0.000 -1.435 -16.53 -5.783 -11.84
+   7       N   0.937  2.110 -1.873 -17.03 -6.084 -12.38
+   8       N   0.356  1.016 -2.529 -17.64 -6.385 -13.67
+   9       N  -0.557 -0.000 -3.565 -17.96 -6.686 -15.65
+  10       N  -1.882  1.294 -4.994 -18.42 -7.928 -18.5*
+  11       N  -3.702 -0.000 -6.89* -18.72 -8.133 -19.3*
+  12       N  -5.97* -0.000 -9.37* -25.08 -14.18 -19.0*
+  13       N  -8.11* -0.000 -11.5* -27.5* -14.32 -19.3*
+  14       N  -9.25* -9.16* -12.0* -27.6* -14.32 -19.2*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -3.218e-020  1.078e-020 -2.140e-020 -2.140e-020
+cathode        8.000e+001  0.000e+000  1.819e-056  1.819e-056  1.819e-056
+Total                                                         -2.140e-020
+
+Time for bias point:   1.56 sec. 
+Total time:           22.31 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 120         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.074 -0.070 -15.05 -5.286 -7.162
+   2       N   2.000 -0.008  0.291 -14.35 -4.961 -6.119
+   3       N   2.000 -0.008 -0.010 -14.69 -5.170 -7.017
+   4       N   2.000 -0.013 -0.194 -15.01 -5.277 -6.805
+   5       N   1.867  0.162 -0.277 -15.52 -6.482 -6.751
+   6       N   0.007 -0.000 -0.000 -16.23 -7.559 -9.523
+   7       N  -1.161 -0.000 -0.211 -17.49 -7.944 -8.774
+   8       N  -1.808 -0.000 -0.301 -19.90 -8.322 -11.62
+   9       N  -4.211 -0.000 -0.301 -21.10 -9.801 -14.18
+  10       N  -8.59* -0.000 -0.000 -22.34 -10.71 -19.3*
+  11       N  -9.10* -0.000 -11.9* -22.95 -11.35 -19.1*
+  12       N  -7.82* -0.000 -10.0* -25.99 -14.20 -19.2*
+  13       N  -8.80* -0.593 -11.8* -26.3* -14.20 -19.2*
+  14       N  -8.86* -0.593 -11.3* -27.6* -14.20 -19.1*
+  15       N  -9.25* -11.5* -12.0* -27.3* -14.20 -19.4*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -3.282e-020 -2.599e-021 -3.542e-020 -3.542e-020
+cathode        1.200e+002  7.646e-021  1.988e-056  7.646e-021  7.646e-021
+Total                                                         -2.777e-020
+
+Time for bias point:   1.64 sec. 
+Total time:           25.50 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 160         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.005 -0.051 -14.97 -5.804 -6.214
+   2       N   2.000 -0.127  0.033 -15.11 -5.363 -6.603
+   3       N   2.000 -0.217 -0.004 -15.85 -5.338 -7.811
+   4       N   1.795 -0.033 -0.005 -16.22 -5.618 -8.267
+   5       N   1.246 -0.000 -0.001 -16.85 -5.918 -9.965
+   6       N   0.468 -0.000 -0.000 -17.45 -6.219 -12.24
+   7       N  -0.731 -0.000 -2.469 -17.75 -6.520 -15.18
+   8       N  -2.293 -0.000 -6.15* -18.05 -6.821 -18.6*
+   9       N  -4.239  0.801 -8.22* -18.35 -7.122 -19.2*
+  10       N  -7.16* -0.000 -9.60* -20.80 -9.708 -19.2*
+  11       N  -8.12* -0.000 -10.8* -22.60 -11.47 -19.1*
+  12       N  -8.32* -0.000 -11.2* -26.1* -14.20 -19.3*
+  13       N  -9.15* -0.901 -10.9* -26.5* -14.20 -19.3*
+  14       N  -9.20* -1.334 -11.7* -26.8* -14.20 -19.2*
+  15       N  -9.01* -1.635 -10.8* -27.1* -14.20 -19.1*
+  16       N  -9.24* -1.936 -11.0* -27.3* -14.20 -19.3*
+  17       N  -8.65* -1.936 -11.4* -27.5* -14.20 -19.3*
+  18       N  -8.73* -10.7* -10.5* -27.5* -14.20 -19.2*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -3.322e-020 -4.195e-020 -7.517e-020 -7.517e-020
+cathode        1.600e+002  1.912e-020  2.251e-056  1.912e-020  1.912e-020
+Total                                                         -5.606e-020
+
+Time for bias point:   2.08 sec. 
+Total time:           29.25 sec. 
+  
+
+Obtaining static solution:
+
+ V( cathode ) = 200         
+
+
+proj           psi     n      p     psi     n      p  
+direct          x      x      x     rhs    rhs    rhs 
+   i    j  m  -5.00* -5.00* -5.00* -26.0* -17.3* -17.3*
+-------------------------------------------------------
+   1       N   2.000 -0.013 -0.042 -14.96 -5.639 -6.416
+   2       N   2.000 -0.087 -0.001 -15.34 -5.492 -7.183
+   3       N   1.676 -0.005 -0.269 -15.78 -5.424 -7.250
+   4       N   1.076 -0.005 -0.301 -16.00 -5.714 -8.083
+   5       N   0.981 -0.003 -0.301 -16.88 -6.091 -9.042
+   6       N  -0.076 -0.000 -0.000 -17.51 -6.342 -11.60
+   7       N  -1.708 -0.000 -1.518 -17.83 -6.642 -15.92
+   8       N  -3.665 -0.000 -6.03* -18.13 -6.943 -19.0*
+   9       N  -5.98* -0.301 -10.1* -18.44 -7.244 -19.5*
+  10       N  -7.39* -0.000 -11.4* -24.91 -14.20 -19.4*
+  11       N  -7.83* -1.170 -11.8* -27.3* -14.20 -18.9*
+  12       N  -9.06* -10.5* -11.5* -27.5* -14.20 -18.9*
+
+Electrode       Va(V)        Jn(A/um)    Jp(A/um)    Jc(A/um)    Jt(A/um)
+=========================================================================
+anode          0.000e+000 -3.349e-020 -3.475e-020 -6.824e-020 -6.824e-020
+cathode        2.000e+002  7.646e-021  2.378e-056  7.646e-021  7.646e-021
+Total                                                         -6.059e-020
+
+Time for bias point:   1.44 sec. 
+Total time:           32.35 sec. 
+  
+
+MASTER format file written to off_last.str at Tue Dec 15 20:11:03 2026
+
+
+ATLAS version 5.30.0.R finished at Tue Dec 15 20:11:03 2026

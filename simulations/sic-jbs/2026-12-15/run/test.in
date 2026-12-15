@@ -1,0 +1,15 @@
+mesh
+x.mesh loc=0 spac=0.5
+x.mesh loc=1 spac=0.5
+y.mesh loc=0 spac=0.1
+y.mesh loc=2 spac=0.1
+region num=1 material=4H-SiC
+electrode name=anode top
+electrode name=cathode bottom
+doping uniform n.type conc=8e15
+contact name=anode workfunc=4.8
+models print srh fermi fldmob incomplete
+impact selb
+solve init
+solve vcathode=1
+quit
