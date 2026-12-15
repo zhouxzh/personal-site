@@ -21,9 +21,9 @@ style: |
   .cases a { background:#e0eee6; padding:18px 22px; font-weight:600; text-decoration:none; }
   .cases a:hover,.cases a:focus-visible { background:#bde5d3; }
   .cases span { display:block; font-size:19px; color:#45645c; }
-  .examples { grid-template-columns:repeat(2,1fr); gap:12px 16px; }
-  .examples a { padding:12px 20px; font-size:24px; line-height:1.45; }
-  .examples span { margin-bottom:4px; }
+  .examples { grid-template-columns:repeat(2,1fr); gap:10px 16px; }
+  .examples a { padding:9px 18px; font-size:23px; line-height:1.35; text-wrap:balance; }
+  .examples span { margin-bottom:3px; }
   blockquote { margin:16px 0; border-left:6px solid #da8f35; background:#fbefd9; color:#533914; padding:8px 22px; }
 ---
 
@@ -90,6 +90,8 @@ style: |
   <a href="https://www.hiascend.com/developer/blog/details/02232232637665334103" target="_blank" rel="noopener"><span>案例 5　智能数据采集分析仪</span>每半秒来一批数据，昇腾 310B 能一直跟上吗？</a>
   <a href="https://www.hiascend.com/developer/blog/details/02232232638141589104" target="_blank" rel="noopener"><span>案例 6　智能小车</span>绿色区域画得很漂亮，车道线就找对了吗？</a>
   <a href="https://www.hiascend.com/developer/blog/details/02233232638194175303" target="_blank" rel="noopener"><span>案例 7　智能相册</span>从一张到三张，智能相册为什么能找回更多照片？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02235232647875364308" target="_blank" rel="noopener"><span>案例 8　实时手势识别</span>六张图的标签都对齐了，换个数据集为什么只召回 7.50%？</a>
+  <a href="https://www.hiascend.com/developer/blog/details/02232232647920919110" target="_blank" rel="noopener"><span>案例 9　智能聊天机器人</span>聊天机器人已经开始回答，为什么还不能算请求成功？</a>
 </div>
 
 ---
