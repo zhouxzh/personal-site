@@ -98,6 +98,18 @@ async function verifyPage(pagePath) {
     failures.push(`${displayPath(pagePath)} uses the invalid document language "C"`);
   }
 
+  for (const match of source.matchAll(/https:\/\/github\.com\/zhouxzh\/personal-site\/(?:blob|tree)\/main\/([^"'< >?#]+)/g)) {
+    const file = decodeURIComponent(match[1]);
+    const target = path.resolve(projectRoot, file);
+    if (!target.startsWith(projectRoot + path.sep) || file.startsWith('course-materials/')) {
+      failures.push(`${displayPath(pagePath)} uses an invalid repository path: ${file}`);
+    } else {
+      await access(target).catch(() => {
+        failures.push(`${displayPath(pagePath)} links to a missing repository file: ${file}`);
+      });
+    }
+  }
+
   for (const tag of source.matchAll(/<(?:a|link|script|img|iframe|source|video|audio)\b[^>]*>/gi)) {
     const attribute = tag[0].match(/\b(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
     const reference = attribute?.[1] ?? attribute?.[2] ?? attribute?.[3];

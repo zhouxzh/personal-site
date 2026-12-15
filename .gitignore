@@ -3,6 +3,6 @@ node_modules/
 .wrangler/
 .dev.vars
 .DS_Store
-course-materials/**/node_modules/
-course-materials/**/.vuepress/.temp/
-course-materials/**/.vuepress/dist/
+website/content/**/.vuepress/.temp/
+website/content/**/.vuepress/.cache/
+/website/content/vlsi-testing-technology/reference/
