@@ -1,0 +1,5 @@
+node,stuck,faults,score_detected,label_detected
+product,SA0,1280,1280,192
+product,SA1,1280,1280,1024
+adder,SA0,1280,1160,180
+adder,SA1,1280,240,216
