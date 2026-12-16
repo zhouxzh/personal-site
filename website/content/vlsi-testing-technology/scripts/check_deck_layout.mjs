@@ -13,7 +13,7 @@ if (decks.length !== 8) {
   throw new Error(`Expected 8 built decks, found ${decks.length}.`);
 }
 
-decks.push("case-npu-tmr.html");
+decks.push("case-npu-tmr.html", "final-report.html");
 
 const browserCandidates = [
   process.env.CHROME_PATH,

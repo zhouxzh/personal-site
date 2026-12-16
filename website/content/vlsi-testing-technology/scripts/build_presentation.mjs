@@ -20,7 +20,7 @@ const sources = fs.readdirSync(sourceDir)
   .sort();
 if (sources.length === 0) throw new Error("No presentation source found.");
 
-sources.push("case-npu-tmr.md");
+sources.push("case-npu-tmr.md", "final-report.md");
 
 fs.mkdirSync(outputDir, { recursive: true });
 for (const name of fs.readdirSync(outputDir)) {

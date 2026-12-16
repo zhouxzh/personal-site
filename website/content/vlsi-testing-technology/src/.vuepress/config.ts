@@ -13,6 +13,7 @@ export default defineUserConfig({
     "**/*.md",
     "!presentation/[0-9][0-9]-*.md",
     "!presentation/case-*.md",
+    "!presentation/final-report.md",
     "!.vuepress",
     "!node_modules",
   ],

@@ -23,6 +23,10 @@ export default navbar([
     link: "/#npu-case",
   },
   {
+    text: "期末要求",
+    link: "/final/",
+  },
+  {
     text: "参考资料",
     link: "/references/",
     icon: "link",

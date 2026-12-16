@@ -22,6 +22,7 @@ toc: false
       <span>8 章课件 + 1 个独立案例</span>
     </div>
     <div class="course-actions">
+      <a class="primary" href="./final/">期末演讲与报告要求</a>
       <a class="primary" href="#course-chapters">查看章节与案例</a>
       <a class="primary" href="./presentation/case-npu-tmr.html">播放 CPU 与 NPU 案例</a>
       <a class="secondary" href="./plan/">查看教学计划</a>
@@ -351,7 +352,8 @@ toc: false
         <strong>60%</strong>
         <div>
           <h3>期末专题与报告</h3>
-          <p>选择一个数字、存储器、模拟或 SoC 测试问题，完成 10–12 分钟讲解和可复核书面报告。</p>
+          <p>围绕集成电路测试、大模型与智能体（Agent）的关系，自拟题目，完成一次 10–12 分钟演讲，并提交同题的 3000–5000 字 PDF 报告。</p>
+          <p><a href="./final/">查看具体要求</a> · <a href="./presentation/final-report.html">播放期末说明课件</a></p>
         </div>
       </li>
     </ol>
