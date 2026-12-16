@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 334" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="2" width="550" height="330" fill="#eff7f5" rx="7"/>
+<text x="275" y="39" text-anchor="middle" font-size="26" font-weight="700" fill="#006f64">WS   权重驻留</text>
+<text x="183" y="74" text-anchor="middle" font-size="20" font-weight="500" fill="#006f64">部分和 ↓</text>
+<rect x="105" y="90" width="156" height="60" fill="#006f64" rx="7"/>
+<text x="183" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住权重</text>
+<text x="183" y="181" text-anchor="middle" font-size="20" font-weight="500" fill="#006f64">部分和 ↓</text>
+<text x="55" y="126" text-anchor="middle" font-size="19" font-weight="500" fill="#18394b">像素 →</text>
+<text x="287" y="128" text-anchor="middle" font-size="30" font-weight="700" fill="#18394b">→</text>
+<rect x="105" y="200" width="156" height="60" fill="#006f64" rx="7"/>
+<text x="183" y="238" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住权重</text>
+<text x="55" y="236" text-anchor="middle" font-size="19" font-weight="500" fill="#18394b">像素 →</text>
+<text x="287" y="238" text-anchor="middle" font-size="30" font-weight="700" fill="#18394b">→</text>
+<text x="392" y="74" text-anchor="middle" font-size="20" font-weight="500" fill="#006f64">部分和 ↓</text>
+<rect x="314" y="90" width="156" height="60" fill="#006f64" rx="7"/>
+<text x="392" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住权重</text>
+<text x="392" y="181" text-anchor="middle" font-size="20" font-weight="500" fill="#006f64">部分和 ↓</text>
+<rect x="314" y="200" width="156" height="60" fill="#006f64" rx="7"/>
+<text x="392" y="238" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住权重</text>
+<text x="275" y="307" text-anchor="middle" font-size="22" font-weight="700" fill="#006f64">逐行接力，8 行完成 8 项</text>
+<rect x="570" y="2" width="550" height="330" fill="#fcf3eb" rx="7"/>
+<text x="845" y="39" text-anchor="middle" font-size="26" font-weight="700" fill="#b64819">OS   输出驻留</text>
+<text x="753" y="74" text-anchor="middle" font-size="20" font-weight="500" fill="#b64819">权重 ↓</text>
+<rect x="675" y="90" width="156" height="60" fill="#b64819" rx="7"/>
+<text x="753" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住部分和</text>
+<text x="753" y="181" text-anchor="middle" font-size="20" font-weight="500" fill="#b64819">权重 ↓</text>
+<text x="625" y="126" text-anchor="middle" font-size="19" font-weight="500" fill="#18394b">像素 →</text>
+<text x="857" y="128" text-anchor="middle" font-size="30" font-weight="700" fill="#18394b">→</text>
+<rect x="675" y="200" width="156" height="60" fill="#b64819" rx="7"/>
+<text x="753" y="238" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住部分和</text>
+<text x="625" y="236" text-anchor="middle" font-size="19" font-weight="500" fill="#18394b">像素 →</text>
+<text x="857" y="238" text-anchor="middle" font-size="30" font-weight="700" fill="#18394b">→</text>
+<text x="962" y="74" text-anchor="middle" font-size="20" font-weight="500" fill="#b64819">权重 ↓</text>
+<rect x="884" y="90" width="156" height="60" fill="#b64819" rx="7"/>
+<text x="962" y="128" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住部分和</text>
+<text x="962" y="181" text-anchor="middle" font-size="20" font-weight="500" fill="#b64819">权重 ↓</text>
+<rect x="884" y="200" width="156" height="60" fill="#b64819" rx="7"/>
+<text x="962" y="238" text-anchor="middle" font-size="21" font-weight="700" fill="white">留住部分和</text>
+<text x="845" y="307" text-anchor="middle" font-size="22" font-weight="700" fill="#b64819">逐项反馈，1 行完成 64 项</text>
+</svg>
