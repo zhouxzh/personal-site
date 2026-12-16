@@ -1,11 +1,11 @@
 ---
 marp: true
 theme: vlsi-testing
-title: NPU 累加器故障与选择性三模冗余
+title: NPU 测试分析与选择性三模冗余
 paginate: true
 size: 16:9
 header: '超大规模集成电路测试基础 · 第 3 章案例'
-footer: 'NPU 累加器故障与选择性三模冗余'
+footer: 'NPU 测试分析与选择性三模冗余'
 style: |
   section:not(.lead) {justify-content: center; font-size: 27px; line-height: 1.44;}
   section:not(.lead) h1 {margin-bottom: 28px;}
@@ -15,6 +15,17 @@ style: |
   section p.plot img {width:100%; display:block;}
   section p.plot img[src$="/grid.svg"] {height:402px;object-fit:contain;}
   section p.plot img[src$="/mac.svg"] {height:302px;object-fit:contain;}
+  section.trace {padding-bottom:124px;}
+  section.trace h1 {margin-bottom:12px}
+  section.trace table {margin:10px 0;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+  section.trace th,section.trace td {text-align:right;padding:2px 14px}
+  section.trace td.changed {background:#fce3cb;color:#87370e;font-weight:bold}
+  section.trace .controls {display:flex;gap:22px;align-items:center;font-size:23px}
+  section.trace select,section.trace button {font:inherit;color:#084e4a;border:1px solid #91b2ae;background:white;padding:4px 10px;border-radius:4px;cursor:pointer}
+  section.trace button {background:#075d57;color:white}
+  section.trace .reading {font-size:24px;background:#edf3f1;border-left:5px solid #0d766e;padding:9px 14px;margin:4px 0}
+  section.trace .small {margin:6px 0}
+  section a {color:#096c64;text-decoration:underline;text-underline-offset:4px}
   section .bits {display:grid;grid-template-columns:repeat(16,1fr); gap:3px; margin:18px 0;}
   section .bits span {font-size:28px;text-align:center;padding:14px 0;background:#edf3f1;}
   section .bits span:nth-child(-n+7) {background:#0d766e;color:white;}
@@ -32,13 +43,29 @@ style: |
 <!-- _footer: '' -->
 <!-- _paginate: false -->
 
-# NPU 累加器故障与选择性三模冗余
+# NPU 测试分析与选择性三模冗余
 
 ## 一个比特卡在 1，手写数字 5 会被认成 9 吗？
 
 超大规模集成电路测试基础　·　第 3 章理论案例
 
 <!-- 先请学生投票。有人可能认为低位不重要，有人会关注符号位。暂不揭示答案，追问判断依据是分数、分类还是标签。 -->
+
+---
+
+# 从一张图到一份测试结论
+
+同一张手写数字 5 贯穿整个案例。可以顺序讲解，也可以点击问题跳到相应部分。
+
+| 课堂问题 | 判断依据 |
+| --- | --- |
+| [一张图怎样变成十个分数？](#3) | 像素、权重、偏置和脉动阵列 |
+| [一位卡住，怎样改变分类？](#13) | 正常值、故障激活和传播路径 |
+| [两张图可以检测多少故障？](#20) | 检测矩阵、最小测试集和故障字典 |
+| [为什么乘法器还会漏检？](#32) | 输入约束、误差回绕与测试图样 |
+| [保护哪些位才能纠正错误？](#40) | [交互推演](#42)、资源开销与形式化证明 |
+
+<!-- 先让学生说出比较对象。若只复习测试生成，可从第 20 页进入。交互推演用同一张图展示数值差异、标签变化和表决屏蔽。 -->
 
 ---
 
@@ -373,6 +400,23 @@ A 是 PE(6,8) 第 4 位 SA1。图 144 使数字 8 多得 64 分，所以左上�
 
 ---
 
+# 所有两图组合里，只有两对能覆盖全部故障
+
+从 360 张图中取两张，先后顺序不影响检出集合。去掉重复的顺序，可以逐对核对 **360 × 359 ÷ 2 = 64 620** 种选择。
+
+| 图像对 | 仅第一张检出 | 两张都检出 | 仅第二张检出 | 合计 |
+| --- | ---: | ---: | ---: | ---: |
+| 212 和 319 | 93 | 2 271 | 196 | 2 560 |
+| 228 和 342 | 177 | 2 261 | 122 | 2 560 |
+
+图 228 单独留下的 122 种故障，图 342 正好全部补上。反过来，图 228 能补上图 342 漏掉的 177 种。
+
+> 选第二张图时，先看第一张漏掉了哪些故障。只按单张检出数排名，会错过这样的组合。
+
+<!-- 分母为 2560 种无保护累加器单固定故障，观察十个完整分数。数据见 pairs.csv。图 228 的分类错误不妨碍它成为有用的测试输入。 -->
+
+---
+
 # 如果芯片只送出一个数字，靠多测能补回来吗？
 
 同一批 360 张图，观察全部分数可以检出 2 560 种。只观察标签，最多检出 1 698 种。
@@ -455,13 +499,13 @@ A 是 PE(6,8) 第 4 位 SA1。图 144 使数字 8 多得 64 分，所以左上�
 
 <div class="formula">像素 × 权重 → 乘积 p → 加法器输出 s + p → 寄存器 → 下一行</div>
 
-| 故障位置 | 用 360 张图比较完整分数 | 只比较标签 |
-| --- | ---: | ---: |
-| 乘法器输出 | 2 385 / 2 560 | 1 473 / 2 560 |
-| 加法器输出 | 2 560 / 2 560 | 1 698 / 2 560 |
-| 无保护寄存器输出 | 2 560 / 2 560 | 1 698 / 2 560 |
+| 故障位置 | 比较完整分数 | 只比较标签 | 平均准确率 |
+| --- | ---: | ---: | ---: |
+| 乘法器输出 | 2 385 / 2 560 | 1 473 / 2 560 | 83.80% |
+| 加法器输出 | 2 560 / 2 560 | 1 698 / 2 560 | 83.66% |
+| 无保护寄存器输出 | 2 560 / 2 560 | 1 698 / 2 560 | 83.66% |
 
-乘法器用完所有图也漏掉 **175 种**。先猜一猜，它们都能靠多换几张图检出吗？
+乘法器用完 360 张图也漏掉 **175 种**。先猜一猜，它们都能靠多换几张图检出吗？
 
 <!-- 三行是三份独立清单，不能相加作为芯片中互不等价的故障数。加法器与无保护寄存器之间没有改变位值的逻辑。乘法器和加法器采用原生阵列模型，对每个类别逐分核对。 -->
 
@@ -497,6 +541,22 @@ A 是 PE(6,8) 第 4 位 SA1。图 144 使数字 8 多得 64 分，所以左上�
 这些输入没有数字标签。只要电路的正确分数可以算出，就能判断输出有没有偏离预期。
 
 <!-- 输入从 0 开始编号。原图这两处是边缘像素。按每个输入位置遍历 0 到 16 并合并可达检出集合，共 234 种集合，单图最多补齐 8 种。甲乙两个图样经原生阵列复核。 -->
+
+---
+
+# 怎样确定再换一张图也无济于事？
+
+每轮乘积使用不同的像素。固定权重后，逐轮把像素从 0 取到 16，记录这一轮能否激活目标位。只需保留可能的激活次数。
+
+| 轮次 | 本轮可能激活几次 | 累计可能激活几次 |
+| --- | --- | --- |
+| 第一轮 | 0 或 1 | 0、1 |
+| 第二轮 | 只能为 0 | 0、1 |
+| 第三轮 | 0 或 1 | 0、1、2 |
+
+把同样的计算做到第八轮。若第 b 位共激活 n 次，累计误差的大小按 n × 2ᵇ 计算。若所有可能结果都是 65 536 的整数倍，最终 16 位分数就无法暴露该故障。
+
+<!-- 表中三轮是集合合并示例。固定为 0 与固定为 1 的误差方向相反，是否整除不变。此推导只适用于独立乘积位，不能照搬到会反馈的部分和。对剩下 10 种故障合并像素可达的检出集合，共 234 种，一张图最多补 8 种，故甲乙两张已最少。 -->
 
 ---
 
@@ -574,6 +634,40 @@ A 是 PE(6,8) 第 4 位 SA1。图 144 使数字 8 多得 64 分，所以左上�
 回到数字 5 的例子，保护高 6 位只覆盖第 15～10 位。再多保护一位，才能屏蔽第 9 位的单副本故障。
 
 <!-- 多数函数为 AB 或 AC 或 BC。第二行是用于解释边界的反例，未计入单故障统计。假设表决器正确且故障发生在寄存器写入后、表决前。 -->
+
+---
+
+<!-- _class: trace -->
+
+# 保护高 7 位后，模型能重新认出数字 5 吗？
+
+<div class="npu-trace">
+<div class="controls">
+<label>故障位号 <select name="bit"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9" selected>9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option></select></label>
+<label>固定值 <select name="stuck"><option value="0">0（SA0）</option><option value="1" selected>1（SA1）</option></select></label>
+<label>保护高几位 <select name="width"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label>
+<button type="button">恢复例题</button>
+</div>
+<p class="small">图 67 的偏置为 −1164。先把故障位从 9 改成 0，再改回 9，比较高 6 位和高 7 位保护。</p>
+<table>
+<thead><tr><th>轮次</th><th>本轮乘积和</th><th>强制前</th><th>强制后 A</th><th>传出值</th><th>本轮净变化</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>581</td><td>-583</td><td class="changed">-71</td><td>-71</td><td>+512</td></tr>
+<tr><td>2</td><td>398</td><td>327</td><td class="changed">839</td><td>839</td><td>+512</td></tr>
+<tr><td>3</td><td>531</td><td>1370</td><td class="changed">1882</td><td>1882</td><td>+512</td></tr>
+<tr><td>4</td><td>2986</td><td>4868</td><td>4868</td><td>4868</td><td>0</td></tr>
+<tr><td>5</td><td>-50</td><td>4818</td><td>4818</td><td>4818</td><td>0</td></tr>
+<tr><td>6</td><td>-180</td><td>4638</td><td>4638</td><td>4638</td><td>0</td></tr>
+<tr><td>7</td><td>-747</td><td>3891</td><td>3891</td><td>3891</td><td>0</td></tr>
+<tr><td>8</td><td>392</td><td>4283</td><td class="changed">4795</td><td>4795</td><td>+512</td></tr>
+</tbody>
+</table>
+<p class="reading" aria-live="polite">数字 9 得 4795 分，数字 5 得 3022 分。预测为 9。故障激活 4 次，分类出错。</p>
+<p class="small">橙色标出 PE(7,9) 副本 A 被改写的值。净变化等于传出值减去强制前的值。</p>
+</div>
+<script src="./assets/npu-tmr/trace.js" defer></script>
+
+<!-- 先不保护任何位，低位 SA1 将 2747 改成 2749，分数变而预测仍为 5。换回第 9 位，高 6 位时预测仍为 9，高 7 位后恢复 2747。保护时未损坏的两个副本会让正确值传到下一轮，因此后续激活次数也可能变化。 -->
 
 ---
 
@@ -753,3 +847,20 @@ A 是 PE(6,8) 第 4 位 SA1。图 144 使数字 8 多得 64 分，所以左上�
 > 评价一组测试时，先写清故障清单、输入和观察点，再给出覆盖率与定位结论。
 
 <!-- 结束时请学生复述具体例子，避免只留下“保护高 8 位最好”的印象。理论依据为 [1] 第 1、3 章，数字均来自本例的有限输入集。 -->
+
+
+---
+
+# 怎样复核这些结论？
+
+**累加器测试**　用 Digits 的 360 张留出图像和固定整数权重。ARM 与 RISC-V 在 QBox 上运行相同的 NPU 模型。逐图分析对照了先前的故障统计和校验值。
+
+**乘法器与加法器**　新增故障在原生脉动阵列上逐分核对独立标量计算。共享运算路径出错时，保护 16 位和不保护得到的分数完全相同。
+
+**表决器**　用 Yosys SAT 验证寄存器输出到表决输出的组合逻辑。实际芯片的时序、面积、功耗和良率仍需其他证据。
+
+<p class="small">[1] Wang、Wu、Wen 编，VLSI Test Principles and Architectures: Design for Testability，2006，第 1、3 章。</p>
+
+[检测矩阵与故障诊断](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test)　[乘加路径与表决器](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/datapath)　[回到目录](#2)
+
+<!-- 数据来源为 OpenNPU-VP 与 scikit-learn 的 Digits 数据。图像索引从 0 开始。给定模型上的单故障结果和局部组合逻辑证明都不能外推成芯片级质量保证。 -->

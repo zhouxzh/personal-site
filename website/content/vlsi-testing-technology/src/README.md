@@ -146,8 +146,7 @@ toc: false
             <li>D 算法、PODEM、FAN 与时序/延迟 ATPG</li>
           </ul>
           <a class="chapter-entry__action" href="./presentation/03-simulation-and-atpg.html">播放第 3 章</a>
-          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">案例课件 · NPU 故障与选择性 TMR</a>
-          <a class="chapter-entry__action" href="./npu-analysis/">图解 · NPU 测试分析</a>
+          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">案例课件 · NPU 测试分析与选择性 TMR</a>
         </div>
       </div>
       <div class="chapter-entry__outline">
