@@ -1,0 +1,4 @@
+RESULT Digits WS correct=344/360 mismatch=0/3600 predictions_changed=0 padding_errors=0 checksum=1048214491 cycles=14312
+MEMSTAT 1 920 0 736
+MEMSTAT 0 880 0 704
+PESTAT 32 1869 371

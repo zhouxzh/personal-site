@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 324" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="8" y="26" text-anchor="start" font-size="24" font-weight="700" fill="#18394b">数据流不同，PE 里的 c1 会换工作</text>
+<rect x="8" y="55" width="193" height="95" fill="#18394b" rx="7"/>
+<text x="104.5" y="91" text-anchor="middle" font-size="23" font-weight="700" fill="white">Rocket</text>
+<text x="104.5" y="125" text-anchor="middle" font-size="19" font-weight="500" fill="white">发出矩阵指令</text>
+<rect x="255" y="55" width="235" height="95" fill="#006f64" rx="7"/>
+<text x="372.5" y="91" text-anchor="middle" font-size="23" font-weight="700" fill="white">16 × 16 阵列</text>
+<text x="372.5" y="125" text-anchor="middle" font-size="19" font-weight="500" fill="white">第 3 行、第 3 列</text>
+<rect x="545" y="55" width="292" height="95" fill="#b64819" rx="7"/>
+<text x="691.0" y="91" text-anchor="middle" font-size="23" font-weight="700" fill="white">累加器 SRAM</text>
+<text x="691.0" y="125" text-anchor="middle" font-size="19" font-weight="500" fill="white">存储体 0 · 通道 3</text>
+<rect x="894" y="55" width="214" height="95" fill="#18394b" rx="7"/>
+<text x="1001.0" y="91" text-anchor="middle" font-size="23" font-weight="700" fill="white">DMA 读出</text>
+<text x="1001.0" y="125" text-anchor="middle" font-size="19" font-weight="500" fill="white">核对十个分数</text>
+<path d="M202 102L252 102" stroke="#18394b" stroke-width="3"/>
+<path d="M252 102L242 96" stroke="#18394b" stroke-width="3"/>
+<path d="M252 102L242 108" stroke="#18394b" stroke-width="3"/>
+<path d="M492 102L542 102" stroke="#18394b" stroke-width="3"/>
+<path d="M542 102L532 96" stroke="#18394b" stroke-width="3"/>
+<path d="M542 102L532 108" stroke="#18394b" stroke-width="3"/>
+<path d="M838 102L891 102" stroke="#18394b" stroke-width="3"/>
+<path d="M891 102L881 96" stroke="#18394b" stroke-width="3"/>
+<path d="M891 102L881 108" stroke="#18394b" stroke-width="3"/>
+<rect x="5" y="177" width="538" height="141" fill="#edf6f4" rx="7"/>
+<text x="26" y="213" text-anchor="start" font-size="23" font-weight="700" fill="#006f64">注入点 ①    PE 寄存器 c1 的输出</text>
+<text x="26" y="256" text-anchor="start" font-size="21" font-weight="500" fill="#18394b">WS 取低 8 位作权重，OS 使用本地部分和。</text>
+<text x="26" y="292" text-anchor="start" font-size="21" font-weight="500" fill="#18394b">故障可能被截断，也可能进入后续乘加。</text>
+<rect x="565" y="177" width="547" height="141" fill="#fcf3eb" rx="7"/>
+<text x="586" y="213" text-anchor="start" font-size="23" font-weight="700" fill="#b64819">注入点 ②    SRAM 的 32 位读数据线</text>
+<text x="586" y="256" text-anchor="start" font-size="21" font-weight="500" fill="#18394b">回读部分和、输出最终分数时都可能用到。</text>
+<text x="586" y="292" text-anchor="start" font-size="21" font-weight="500" fill="#18394b">同一通道跨地址共享，可能波及多张图。</text>
+</svg>

@@ -1,0 +1,7 @@
+DIFF i=1 c=3 got=33588 ref=820
+DIFF i=3 c=3 got=127066 ref=-4006
+DIFF i=4 c=3 got=34737 ref=1969
+RESULT Digits OS correct=209/360 mismatch=166/3600 predictions_changed=142 padding_errors=0 checksum=1237056475 cycles=18056
+MEMSTAT 1 720 0 360
+MEMSTAT 0 0 0 0
+PESTAT 32 2997 1472

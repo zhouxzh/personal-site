@@ -1,0 +1,5 @@
+site,flow,n,average,minimum,worst_bit,sa,activated,score_sites,flip_sites,at_least_95,mean_flips
+c1,ws,64,93.324653,83,7,0,64,16,12,57,8.6719
+c1,os,64,85.915799,209,14,1,64,64,38,36,36.7969
+sram,ws,64,82.100694,191,13,1,64,64,49,37,51.5625
+sram,os,64,69.392361,37,13,1,64,64,30,39,99.1406
