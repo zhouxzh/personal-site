@@ -23,6 +23,16 @@ struct Array : sc_module {
     int w[8][10]{}, east[8][10]{}, south[8][10]{}, sums[10]{};
     unsigned lanes, tile=0, phase=0, age=0, macs=0, completed=0;
     bool busy=false;
+    U high=0, hold=0, fault=0; // 1 + (((row*10+col)*16+bit)*2+SA)
+    int vote(int value,int r,int c) const {
+        U mask=(65535u<<(16-high))&65535u;
+        U a=U(value)&65535u, b=a&mask, d=a&mask;
+        if(fault && (fault-1)/32==U(r*10+c)){
+            U bit=1u<<(((fault-1)/2)%16);
+            a=((fault-1)&1)?(a|bit):(a&~bit);
+        }
+        return signed16((a&~mask)|(a&b)|(a&d)|(b&d));
+    }
     std::ofstream trace;
     Array(sc_module_name name,unsigned width,const std::string& path):sc_module(name),lanes(width){
         assert(lanes && 80%lanes==0);
@@ -43,7 +53,10 @@ struct Array : sc_module {
         ++age;
         const unsigned load=80/lanes;
         unsigned active=0;
-        if(phase<load){
+        bool waiting=hold && phase>=load && (phase-load)%2;
+        if(waiting){
+            // Keep outputs stable for an extra edge after every active diagonal.
+        }else if(phase<load){
             // Banked local weight store: "lanes" independent 8-bit reads per edge.
             for(unsigned j=0;j<lanes;j++){
                 unsigned k=phase*lanes+j, r=k%8,c=k/8;
@@ -51,7 +64,7 @@ struct Array : sc_module {
                 w[r][c]=v-(v>=128?256:0);
             }
         }else{
-            int t=int(phase-load);
+            int t=int((phase-load)/(1+hold));
             // Only r+c=t fires. Both predecessors were written on the previous edge.
             for(int r=0;r<8;r++){
                 int c=t-r;
@@ -59,7 +72,7 @@ struct Array : sc_module {
                 int x=c?east[r][c-1]:int(regs[64+8*tile+r]&255);
                 int partial=r?south[r-1][c]:sums[c];
                 east[r][c]=x;
-                south[r][c]=signed16(partial+x*w[r][c]);
+                south[r][c]=vote(partial+x*w[r][c],r,c);
                 ++active;++macs;
             }
             if(t==16){
@@ -67,16 +80,16 @@ struct Array : sc_module {
                     sums[c]=south[7][c];
                     int ref=bias[0][c];
                     for(unsigned k=0;k<8*(tile+1);k++)ref+=pixels[tag-1][k]*weights[c][k];
-                    assert(sums[c]==signed16(ref));
+                    if(!fault)assert(sums[c]==signed16(ref));
                 }
             }
         }
-        if(trace.is_open()&&tag==68)trace<<age<<','<<tag-1<<','<<tile<<','<<(phase<load?"load":"mac")<<','<<active<<','<<macs<<','<<sums[9]<<'\n';
-        if(++phase==load+17){
+        if(trace.is_open()&&tag==68)trace<<age<<','<<tag-1<<','<<tile<<','<<(phase<load?"load":waiting?"hold":"mac")<<','<<active<<','<<macs<<','<<sums[9]<<'\n';
+        if(++phase==load+17*(1+hold)){
             phase=0;
             if(++tile==8){
                 for(int c=0;c<10;c++)regs[32+c]=U(sums[c]);
-                assert(age==8*(load+17)&&macs==640);
+                assert(age==8*(load+17*(1+hold))&&macs==640);
                 regs[0]=2;
                 busy=false;
                 ++completed;
@@ -200,7 +213,7 @@ struct Source : sc_module {
     sc_out<U> start{"start"};
     sc_in<U> done{"done"};
     Array& dev;
-    unsigned sent=0,correct=0;
+    unsigned sent=0,correct=0,checksum=0;
     Q ticks=0;
     std::vector<Q> completions;
     Source(sc_module_name name,Array& a):sc_module(name),dev(a){
@@ -217,7 +230,8 @@ struct Source : sc_module {
         if(sent){
             int top=0;
             for(int c=0;c<10;c++){
-                assert(dev.regs[32+c]==U(scores[sent-1][c]));
+                if(!dev.fault)assert(dev.regs[32+c]==U(scores[sent-1][c]));
+                checksum=checksum*16777619u^dev.regs[32+c];
                 if(int32_t(dev.regs[32+c])>int32_t(dev.regs[32+top]))top=c;
             }
             correct+=top==labels[0][sent-1];
@@ -230,19 +244,27 @@ struct Source : sc_module {
 };
 
 int sc_main(int argc,char** argv){
-    assert(argc==6);
+    assert(argc==6||argc==9);
     U id=std::stoul(argv[1]),bus=std::stoul(argv[2]),ram=std::stoul(argv[3]),lanes=std::stoul(argv[4]);
     assert(id<=6&&bus&&ram);
     std::string prefix=argv[5];
     sc_clock clock("clock",10,SC_NS,0.5,10,SC_NS,true);
     sc_signal<U> start,done;
     Array acc("array",lanes,prefix=="-"||id!=2?"":prefix+"-edges.csv");
+    if(argc==9){
+        acc.high=std::stoul(argv[6]);
+        acc.hold=std::stoul(argv[7]);
+        acc.fault=std::stoul(argv[8]);
+        assert(acc.high<=16 && acc.hold<=1 && (!acc.hold||acc.high));
+        assert(acc.fault<=2560 && (!acc.fault||id==6));
+    }
     acc.clk(clock);acc.start(start);acc.done(done);
     if(id==6){
         Source src("source",acc);
         src.clk(clock);src.start(start);src.done(done);
         sc_start();
-        assert(src.correct==344&&acc.completed==360&&src.ticks==1+360*(acc.age+1));
+        if(argc==9)std::cout<<"CHECKSUM "<<src.checksum<<std::endl;
+        assert((acc.fault||src.correct==344)&&acc.completed==360&&src.ticks==1+360*(acc.age+1));
         assert(sc_time_stamp()==sc_time(src.ticks*10,SC_NS));
         if(prefix!="-"){
             std::ofstream f(prefix+"-images.csv");

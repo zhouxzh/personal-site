@@ -44,3 +44,41 @@ for r in read('sweep.csv'):
     cases.setdefault(r['cpu'],{}).setdefault(r['mode'],{})[r['bus_cycles']]=int(r['cycles'])
 template=(here/'interactive.js').read_text('utf8')
 (assets/'cycle-sweep.js').write_text(template.replace('/*COUNTERS*/null',json.dumps(cases,sort_keys=True)),encoding='utf8')
+# Timing and multicriterion fronts from joint.py. All panels share H on x.
+joint=read('tmr/joint.csv')
+assert len(joint)==34
+parallel,hold=joint[:17],joint[17:]
+def panel(offset,title,series,lo,hi,ticks,start=0):
+    x=lambda h:offset+77+(h-start)*455/(16-start)
+    y=lambda v:268-192*(v-lo)/(hi-lo)
+    s=text(offset+280,28,title,blue)
+    for v in ticks:
+        s+=bar(x(start),y(v),455,1,'#ccdcd8')+text(x(start)-12,y(v)+6,v,blue,'end',18)
+    for h in range(start,17,2 if not start else 1):
+        s+=text(x(h),298,h,blue,font=18)
+    s+=text(offset+300,328,'高位保护数 H（位）',blue,font=19)
+    for j,(rows,key,color,label,scale) in enumerate(series):
+        if len(series)==2:
+            sx=offset+94+213*j
+            s+=bar(sx,51,27,4,color)+text(sx+35,60,label,color,'start',19)
+        pts=[]
+        for r in rows[start:]:
+            h=int(r['H'])
+            pts.append((x(h),y(float(r[key])/scale)))
+        coords=' '.join(f'{a:.2f},{b:.2f}' for a,b in pts)
+        s+=f'<polyline fill="none" stroke="{color}" stroke-width="3" points="{coords}"/>'
+        for r,(a,b) in zip(rows[start:],pts):
+            fill=color if len(series)==2 or int(r['joint_front']) else 'white'
+            s+=f'<circle cx="{a:.2f}" cy="{b:.2f}" r="5" fill="{fill}" stroke="{color}" stroke-width="2.4"/>'
+    return s
+def modes(key,scale):
+    return [(parallel,key,teal,'同拍表决',scale),(hold,key,orange,'波前多等一拍',scale)]
+svg('tmr-time','延迟与吞吐量随保护宽度的变化',
+    panel(0,'阵列含握手延迟（微秒）',modes('us',1),2,5,[2,3,4,5])+
+    panel(576,'阵列吞吐量（万张 / 秒）',modes('images_s',1e4),20,36,[20,24,28,32,36]),340)
+svg('tmr-joint','实心为综合前沿，空心为被支配点。横轴每增加一位新增 160 个 FF 和 80 个 LUT6。',
+    panel(0,'平均准确率（%）',[(parallel,'mean_pct',teal,'',1)],82,98,[82,86,90,94,98])+
+    panel(576,'最差准确率（%）',[ (parallel,'worst_pct',orange,'',1)],0,100,[0,25,50,75,100]),340)
+svg('tmr-close','放大高 8 至 16 位，注意左右纵轴刻度不同。',
+    panel(0,'平均准确率（%）',[(parallel,'mean_pct',teal,'',1)],95.545,95.575,[95.55,95.56,95.57],8)+
+    panel(576,'最差准确率（%）',[(parallel,'worst_pct',orange,'',1)],94.9,95.7,[95,95.2,95.4,95.6],8),340)
