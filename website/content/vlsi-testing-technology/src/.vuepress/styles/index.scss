@@ -786,7 +786,40 @@
   min-width: 88px;
 }
 
+#npu-case {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 36px;
+  align-items: center;
+  scroll-margin-top: 80px;
+  padding-block: 52px;
+  border-bottom: 1px solid var(--course-line);
+}
+
+.npu-feature h2 {
+  font-size: clamp(26px, 2.3vw, 34px);
+  text-wrap: balance;
+}
+
+.npu-feature .course-actions .secondary {
+  color: var(--course-teal-deep);
+  background: white;
+  border-color: var(--course-teal);
+}
+
+.npu-feature__preview img {
+  display: block;
+  width: 100%;
+  background: white;
+}
+
 @media (max-width: 900px) {
+  #npu-case {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-block: 36px;
+  }
+
   .course-hero {
     min-height: 650px;
   }

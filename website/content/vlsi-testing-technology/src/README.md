@@ -19,10 +19,11 @@ toc: false
       <span>24 学时</span>
       <span>8 次理论课</span>
       <span>每次 3 × 45 分钟</span>
-      <span>8 套重构课件</span>
+      <span>8 章课件 + 1 个专题案例</span>
     </div>
     <div class="course-actions">
       <a class="primary" href="#course-chapters">查看八章内容</a>
+      <a class="primary" href="./presentation/case-npu-tmr.html">播放 NPU 测试案例</a>
       <a class="secondary" href="./plan/">查看教学计划</a>
     </div>
   </div>
@@ -45,6 +46,21 @@ toc: false
     </div>
   </div>
 </div>
+
+<section id="npu-case" class="course-section npu-feature" aria-labelledby="npu-title">
+  <div>
+    <p class="course-eyebrow">第 3 章配套案例 · 55 页 Marp 课件</p>
+    <h2 id="npu-title">NPU 测试分析与选择性三模冗余</h2>
+    <p class="course-section__intro">手写数字 5 为什么会被识别成 9？从一张 8 × 8 的图像出发，跟踪一个比特出错后，误差怎样沿乘加阵列传播。再看两张图怎样检出 2,560 种累加器单固定故障，以及为什么检出故障后还不一定能定位。</p>
+    <div class="course-actions">
+      <a class="primary" href="./presentation/case-npu-tmr.html">从头播放课件</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#42">第 42 页 · 交互推演</a>
+    </div>
+  </div>
+  <a class="npu-feature__preview" href="./presentation/case-npu-tmr.html#3" aria-label="从第 3 页查看手写数字的像素">
+    <img :src="$withBase('/presentation/assets/npu-tmr/pixels.svg')" alt="手写数字 5 的像素矩阵与第一行输入">
+  </a>
+</section>
 
 <section id="course-path" class="course-section">
   <p class="course-eyebrow">Course Path</p>

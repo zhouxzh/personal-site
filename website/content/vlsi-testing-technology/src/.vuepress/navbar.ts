@@ -19,6 +19,10 @@ export default navbar([
     icon: "book",
   },
   {
+    text: "NPU 案例",
+    link: "/#npu-case",
+  },
+  {
     text: "参考资料",
     link: "/references/",
     icon: "link",
