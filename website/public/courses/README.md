@@ -35,11 +35,15 @@ Copy-Item index.html,syllabus.pptx,LICENSE-Ascend310B $snapshot
 
 ## 昇腾 310B 开发教程
 
-当前快照基于 Ascend310B 的 `887649fb704d7fe28c3e8613bdbb5a6ac7ae1d19`。
+当前快照基于 Ascend310B 的 `b6d6bb8da28e280917afccea116650dc19574546`。
 更新时从上游已发布的提交创建独立构建目录，在其中设置
 `VUEPRESS_BASE=/courses/ascend310b/`，将主题的 hostname 指向
 `https://zhouxianzhong.cn`，并把教材与课件中指向 `310b.cn` 的站内链接
-改到个人站的课程路径。同步 `scripts/sync_presentation_readme.mjs` 的链接前缀后，
+或 `zhouxzh.github.io/Ascend310B` 的站内链接改到个人站的课程路径。同步
+`scripts/sync_presentation_readme.mjs` 的链接前缀后，
 运行 `pnpm run docs:slides:index:write` 和 `pnpm run docs:build`。
 将生成站点和上游 `LICENSE` 复制到这里的 `ascend310b/`，
 跳过独立域名的 `CNAME` 和站点根目录使用的 `robots.txt`，然后在个人站运行 `npm test`。
+复制前还要确认子路径部署没有断链：案例 7 课件的原图链接应带
+`/courses/ascend310b/` 前缀，`src/presentation/README.md` 中的
+`catalog.mjs` 链接应指向 GitHub 仓库而不是站点内文件。
