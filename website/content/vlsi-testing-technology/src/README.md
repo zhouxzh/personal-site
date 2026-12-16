@@ -22,7 +22,7 @@ toc: false
       <span>8 章课件 + 1 个独立案例</span>
     </div>
     <div class="course-actions">
-      <a class="primary" href="#course-chapters">查看八章内容</a>
+      <a class="primary" href="#course-chapters">查看章节与案例</a>
       <a class="primary" href="./presentation/case-npu-tmr.html">播放 CPU 与 NPU 案例</a>
       <a class="secondary" href="./plan/">查看教学计划</a>
     </div>
@@ -124,9 +124,9 @@ toc: false
 
 <section id="course-chapters" class="course-roadmap">
   <div class="course-section course-roadmap__inner">
-    <p class="course-eyebrow">Eight Lectures</p>
-    <h2>八章纯理论教学路线</h2>
-    <p class="course-section__intro">每章对应一次 3 × 45 分钟课堂。以下列出章节简介、三个理论节次和直接播放入口。</p>
+    <p class="course-eyebrow">Lectures &amp; Case Study</p>
+    <h2>八章理论课与一个独立案例</h2>
+    <p class="course-section__intro">每章包含三个 45 分钟的理论节次。也可以直接阅读<a href="#case-npu-tmr">独立案例《CPU 与 NPU 架构、性能与故障测试》</a>，看故障模型如何解释一次手写数字误判。</p>
 
 <article id="chapter-02" class="chapter-entry">
       <div class="chapter-entry__main">
@@ -295,6 +295,30 @@ toc: false
         </ol>
       </div>
 </article>
+
+<article id="case-npu-tmr" class="chapter-entry">
+      <div class="chapter-entry__main">
+        <p class="chapter-entry__number">独立案例</p>
+        <div>
+          <h3>CPU 与 NPU 架构、性能与故障测试</h3>
+          <p>同一张手写数字，为什么累加器中一位被固定后，模型就把 5 认成了 9？沿着像素、乘加结果和分类分数追查误判，再用同一批 360 张图片，比较不同架构处理它们需要多长时间。</p>
+          <ul>
+            <li>逐位注入固定型故障，判断哪些位值得用三模冗余保护</li>
+            <li>对照 ARM、RISC-V 指令与 NPU 脉动阵列的计算过程</li>
+            <li>用 SystemC 逐周期仿真解释首张延迟和整批加速比的差异</li>
+          </ul>
+          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">播放独立案例 · 86 页</a>
+        </div>
+      </div>
+      <div class="chapter-entry__outline">
+        <h4>按问题选读</h4>
+        <ol>
+          <li><a href="./presentation/case-npu-tmr.html#42">第 42 页 · 哪一位改变了分类？</a></li>
+          <li><a href="./presentation/case-npu-tmr.html#50">第 50 页 · 乘加运算在哪里执行？</a></li>
+          <li><a href="./presentation/case-npu-tmr.html#69">第 69 页 · 加速比如何计算？</a></li>
+        </ol>
+      </div>
+</article>
   </div>
 </section>
 
@@ -334,9 +358,9 @@ toc: false
       <i>查看计划</i>
     </a>
     <a href="#course-chapters">
-      <strong>八章入口</strong>
-      <span>章节目录、三节内容概览和逐章直接播放入口</span>
-      <i>选择章节</i>
+      <strong>章节与案例</strong>
+      <span>八章理论课和 CPU 与 NPU 独立案例的简介与播放入口</span>
+      <i>选择课件</i>
     </a>
     <a href="./references/">
       <strong>参考资料</strong>
