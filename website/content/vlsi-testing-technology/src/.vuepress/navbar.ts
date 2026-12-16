@@ -19,7 +19,7 @@ export default navbar([
     icon: "book",
   },
   {
-    text: "NPU 案例",
+    text: "实际案例 · NPU",
     link: "/#npu-case",
   },
   {

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="326" font-family="Microsoft YaHei,sans-serif" font-size="22" text-anchor="middle" fill="#14363d">
+<title>标量 CPU 执行一次点积迭代，数据由寄存器提供，结果写回寄存器，分支控制下一轮。</title>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#0d766e"/></marker></defs>
+<rect x="16" y="17" width="201" height="63" fill="#084e4a"/><rect x="312" y="17" width="213" height="63" fill="#084e4a"/>
+<rect x="625" y="17" width="202" height="63" fill="#084e4a"/><rect x="927" y="17" width="207" height="63" fill="#084e4a"/>
+<g fill="white"><text x="116" y="57">程序计数器 PC</text><text x="419" y="57">取指与译码</text><text x="726" y="57">执行与访存</text><text x="1031" y="57">更新状态</text></g>
+<g stroke="#0d766e" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M217 49H310"/><path d="M525 49H624"/><path d="M827 49H926"/><path d="M1031 80V127H116V81"/></g>
+<rect x="318" y="107" width="517" height="41" fill="white"/><text x="577" y="135" fill="#0d766e">循环分支决定下一条指令的地址</text>
+<rect x="16" y="179" width="235" height="94" fill="#edf3f1"/><text x="133" y="216">数据存储器</text><text x="133" y="251">像素 9、权重 −11</text>
+<rect x="365" y="179" width="270" height="94" fill="#edf3f1"/><text x="500" y="216">寄存器组</text><text x="500" y="251">9，−11，−1 164</text>
+<rect x="755" y="179" width="379" height="94" fill="#fbf1e6"/><text x="944" y="216">整数运算单元</text><text x="944" y="251">9 × (−11) + (−1 164) = −1 263</text>
+<g stroke="#0d766e" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M251 228H364"/><path d="M635 228H754"/><path d="M944 273V307H500V274"/></g>
+<text x="307" y="211">加载</text><text x="695" y="211">取数</text><rect x="615" y="289" width="211" height="37" fill="white"/><text x="720" y="315" fill="#0d766e">写回部分和</text>
+</svg>

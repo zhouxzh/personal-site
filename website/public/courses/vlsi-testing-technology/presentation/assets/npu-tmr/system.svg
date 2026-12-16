@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="340" viewBox="0 0 1152 340" font-family="Microsoft YaHei,sans-serif" font-size="22" text-anchor="middle" fill="#14363d">
+<title>两种 CPU 分别连接相同的 SystemC 加速器。CPU 读写 RAM 和设备寄存器，NPU 不直接访问 RAM。</title>
+<defs><marker id="head" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#0d766e"/></marker></defs>
+<rect x="12" y="45" width="290" height="245" fill="#edf3f1"/>
+<rect x="12" y="45" width="290" height="54" fill="#084e4a"/>
+<text x="157" y="81" fill="white">QEMU 客体 CPU</text>
+<text x="157" y="141">Cortex-A53 或 RV64</text>
+<text x="157" y="187">执行裸机程序</text>
+<text x="157" y="230">读输入、发命令、存分数</text>
+<path d="M310 174H456 M578 82H764 M578 255H764" stroke="#0d766e" stroke-width="3" marker-start="url(#head)" marker-end="url(#head)"/>
+<text x="384" y="151">读写请求</text>
+<rect x="464" y="36" width="106" height="264" fill="#dcebe7"/>
+<text x="517" y="143">按地址</text><text x="517" y="180">路由</text><text x="517" y="219" font-size="18">TLM</text>
+<text x="670" y="57">取指与数据</text><text x="670" y="230">设备寄存器</text>
+<rect x="772" y="12" width="372" height="140" fill="#edf3f1"/>
+<text x="958" y="49" font-weight="bold">RAM　256 MiB</text><text x="958" y="89">程序、权重、输入、输出</text><text x="958" y="125" font-size="20">基址 0x80000000</text>
+<rect x="772" y="184" width="372" height="144" fill="#fbf1e6"/>
+<text x="958" y="223" font-weight="bold" fill="#98411a">SystemC NPU　4 KiB 地址窗口</text><text x="958" y="265">寄存器与 8 × 10 乘加阵列</text><text x="958" y="301" font-size="20">基址 0x10000000</text>
+</svg>

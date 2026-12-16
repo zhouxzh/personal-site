@@ -19,11 +19,11 @@ toc: false
       <span>24 学时</span>
       <span>8 次理论课</span>
       <span>每次 3 × 45 分钟</span>
-      <span>8 章课件 + 1 个专题案例</span>
+      <span>8 章课件 + 1 个独立案例</span>
     </div>
     <div class="course-actions">
       <a class="primary" href="#course-chapters">查看八章内容</a>
-      <a class="primary" href="./presentation/case-npu-tmr.html">播放 NPU 测试案例</a>
+      <a class="primary" href="./presentation/case-npu-tmr.html">播放 CPU 与 NPU 案例</a>
       <a class="secondary" href="./plan/">查看教学计划</a>
     </div>
   </div>
@@ -49,12 +49,13 @@ toc: false
 
 <section id="npu-case" class="course-section npu-feature" aria-labelledby="npu-title">
   <div>
-    <p class="course-eyebrow">第 3 章配套案例 · 55 页 Marp 课件</p>
-    <h2 id="npu-title">NPU 测试分析与选择性三模冗余</h2>
-    <p class="course-section__intro">手写数字 5 为什么会被识别成 9？从一张 8 × 8 的图像出发，跟踪一个比特出错后，误差怎样沿乘加阵列传播。再看两张图怎样检出 2,560 种累加器单固定故障，以及为什么检出故障后还不一定能定位。</p>
+    <p class="course-eyebrow">实际案例 · 74 页独立课件</p>
+    <h2 id="npu-title">CPU 与 NPU 架构、性能与故障测试</h2>
+    <p class="course-section__intro">同一张手写数字，CPU 和 NPU 分别怎样计算？用 ARM 和 RISC-V 的 12 组仿真对照，分析指令、数据搬运和阵列利用率。再追踪一位故障怎样让数字 5 被认成 9，比较不同冗余方案的保护效果和硬件开销。</p>
     <div class="course-actions">
       <a class="primary" href="./presentation/case-npu-tmr.html">从头播放课件</a>
-      <a class="secondary" href="./presentation/case-npu-tmr.html#42">第 42 页 · 交互推演</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#42">第 42 页 · 故障推演</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#50">第 50 页 · 架构与性能</a>
     </div>
   </div>
   <a class="npu-feature__preview" href="./presentation/case-npu-tmr.html#3" aria-label="从第 3 页查看手写数字的像素">
@@ -162,7 +163,6 @@ toc: false
             <li>D 算法、PODEM、FAN 与时序/延迟 ATPG</li>
           </ul>
           <a class="chapter-entry__action" href="./presentation/03-simulation-and-atpg.html">播放第 3 章</a>
-          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">案例课件 · NPU 测试分析与选择性 TMR</a>
         </div>
       </div>
       <div class="chapter-entry__outline">
