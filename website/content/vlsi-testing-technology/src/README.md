@@ -49,9 +49,9 @@ toc: false
 
 <section id="npu-case" class="course-section npu-feature" aria-labelledby="npu-title">
   <div>
-    <p class="course-eyebrow">实际案例 · 105 页独立课件</p>
+    <p class="course-eyebrow">实际案例 · 115 页独立课件</p>
     <h2 id="npu-title">CPU 与 NPU 架构、性能与故障测试</h2>
-    <p class="course-section__intro">同一张手写数字，CPU 和 NPU 分别怎样计算？从 ARM 和 RISC-V 的指令出发，用 94 组 SystemC 逐周期仿真比较推理延迟、吞吐量和加速比。再追踪一位故障怎样让数字 5 被认成 9，结合 51 次 FPGA 布局布线结果，比较 0～16 位三模冗余的准确率、硬件开销和推理速度。</p>
+    <p class="course-section__intro">同一张手写数字，CPU 和 NPU 分别怎样计算？从 ARM 和 RISC-V 的指令出发，用 94 组 SystemC 逐周期仿真比较推理延迟、吞吐量和加速比。再追踪一位故障怎样让数字 5 被认成 9，比较 0～16 位三模冗余的硬件开销。最后用 FPGA 布线结果检验两级流水线能否同时达到 95% 最差准确率和每秒 30 万张。</p>
     <div class="course-actions">
       <a class="primary" href="./presentation/case-npu-tmr.html">从头播放课件</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#42">第 42 页 · 故障推演</a>
@@ -59,6 +59,7 @@ toc: false
       <a class="secondary" href="./presentation/case-npu-tmr.html#69">第 69 页 · 逐周期仿真</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#81">第 81 页 · TMR 与性能</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#90">第 90 页 · 布线与时序</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#100">第 100 页 · 流水线优化</a>
     </div>
   </div>
   <a class="npu-feature__preview" href="./presentation/case-npu-tmr.html#3" aria-label="从第 3 页查看手写数字的像素">
@@ -309,7 +310,7 @@ toc: false
             <li>对照 ARM、RISC-V 指令与 NPU 脉动阵列的计算过程</li>
             <li>用 SystemC 逐周期仿真解释首张延迟和整批加速比的差异</li>
           </ul>
-          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">播放独立案例 · 105 页</a>
+          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">播放独立案例 · 115 页</a>
         </div>
       </div>
       <div class="chapter-entry__outline">
@@ -320,6 +321,7 @@ toc: false
           <li><a href="./presentation/case-npu-tmr.html#69">第 69 页 · 加速比如何计算？</a></li>
           <li><a href="./presentation/case-npu-tmr.html#81">第 81 页 · 保护几位才合适？</a></li>
           <li><a href="./presentation/case-npu-tmr.html#90">第 90 页 · 布线后还能跑多快？</a></li>
+          <li><a href="./presentation/case-npu-tmr.html#100">第 100 页 · 流水线能否达标？</a></li>
         </ol>
       </div>
 </article>

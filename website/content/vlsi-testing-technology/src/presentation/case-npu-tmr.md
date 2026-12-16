@@ -12,7 +12,7 @@ style: |
   section table {display:table; font-size:24px; margin:16px 0;}
   section td, section th {padding:8px 16px;}
   section p.plot {margin:0;}
-  section.toc th,section.toc td {padding:5px 16px;}
+  section.toc th,section.toc td {padding:3px 16px;}
   section p.plot img {width:100%; display:block;}
   section p.plot img[src$="/grid.svg"] {height:402px;object-fit:contain;}
   section p.plot img[src$="/mac.svg"] {height:302px;object-fit:contain;}
@@ -76,6 +76,7 @@ style: |
 | [逐周期仿真能快多少？](#69) | [延迟与吞吐量](#74)、[总线等待对照](#77) |
 | [保护位数会拖慢推理吗？](#81) | [吞吐量](#83)、[综合 Pareto 前沿](#86)与[选型](#88) |
 | [布线后能达到 100 MHz 吗？](#90) | [逐档查询](#96)、[更新前沿](#97)与[规格复核](#99) |
+| [流水线能让两项都达标吗？](#100) | [乘积故障](#104)、[硬件开销](#108)与[最终结果](#109) |
 
 <!-- 先让学生说出比较对象。若只复习测试生成，可从第 20 页进入。交互推演用同一张图展示数值差异、标签变化和表决屏蔽。 -->
 
@@ -1536,9 +1537,144 @@ Verilator 用原来的 360 张图检查每档 RTL。每张 8 轮、每轮 10 个
 | 吞吐量达到 30 万张/秒 | 0、1、2 位 |
 | 两项同时满足 | **当前 51 次实现中没有可行解** |
 
-若保留准确率要求，高 8 位成本最低。它最快的一次为 **83.05 MHz**，仍差 **6.05 MHz**。若坚持两项要求，可先缩短乘法器到加法器的连线，再重新布线验证。
+若保留准确率要求，高 8 位成本最低。它最快的一次为 **83.05 MHz**，仍差 **6.05 MHz**。下一步在乘法和加法之间插入寄存器，检查更短的时钟周期能否弥补新增的拍数。
 
 <!-- 若插入流水寄存器，还需重新核对 297 拍是否成立。不能仅提高 Fmax 就宣称推理更快。 -->
+
+---
+
+# 怎样让高 8 位保护的阵列跑得更快？
+
+<p class="plot"><img src="./assets/npu-tmr/pipe-stages.svg" alt="在每个处理单元的乘法器与加法器之间插入 16 位乘积寄存器。"></p>
+
+第 92 页的最长路径一拍内要做完乘法和加法。把乘积先存下来，下一拍再加上北侧送来的部分和。**每一拍的工作量变小，但结果要晚一拍才能到达。**
+
+<!-- 三种方案都保留累加器的高 8 位表决。图中省略权重、表决器和东向像素通路，橙色部分是新增的硬件。 -->
+
+---
+
+# 17 个波前，为什么只多用一拍？
+
+<p class="plot"><img src="./assets/npu-tmr/pipe-wave.svg" alt="相邻两组波前在不同流水级同时工作，第 17 组在第 18 拍写回。"></p>
+
+行号与列号之和相同的处理单元组成一个波前。像素仍按原节奏向右传递。乘积等一拍，正好与上一行晚一拍写回的部分和相遇。最后一组在第 17 拍乘、第 18 拍加。
+
+<!-- 对 PE(r,c)，乘积在第 r+c+1 拍保存，加法在第 r+c+2 拍写回。北侧 PE 在第 r+c+1 拍写回，恰好供下一拍使用。原先的波前间隔仍为一拍。 -->
+
+---
+
+# 插入流水级后，先重算速度门槛
+
+| 每张图的时间组成 | 原阵列 | 两级流水 |
+| --- | ---: | ---: |
+| 8 轮权重装载 | 8 × 20 拍 | 8 × 20 拍 |
+| 8 轮计算 | 8 × 17 拍 | 8 × 18 拍 |
+| 完成握手 | 1 拍 | 1 拍 |
+| 合计 | 297 拍 | **305 拍** |
+
+每秒处理 30 万张，所需频率由 89.1 MHz 升至 **305 × 300,000 = 91.5 MHz**。
+
+Verilator 跑完 360 张图，流水版用时 109,800 拍。每张图的 8 轮、每轮 10 个分数共 28,800 项，全部与参考值相同。
+
+<!-- 每轮末列的捕获与下一轮装载的第一个沿重叠，最后一轮与握手重叠。仍然只有一个未完成请求。 -->
+
+---
+
+# 乘积寄存器会带来什么新故障？
+
+一个处理单元先算乘积 P，再算部分和 S + P。假设 P 原本为 0，第 12 位却固定为 1。送到加法器的值变成 4,096。
+
+<div class="formula">设 S = 100，三份累加器都收到 4,196<br>多数表决得到 4,196，正确答案应是 100</div>
+
+**三份副本都收到了同一个错误输入。** 原有累加器的保护无法纠正这类错误。测试清单要加入 80 × 16 × 2 = **2,560 种**乘积寄存器单固定故障。
+
+在实际图集上，第 4 行第 7 列的乘积第 12 位固定为 1 时，未保护乘积的流水版只答对 **11 / 360**。
+
+<!-- 上方 S=100 是传播原理示例。下方来自编号 4090 的故障记录，行列从零计数。每次只固定一个寄存器位。 -->
+
+---
+
+<!-- _class: trace -->
+
+# 乘积也只保护高 8 位，够不够？
+
+<div class="pipe-fault">
+<div class="controls"><label>乘积寄存器的位号　<select aria-label="乘积寄存器的位号"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option></select></label></div>
+<p class="small">每位比较 80 个位置 × 两种极性。下表列出最差正确张数，并列时显示编号最小的故障。</p>
+<table><thead><tr><th>乘积保护</th><th>最差故障示例</th><th>答对张数</th><th>准确率</th><th>95% 门槛</th></tr></thead>
+<tbody><tr><td>无</td><td></td><td></td><td></td><td></td></tr><tr><td>高 9 位</td><td></td><td></td><td></td><td></td></tr></tbody></table>
+<p class="reading" aria-live="polite"></p>
+<p class="small">先选第 7 位，再选第 6 位。若从最高位连续保护到第 8 位，第 7 位仍暴露在外，最差只答对 341 张。</p>
+</div>
+<script src="./assets/npu-tmr/pipe-fault.js" defer></script>
+
+<!-- 独立标量计算与受影响列的 RTL 重放逐条核对，再用完整阵列复核关键案例。此处只比较乘积故障。 -->
+
+---
+
+# 两组寄存器需要不同的保护宽度
+
+| 存储位置 | 三份副本覆盖范围 | 不保护的最高位 | 该位最差答对 |
+| --- | --- | --- | ---: |
+| 部分和寄存器 | 第 15～8 位 | 第 7 位 | 342 / 360 |
+| 乘积寄存器 | 第 15～7 位 | 第 6 位 | 342 / 360 |
+
+乘积第 7 位出错时，错误会在相加前进入部分和。把保护范围向下多延伸一位后，这组故障全部被屏蔽。**累加器仍保护高 8 位，乘积另保护高 9 位。**
+
+两组各 2,560 种故障合计 5,120 种。逐种检查后，最差成绩为 **342 / 360 = 95%**，恰好达标，没有额外裕量。
+
+<!-- 两张故障表各以 A 副本注入，假设其余副本及表决逻辑正常。每次只注入一个故障。输入和权重固定，不能外推为任意图集或任意器件故障的保证。 -->
+
+---
+
+# 流水级把关键路径缩短了多少？
+
+<p class="plot"><img src="./assets/npu-tmr/pipe-delay.svg" alt="原路径 12.433 ns，乘积未保护 8.301 ns，乘积高 9 位保护 8.961 ns。"></p>
+
+同一 ECP5、同一 100 MHz 目标，各取 3 次布线中位频率对应的路径。最终方案的关键路径从权重寄存器经过乘法器，到乘积副本结束。**10 ns 预算还剩 1.039 ns**。
+
+<!-- Yosys 与 nextpnr 重新综合、布线。原方案的关键路径穿过乘法器和加法器。图中三条是各自最长路径，不能把差值直接解释为某个门的延迟。 -->
+
+---
+
+# 最快的流水版为什么没有入选？
+
+<p class="plot"><img src="./assets/npu-tmr/pipe-rate.svg" alt="中位吞吐量从原阵列 27.08 万张每秒增加到最终方案的 36.59 万张每秒。"></p>
+
+三种方案的累加器都保护高 8 位。橙色方案虽然速度最快，乘积出错时最差只答对 11 张。最终方案按中位频率估算每秒处理 **365,884 张**，比原阵列提高 **35.1%**。
+
+<!-- 比较的是每档按自身频率上限运行的估计值。原阵列没有乘积寄存器，故障清单只有 2560 种。两种流水版的清单一致。 -->
+
+---
+
+# 为达到双重目标，增加了多少硬件？
+
+| 指标 | 原阵列 | 乘积未保护 | 乘积高 9 位保护 |
+| --- | ---: | ---: | ---: |
+| 触发器 FF | 4,224 | 5,504 | **6,944** |
+| 组合单元 COMB | 2,266 | 2,266 | **2,986** |
+| DSP 乘法器 | 80 | 80 | **80** |
+| 中位 Fmax（MHz） | 80.43 | 120.47 | **111.59** |
+| 中位频率下延迟（μs） | 3.693 | 2.532 | **2.733** |
+
+每个处理单元新增 16 位乘积和两份 9 位副本。全阵列多用 **80 × (16 + 2 × 9) = 2,720 个 FF**，以及 720 个表决用的 COMB。相对原阵列分别增加 64.4% 和 31.8%。
+
+<!-- 三种方案均含同一组边界寄存器。资源数量不是功耗或芯片面积。 -->
+
+---
+
+# 只给 100 MHz，能同时通过两项要求吗？
+
+最终方案三次布线的 Fmax 分别为 **111.59、104.50、115.74 MHz**。三次都超过了 100 MHz。在这个时钟下，每张图的 305 拍需要 3.05 μs。
+
+| 判据 | 设计要求 | 核对结果 |
+| --- | ---: | ---: |
+| 指定单故障下的最差准确率 | ≥ 95% | **342 / 360 = 95%** |
+| 阵列吞吐量 | ≥ 300,000 张/秒 | **100,000,000 ÷ 305 ≈ 327,869 张/秒** |
+
+在给定故障集、固定图片和持续供数条件下，两项都通过。这里使用布线后建立时间估计与 RTL 拍数。CPU、总线、存储等待和板级时序仍需单独验证。
+
+<!-- 只接受原 2560 种累加器故障时，两种流水版都达标。增加乘积故障才区分出两者。双副本同时出错、共享乘法器或表决器失效均不在本次范围内。 -->
 
 ---
 
@@ -1625,6 +1761,6 @@ Verilator 用原来的 360 张图检查每档 RTL。每张 8 轮、每轮 10 个
 
 <p class="small">[1] Wang、Wu、Wen 编，VLSI Test Principles and Architectures: Design for Testability，2006，第 1、3 章。</p>
 
-[检测矩阵与故障诊断](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test)　[乘加路径与表决器](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/datapath)　[指令计数](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/architecture)　[周期与综合前沿](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/cycles)　[布线与时序](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/pnr)　[回到目录](#2)
+[故障诊断](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test)　[乘加与表决](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/datapath)　[指令计数](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/architecture)　[周期分析](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/cycles)　[布线与时序](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/pnr)　[流水线验证](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/pipeline)　[回到目录](#2)
 
 <!-- 数据来源为 OpenNPU-VP 与 scikit-learn 的 Digits 数据。图像索引从 0 开始。给定模型上的单故障结果和局部组合逻辑证明都不能外推成芯片级质量保证。 -->
