@@ -12,6 +12,7 @@ style: |
   section table {display:table; font-size:24px; margin:16px 0;}
   section td, section th {padding:8px 16px;}
   section p.plot {margin:0;}
+  section.toc th,section.toc td {padding:5px 16px;}
   section p.plot img {width:100%; display:block;}
   section p.plot img[src$="/grid.svg"] {height:402px;object-fit:contain;}
   section p.plot img[src$="/mac.svg"] {height:302px;object-fit:contain;}
@@ -58,6 +59,8 @@ style: |
 
 ---
 
+<!-- _class: toc -->
+
 # 从一张图到一份测试结论
 
 点击问题跳转。先算清一张图，再比较 360 张图的整批表现。
@@ -72,6 +75,7 @@ style: |
 | [CPU 和 NPU 谁在做什么？](#50) | 架构对照、访存与[简化估算](#66) |
 | [逐周期仿真能快多少？](#69) | [延迟与吞吐量](#74)、[总线等待对照](#77) |
 | [保护位数会拖慢推理吗？](#81) | [吞吐量](#83)、[综合 Pareto 前沿](#86)与[选型](#88) |
+| [布线后能达到 100 MHz 吗？](#90) | [逐档查询](#96)、[更新前沿](#97)与[规格复核](#99) |
 
 <!-- 先让学生说出比较对象。若只复习测试生成，可从第 20 页进入。交互推演用同一张图展示数值差异、标签变化和表决屏蔽。 -->
 
@@ -1381,7 +1385,7 @@ CPU 分取指、译码、执行三级。下表取自 ARM 标量循环，举例�
 | 9 | 95.5675% | 343 | 1,440 / 720 | 是 |
 | 16 | 95.5556% | 344 | 2,560 / 1,280 | 是 |
 
-同拍表决选 **H = 8**。若每个波前都多等一拍，所有保护方案都低于 30 万张/秒，无保护又达不到准确率要求，因而**没有可行解**。
+假定达到 100 MHz，同拍表决选 **H = 8**。若每个波前都多等一拍，所有保护方案都低于 30 万张/秒，无保护又达不到准确率要求，因而**没有可行解**。
 
 <!-- 门槛是课堂设计题。若要求最差达到 343 张或 344 张，同拍条件下分别选 H=9 和 H=16。 -->
 
@@ -1393,9 +1397,148 @@ CPU 分取指、译码、执行三级。下表取自 ARM 标量循环，举例�
 
 **可以反推的要求**　若目标为每秒 30 万张，297 拍方案至少需要 **89.1 MHz**，433 拍方案至少需要 **129.9 MHz**。这是所需频率，能否达到还取决于具体实现。
 
-**还需验证的条件**　逐档完成布局布线，检查寄存器经表决器到下一级的最慢路径，再用各档可达频率重算前沿。当前资源表只含处理单元，未计额外等待控制。
+**下一步**　把 17 档阵列放到同一种 FPGA 上，找出最慢的寄存器路径。它会经过表决器吗？用布线后的延迟重算前沿，再检验刚才的选型。
 
 <!-- 假定单请求、无重叠，所需频率 = 每张周期 × 目标吞吐量。校验值相同不等于逐元素等价证明。 -->
+
+---
+
+# 同样是 297 拍，每张图要用多少微秒？
+
+第 88 页选择高 8 位，前提是阵列能跑到 100 MHz。现在把同一个阵列映射到 **Lattice ECP5-85F**，检查这个前提。
+
+| 步骤 | 工具做了什么 | 要检查的证据 |
+| --- | --- | --- |
+| 综合 | Yosys 把乘加、寄存器和表决器映射到器件 | 三份寄存器是否还在 |
+| 布局布线 | nextpnr 为每个单元选位置并接通网络 | 乘积经过多远才能送到加法器 |
+| 静态时序分析 | 根据布线后路径延迟检查建立时间 | 最慢的寄存器路径能否在 10 ns 内完成 |
+
+17 档都用 **CABGA756 封装、速度等级 6、100 MHz 目标**。每档换 3 个布局种子，共 51 次。布线完成和满足频率要求是两项独立检查。
+
+<!-- 使用 Yosys 0.33 和 nextpnr-ecp5 0.6。种子决定搜索的起点，实验不改变计算或保护规则。 -->
+
+---
+
+# 先检查硬件有没有被综合工具简化
+
+三份副本平时写入相同的值。若综合工具将它们合并，资源会变少，保护也会消失。本例显式保留寄存器，逐个检查综合网表中的独立输出。
+
+| 保护位数 | 部分和寄存器 | 全部 FF | 组合单元 COMB | DSP 乘法器 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 1,280 | 2,944 | 1,626 | 80 |
+| 8 | 2,560 | 4,224 | 2,266 | 80 |
+| 16 | 3,840 | 5,504 | 2,906 | 80 |
+
+全部 FF 还包括像素、权重和边界寄存器。每多保护一位，增加 **160 个 FF 和 80 个 COMB**。这里按 ECP5 的映射结果计数，不能把 COMB 直接当作前面的通用 LUT6。
+
+<!-- 80 × (16 + 2H) 个部分和触发器。另有 640 个东向、640 个权重、64 个像素、160 个北侧和 160 个南侧寄存器。网表保留不保证物理故障独立。 -->
+
+---
+
+# 沿着一条关键路径，找出超时的原因
+
+<p class="plot"><img src="./assets/npu-tmr/pnr-path.svg" alt="高 8 位种子 3 的关键路径，布线占 6.736 ns，逻辑与寄存器占 5.697 ns。"></p>
+
+高 8 位、种子 3。数据从相邻处理单元的像素寄存器出发，经乘法和加法写入部分和。建立时间余量为 **10 − 12.433 = −2.433 ns**，这次实现的 Fmax 约为 **80.43 MHz**。
+
+<!-- 坐标来自 nextpnr 的布局，条长代表时间，单位 ns。布线占 54.2%。51 次报告中的同钟最长路径都经过乘法器，不能把时钟变慢全部归因于表决器的门延迟。 -->
+
+---
+
+# 为什么每档要做三次布局布线？
+
+<p class="plot"><img src="./assets/npu-tmr/pnr-frequency.svg" alt="三次布局的最小、最大和中位频率。只有 H 等于 0 达到 100 MHz。"></p>
+
+相同电路可以放在不同位置，线长和延迟也会变。高 8 位的三次结果为 **83.05、78.83、80.43 MHz**。只取最快的一次会高估典型表现。51 次中仅无保护的 3 次达到 100 MHz。
+
+<!-- 竖线只表示三个种子的范围，不能解释为置信区间。89.1 MHz 来自第 89 页的吞吐量门槛。 -->
+
+---
+
+# 从时序报告换算到一张图的推理时间
+
+Verilator 用原来的 360 张图检查每档 RTL。每张 8 轮、每轮 10 个分数，每档核对 **28,800 个部分和**，全部一致。每张占 8 × (20 + 17) + 1 = 297 拍。
+
+<div class="formula">单张延迟（μs） = 297 ÷ Fmax（MHz）<br>吞吐量（张/秒） = Fmax（MHz） × 10⁶ ÷ 297</div>
+
+取高 8 位的中位频率 **80.431 MHz**，得到 **3.693 μs/张、270,812 张/秒**。第 83 页的 2.97 μs 假定时钟周期只有 10 ns。
+
+这里只换算阵列在持续供数、单请求条件下的速度。CPU、总线和外部存储器没有一起布局布线，不能按同一比例换算整机延迟。
+
+<!-- 原始准确率来自固定故障模型，RTL 检查的是无故障计算与时钟调度。STA 估计的是寄存器间建立时间，未作板级时序签核。 -->
+
+---
+
+# 多保护一位，速度一定更慢吗？
+
+<p class="plot"><img src="./assets/npu-tmr/pnr-speed.svg" alt="按每档中位频率换算，保护 7 位约 25.96 万张每秒，保护 8 位约 27.08 万张每秒。"></p>
+
+从高 7 位变成高 8 位，中位吞吐量从 **25.96 万增至 27.08 万张/秒**。这两档的频率范围重叠，不能由此断言多加一位必然提速。实心点属于更新后的综合前沿。
+
+<!-- 横轴只取整数，连线引导阅读。吞吐量与延迟是一对倒数，二者在支配判断中只需要比较一次。 -->
+
+---
+
+<!-- _class: trace -->
+
+# 选一档保护宽度，查三份布线结果
+
+<div class="pnr-view">
+<div class="controls"><label>高位保护数 H　<select aria-label="高位保护数"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option selected>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option></select></label></div>
+<p class="metrics small"></p>
+<table>
+<thead><tr><th>种子</th><th>总延迟 ns</th><th>布线 ns</th><th>Fmax MHz</th><th>μs/张</th><th>张/秒</th></tr></thead>
+<tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody>
+</table>
+<p class="reading" aria-live="polite"></p>
+<p class="small">先选 2 位，再选 8 位。哪一档卡在准确率？哪一档卡在速度？橙色行用于综合比较。</p>
+</div>
+<script src="./assets/npu-tmr/pnr-view.js" defer></script>
+
+<!-- 延迟列区分关键路径 ns 和推理 μs。H=2 时三次都满足速度要求，最差仅 35/360。H=8 时最差恰好 342/360。 -->
+
+---
+
+# 更新前沿，为什么高 11 位和 15 位又入选了？
+
+<p class="plot"><img src="./assets/npu-tmr/pnr-front.svg" alt="在最差至少正确 343 张的档位中，9、11、15、16 位在综合前沿。"></p>
+
+继续比较平均和最差准确率、FF、COMB 与速度。高 9 位更省资源，但每秒只处理 **26.26 万张**，慢于高 11 位和 15 位。高 9 位无法再支配它们。高 16 位仍以最差答对 344 张入选。
+
+<!-- 高 9 位支配 10 位，高 11 位支配 12、13、14 位。图中仅展示高 9 至 16 位，纵轴放大。 -->
+
+---
+
+# 前沿会随选取频率的方法改变
+
+| 用于比较的频率 | 综合 Pareto 前沿中的保护位数 |
+| --- | --- |
+| 原先统一假设 100 MHz | 0～9、16 |
+| 三次布线的中位数 | **0～9、11、15、16** |
+| 三次中最低的频率 | 0～9、11、15、16 |
+| 三次中最高的频率 | 0～9、10、14、16 |
+
+例如高 10 位最快的一次达到 **81.27 MHz**，超过高 9 位的最高值 **78.49 MHz**。但比较中位数时，高 10 位反而略慢，还多用 160 个 FF 和 80 个 COMB。
+
+**入选前沿只表示存在取舍。** 三个种子不足以保证换一次布局还能得到相同的排序。
+
+<!-- 计算使用未舍入的频率及整数正确数。原模型到本次映射的两类硬件成本都随 H 严格递增，变化来自速度排序。 -->
+
+---
+
+# 回到第 88 页，原来的规格还能满足吗？
+
+目标是每种单故障至少答对 **342 / 360**，并且每秒至少处理 **30 万张**。后一个条件要求 Fmax 达到 **89.1 MHz**。
+
+| 检查条件 | 满足条件的保护位数 |
+| --- | --- |
+| 最差准确率达到 95% | 8～16 位 |
+| 吞吐量达到 30 万张/秒 | 0、1、2 位 |
+| 两项同时满足 | **当前 51 次实现中没有可行解** |
+
+若保留准确率要求，高 8 位成本最低。它最快的一次为 **83.05 MHz**，仍差 **6.05 MHz**。若坚持两项要求，可先缩短乘法器到加法器的连线，再重新布线验证。
+
+<!-- 若插入流水寄存器，还需重新核对 297 拍是否成立。不能仅提高 Fmax 就宣称推理更快。 -->
 
 ---
 
@@ -1482,6 +1625,6 @@ CPU 分取指、译码、执行三级。下表取自 ARM 标量循环，举例�
 
 <p class="small">[1] Wang、Wu、Wen 编，VLSI Test Principles and Architectures: Design for Testability，2006，第 1、3 章。</p>
 
-[检测矩阵与故障诊断](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test)　[乘加路径与表决器](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/datapath)　[指令计数](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/architecture)　[周期与综合前沿](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/cycles)　[回到目录](#2)
+[检测矩阵与故障诊断](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test)　[乘加路径与表决器](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/datapath)　[指令计数](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/architecture)　[周期与综合前沿](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/cycles)　[布线与时序](https://github.com/zhouxzh/personal-site/tree/main/vlsi-testing-technology/cases/npu-test/pnr)　[回到目录](#2)
 
 <!-- 数据来源为 OpenNPU-VP 与 scikit-learn 的 Digits 数据。图像索引从 0 开始。给定模型上的单故障结果和局部组合逻辑证明都不能外推成芯片级质量保证。 -->
