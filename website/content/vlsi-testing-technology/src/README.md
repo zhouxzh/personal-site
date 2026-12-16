@@ -49,13 +49,14 @@ toc: false
 
 <section id="npu-case" class="course-section npu-feature" aria-labelledby="npu-title">
   <div>
-    <p class="course-eyebrow">实际案例 · 74 页独立课件</p>
+    <p class="course-eyebrow">实际案例 · 86 页独立课件</p>
     <h2 id="npu-title">CPU 与 NPU 架构、性能与故障测试</h2>
-    <p class="course-section__intro">同一张手写数字，CPU 和 NPU 分别怎样计算？用 ARM 和 RISC-V 的 12 组仿真对照，分析指令、数据搬运和阵列利用率。再追踪一位故障怎样让数字 5 被认成 9，比较不同冗余方案的保护效果和硬件开销。</p>
+    <p class="course-section__intro">同一张手写数字，CPU 和 NPU 分别怎样计算？从 ARM 和 RISC-V 的指令出发，用 94 组 SystemC 逐周期仿真比较推理延迟、吞吐量和加速比。再追踪一位故障怎样让数字 5 被认成 9，比较不同冗余方案的保护效果和硬件开销。</p>
     <div class="course-actions">
       <a class="primary" href="./presentation/case-npu-tmr.html">从头播放课件</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#42">第 42 页 · 故障推演</a>
-      <a class="secondary" href="./presentation/case-npu-tmr.html#50">第 50 页 · 架构与性能</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#50">第 50 页 · 架构分析</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#69">第 69 页 · 逐周期仿真</a>
     </div>
   </div>
   <a class="npu-feature__preview" href="./presentation/case-npu-tmr.html#3" aria-label="从第 3 页查看手写数字的像素">

@@ -96,6 +96,7 @@ for arch in ['arm','rv64']:
     for mode,name in enumerate(['scalar','batch','reload','resident','pack','prepacked']):
         (work/'bench.c').write_text(src if not mode else '#define MODE '+str(1 if mode>=4 else mode)+'\n'+(variant(mode==5) if mode>=4 else device))
         sp.run(['bash',str(work/'bench.sh'),arch],check=True)
+        shutil.copyfile(work/arch/'cpu/build/faults.elf', work/arch/f'{name}.elf')
         asm=(d/'kernel.asm').read_text()
         (d/f'{name}.asm').write_text(asm[asm.index('Disassembly'):])
         log=(d/'cpu.log').read_text()
