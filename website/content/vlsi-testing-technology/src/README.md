@@ -50,11 +50,12 @@ toc: false
 
 <section id="npu-case" class="course-section npu-feature" aria-labelledby="npu-title">
   <div>
-    <p class="course-eyebrow">实际案例 · 158 页独立课件</p>
+    <p class="course-eyebrow">实际案例 · 166 页独立课件</p>
     <h2 id="npu-title">CPU 与 NPU 架构、性能与故障测试</h2>
-    <p class="course-section__intro">同一张手写数字，CPU 和 NPU 分别怎样计算？从 ARM 和 RISC-V 的指令出发，用 94 组 SystemC 逐周期仿真比较推理延迟、吞吐量和加速比。再追踪一位故障怎样让数字 5 被认成 9，比较 0～16 位三模冗余的硬件开销。从 289 种保护组合中，找出最差准确率达到 95%、每秒处理 30 万张且硬件开销最小的设计。在开源 Gemmini 上逐位测试 32 位累加器，比较权重驻留（WS）和输出驻留（OS）如何传播故障。用纯 TLM 模型分解推理延迟，比较单张和批量吞吐量。</p>
+    <p class="course-section__intro">用 RISC-V VP++ 驱动 Gemmini，看看计算和搬运数据怎样同时进行。用 QBox 运行同一份程序，核对 360 张图的分类分数和逐批耗时。比较权重驻留（WS）与输出驻留（OS），解释为什么 WS 从双缓冲中获益更多，OS 的最终吞吐量却更高。课件还涵盖 CPU 指令、故障传播、三模冗余与布局布线。</p>
     <div class="course-actions">
       <a class="primary" href="./presentation/case-npu-tmr.html">从头播放课件</a>
+      <a class="secondary" href="./presentation/case-npu-tmr.html#153">第 153 页 · VP++ 与 DMA 双缓冲</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#42">第 42 页 · 故障推演</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#50">第 50 页 · 架构分析</a>
       <a class="secondary" href="./presentation/case-npu-tmr.html#69">第 69 页 · 逐周期仿真</a>
@@ -308,13 +309,13 @@ toc: false
         <p class="chapter-entry__number">独立案例</p>
         <div>
           <h3>CPU 与 NPU 架构、性能与故障测试</h3>
-          <p>同一张手写数字，为什么累加器中一位被固定后，模型就把 5 认成了 9？沿着像素、乘加结果和分类分数追查误判，再用同一批 360 张图片，对比权重驻留（WS）与输出驻留（OS）的性能和开销。在开源 Gemmini 上查询 256 组固定故障，解释为什么一根读线能让所有数字都被认成 3。再用松散时序模型解释为什么成批处理更快，第一张却要等得更久。</p>
+          <p>同一张手写数字，为什么累加器中一位被固定后，模型就把 5 认成了 9？沿着像素、乘加结果和分类分数追查误判，再用同一批 360 张图片，对比权重驻留（WS）与输出驻留（OS）的性能和开销。在开源 Gemmini 上查询 256 组固定故障，解释为什么一根读线能让所有数字都被认成 3。在 VP++ 主平台上比较四种批量的首批延迟和吞吐量，并用 QBox 交叉核对。</p>
           <ul>
             <li>逐位注入固定型故障，判断哪些位值得用三模冗余保护</li>
             <li>对照 ARM、RISC-V 指令与 NPU 脉动阵列的计算过程</li>
             <li>用 SystemC 逐周期仿真解释首张延迟和整批加速比的差异</li>
           </ul>
-          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">播放独立案例 · 158 页</a>
+          <a class="chapter-entry__action" href="./presentation/case-npu-tmr.html">播放独立案例 · 166 页</a>
         </div>
       </div>
       <div class="chapter-entry__outline">
@@ -330,6 +331,8 @@ toc: false
           <li><a href="./presentation/case-npu-tmr.html#120">第 120 页 · WS 与 OS 如何传播故障？</a></li>
           <li><a href="./presentation/case-npu-tmr.html#132">第 132 页 · Gemmini 的哪一位最敏感？</a></li>
           <li><a href="./presentation/case-npu-tmr.html#147">第 147 页 · Gemmini 的推理时间花在哪里？</a></li>
+          <li><a href="./presentation/case-npu-tmr.html#153">第 153 页 · VP++ 与 QBox 怎样交叉验证？</a></li>
+          <li><a href="./presentation/case-npu-tmr.html#159">第 159 页 · 双缓冲能提高多少吞吐量？</a></li>
         </ol>
       </div>
 </article>

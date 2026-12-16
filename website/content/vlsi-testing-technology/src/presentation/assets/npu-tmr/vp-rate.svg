@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 360" width="1120" height="360" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="108" y="304.0" width="795" height="1.5" rx="5" fill="#c3d7d5"/>
+<text x="90" y="311.0" font-size="19" font-weight="600" fill="#153b46" text-anchor="end">0</text>
+<rect x="108" y="248.0" width="795" height="1.5" rx="5" fill="#c3d7d5"/>
+<text x="90" y="255.0" font-size="19" font-weight="600" fill="#153b46" text-anchor="end">100</text>
+<rect x="108" y="192.0" width="795" height="1.5" rx="5" fill="#c3d7d5"/>
+<text x="90" y="199.0" font-size="19" font-weight="600" fill="#153b46" text-anchor="end">200</text>
+<rect x="108" y="135.99999999999997" width="795" height="1.5" rx="5" fill="#c3d7d5"/>
+<text x="90" y="142.99999999999997" font-size="19" font-weight="600" fill="#153b46" text-anchor="end">300</text>
+<rect x="108" y="79.99999999999997" width="795" height="1.5" rx="5" fill="#c3d7d5"/>
+<text x="90" y="86.99999999999997" font-size="19" font-weight="600" fill="#153b46" text-anchor="end">400</text>
+<text x="18" y="25" font-size="19" font-weight="600" fill="#153b46" text-anchor="start">万张 / 秒</text>
+<text x="143" y="336" font-size="22" font-weight="600" fill="#153b46" text-anchor="middle">1</text>
+<text x="388" y="336" font-size="22" font-weight="600" fill="#153b46" text-anchor="middle">4</text>
+<text x="633" y="336" font-size="22" font-weight="600" fill="#153b46" text-anchor="middle">8</text>
+<text x="878" y="336" font-size="22" font-weight="600" fill="#153b46" text-anchor="middle">16</text>
+<text x="991" y="336" font-size="20" font-weight="600" fill="#153b46" text-anchor="middle">批量上限</text>
+<polyline points="143,256.70268 388,165.386112 633,102.37983999999997 878,65.05247999999997" fill="none" stroke="#08796b" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="143" cy="256.70268" r="5" stroke="#08796b" fill="#08796b" stroke-width="3"/>
+<circle cx="388" cy="165.386112" r="5" stroke="#08796b" fill="#08796b" stroke-width="3"/>
+<circle cx="633" cy="102.37983999999997" r="5" stroke="#08796b" fill="#08796b" stroke-width="3"/>
+<circle cx="878" cy="65.05247999999997" r="5" stroke="#08796b" fill="#08796b" stroke-width="3"/>
+<text x="898" y="71.05247999999997" font-size="19" font-weight="600" fill="#08796b" text-anchor="start">OS 双缓冲  426.69</text>
+<polyline points="143,267.49416 388,195.05059999999997 633,141.209288 878,89.349256" fill="none" stroke="#235978" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="143" cy="267.49416" r="5" stroke="#235978" fill="#235978" stroke-width="3"/>
+<circle cx="388" cy="195.05059999999997" r="5" stroke="#235978" fill="#235978" stroke-width="3"/>
+<circle cx="633" cy="141.209288" r="5" stroke="#235978" fill="#235978" stroke-width="3"/>
+<circle cx="878" cy="89.349256" r="5" stroke="#235978" fill="#235978" stroke-width="3"/>
+<text x="898" y="95.349256" font-size="19" font-weight="600" fill="#235978" text-anchor="start">WS 双缓冲  383.30</text>
+<polyline points="143,262.944272 388,190.639704 633,143.54151999999996 878,102.64164" fill="none" stroke="#08796b" stroke-width="4" stroke-dasharray="9 7"/>
+<circle cx="143" cy="262.944272" r="5" stroke="#08796b" fill="white" stroke-width="3"/>
+<circle cx="388" cy="190.639704" r="5" stroke="#08796b" fill="white" stroke-width="3"/>
+<circle cx="633" cy="143.54151999999996" r="5" stroke="#08796b" fill="white" stroke-width="3"/>
+<circle cx="878" cy="102.64164" r="5" stroke="#08796b" fill="white" stroke-width="3"/>
+<text x="898" y="108.64164" font-size="19" font-weight="600" fill="#08796b" text-anchor="start">OS 串行  359.57</text>
+<polyline points="143,271.327864 388,211.28477599999997 633,170.34843999999998 878,133.557" fill="none" stroke="#235978" stroke-width="4" stroke-dasharray="9 7"/>
+<circle cx="143" cy="271.327864" r="5" stroke="#235978" fill="white" stroke-width="3"/>
+<circle cx="388" cy="211.28477599999997" r="5" stroke="#235978" fill="white" stroke-width="3"/>
+<circle cx="633" cy="170.34843999999998" r="5" stroke="#235978" fill="white" stroke-width="3"/>
+<circle cx="878" cy="133.557" r="5" stroke="#235978" fill="white" stroke-width="3"/>
+<text x="898" y="139.557" font-size="19" font-weight="600" fill="#235978" text-anchor="start">WS 串行  304.36</text>
+</svg>

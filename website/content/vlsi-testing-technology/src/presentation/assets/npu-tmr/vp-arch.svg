@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 284" width="1120" height="284" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="10" y="5" width="310" height="95" rx="5" fill="#235978"/>
+<text x="165" y="43" font-size="27" font-weight="600" fill="white" text-anchor="middle">RV64GC</text>
+<text x="165" y="79" font-size="20" font-weight="600" fill="white" text-anchor="middle">VP++ 指令集模型</text>
+<rect x="162" y="100" width="6" height="70" rx="5" fill="#235978"/>
+<rect x="405" y="5" width="310" height="95" rx="5" fill="#08796b"/>
+<text x="560" y="43" font-size="27" font-weight="600" fill="white" text-anchor="middle">Gemmini</text>
+<text x="560" y="79" font-size="20" font-weight="600" fill="white" text-anchor="middle">16 × 16 阵列与 DMA</text>
+<rect x="557" y="100" width="6" height="70" rx="5" fill="#08796b"/>
+<rect x="800" y="5" width="310" height="95" rx="5" fill="#235978"/>
+<text x="955" y="43" font-size="27" font-weight="600" fill="white" text-anchor="middle">主存</text>
+<text x="955" y="79" font-size="20" font-weight="600" fill="white" text-anchor="middle">256 MiB · 每行 10 ns</text>
+<rect x="952" y="100" width="6" height="70" rx="5" fill="#235978"/>
+<rect x="10" y="166" width="1100" height="50" rx="5" fill="#dcebed"/>
+<text x="560" y="199" font-size="22" font-weight="600" fill="#153b46" text-anchor="middle">TLM-2.0 总线　·　CPU 写控制寄存器　·　DMA 读写主存</text>
+<text x="179" y="140" font-size="19" font-weight="600" fill="#235978" text-anchor="start">发命令</text>
+<text x="575" y="140" font-size="19" font-weight="600" fill="#08796b" text-anchor="start">收命令 / 发起 DMA</text>
+<text x="968" y="140" font-size="19" font-weight="600" fill="#235978" text-anchor="start">返回数据</text>
+<text x="560" y="262" font-size="23" font-weight="600" fill="#08796b" text-anchor="middle">Accellera SystemC 3.0.2　·　事件调度与仿真时间</text>
+</svg>
