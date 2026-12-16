@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.21)
+project(gemmini LANGUAGES CXX C)
+find_package(qbox REQUIRED)
+add_executable(gemmini-vp main.cc)
+target_compile_features(gemmini-vp PRIVATE cxx_std_17)
+target_link_libraries(gemmini-vp PRIVATE qbox::qbox)
