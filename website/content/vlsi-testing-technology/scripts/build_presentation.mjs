@@ -20,6 +20,8 @@ const sources = fs.readdirSync(sourceDir)
   .sort();
 if (sources.length === 0) throw new Error("No presentation source found.");
 
+sources.push("case-npu-tmr.md");
+
 fs.mkdirSync(outputDir, { recursive: true });
 for (const name of fs.readdirSync(outputDir)) {
   if (name.endsWith(".html")) fs.rmSync(path.join(outputDir, name), { force: true });
@@ -43,7 +45,7 @@ for (const file of sources) {
     "vlsi-testing",
     "--output",
     path.join(outputDir, `${slug}.html`),
-  ], { cwd: root, stdio: "inherit", shell: false });
+  ], { cwd: root, env: { ...process.env, LC_ALL: "zh_CN.UTF-8" }, stdio: "inherit", shell: false });
   if (result.status !== 0) throw new Error(`Marp failed for ${file}`);
 }
 console.log(`Built ${sources.length} presentation(s) into ${outputDir}`);

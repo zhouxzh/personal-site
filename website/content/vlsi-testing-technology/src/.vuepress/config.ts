@@ -12,6 +12,7 @@ export default defineUserConfig({
   pagePatterns: [
     "**/*.md",
     "!presentation/[0-9][0-9]-*.md",
+    "!presentation/case-*.md",
     "!.vuepress",
     "!node_modules",
   ],

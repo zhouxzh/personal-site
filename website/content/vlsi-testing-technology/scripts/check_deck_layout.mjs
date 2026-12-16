@@ -13,6 +13,8 @@ if (decks.length !== 8) {
   throw new Error(`Expected 8 built decks, found ${decks.length}.`);
 }
 
+decks.push("case-npu-tmr.html");
+
 const browserCandidates = [
   process.env.CHROME_PATH,
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
